@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/ZeldaDecoder/ZeldaDecoder.csproj" />
+    <Project Path="src/ZeldaGame/ZeldaGame.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/ZeldaDecoder.Tests/ZeldaDecoder.Tests.csproj" />
+    <Project Path="tests/ZeldaGame.Tests/ZeldaGame.Tests.csproj" />
   </Folder>
 </Solution>

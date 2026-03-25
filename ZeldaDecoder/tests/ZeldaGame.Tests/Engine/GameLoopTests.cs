@@ -48,8 +48,7 @@ public class GameLoopTests
         loop.Tick(500); // 500ms delta should be clamped to 100ms
 
         // 100ms / 16.67ms = ~5.99 => 5 updates (accumulator pattern)
-        loop.UpdateCount.Should().BeLessOrEqualTo(6);
-        loop.UpdateCount.Should().BeGreaterOrEqualTo(5);
+        loop.UpdateCount.Should().BeInRange(5, 6);
     }
 
     [Fact]

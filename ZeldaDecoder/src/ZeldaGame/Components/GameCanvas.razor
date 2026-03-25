@@ -1,0 +1,28 @@
+@using ZeldaGame.Engine
+@using ZeldaGame.Game
+@implements IDisposable
+
+@* Minimal Blazor component -- the actual game renders to #game-canvas via JS interop *@
+
+@code {
+    private bool _started;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !_started)
+        {
+            _started = true;
+
+            if (OperatingSystem.IsBrowser())
+            {
+                // GameLoop and GameState are initialized in Program.cs
+                GameLoop.Instance?.Start();
+            }
+        }
+    }
+
+    public void Dispose()
+    {
+        // Cleanup if needed
+    }
+}
