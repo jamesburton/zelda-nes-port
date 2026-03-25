@@ -1,5 +1,6 @@
 using ZeldaGame.Data;
 using ZeldaGame.Engine;
+using ZeldaGame.Game.Enemies;
 using ZeldaGame.Game.HUD;
 using ZeldaGame.Game.Player;
 using ZeldaGame.Game.Transitions;
@@ -47,6 +48,9 @@ public sealed class GameState
 
     /// <summary>Pre-computed tile lookup for rendering.</summary>
     public TileLookup? TileLookup { get; set; }
+
+    /// <summary>Enemy manager for the current screen.</summary>
+    public EnemyManager EnemyManager { get; set; } = new();
 
     /// <summary>Active scroll transition (non-null during ScrollTransition mode).</summary>
     public ScrollTransition? ActiveScrollTransition { get; set; }
@@ -131,6 +135,22 @@ public sealed class GameState
     {
         // Update player movement and collision
         PlayerController.Update(Player, input, CollisionMap);
+
+        // Update sword combat (check hits against enemies)
+        PlayerCombat.Update(Player, input, EnemyManager.Enemies);
+
+        // Check enemy contact damage
+        EnemyContactDamage.CheckContactDamage(Player, EnemyManager.Enemies, CollisionMap);
+
+        // Update enemy visual timers
+        EnemyRenderer.UpdateTimers(EnemyManager.Enemies);
+
+        // Check player death
+        if (Player.HP <= 0)
+        {
+            Mode = GameMode.Dead;
+            return;
+        }
 
         // Detect screen edge transitions
         DetectScreenEdge();
@@ -226,10 +246,13 @@ public sealed class GameState
             ScreenRenderer.RenderScreen(buffer, CurrentScreen, Metatiles, TileLookup);
         }
 
-        // 3. Render player sprite on top of background
+        // 3. Render enemies between background and player
+        EnemyRenderer.Render(buffer, EnemyManager.Enemies);
+
+        // 4. Render player sprite on top of enemies
         PlayerRenderer.Render(buffer, Player);
 
-        // 4. Render HUD in top 56 pixels (overwrites any screen content there)
+        // 5. Render HUD in top 56 pixels (overwrites any screen content there)
         HudRenderer.Render(buffer, Player);
     }
 
