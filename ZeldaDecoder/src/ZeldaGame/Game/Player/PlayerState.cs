@@ -30,6 +30,12 @@ public sealed class PlayerState
     // --- Combat ---
     public bool IsAttacking { get; set; }
 
+    /// <summary>Frame counter for current sword attack (0-11).</summary>
+    public int AttackFrame { get; set; }
+
+    /// <summary>Tracks which enemies have been hit during the current sword swing.</summary>
+    public HashSet<int> HitEnemiesThisSwing { get; set; } = new();
+
     // --- Animation ---
     /// <summary>0 or 1 for walking animation frame.</summary>
     public int AnimationFrame { get; set; }
