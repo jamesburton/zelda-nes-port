@@ -1,4 +1,6 @@
 using ZeldaGame.Engine;
+using ZeldaGame.Game.Player;
+using ZeldaGame.Game.World;
 
 namespace ZeldaGame.Game;
 
@@ -19,9 +21,18 @@ public sealed class GameState
 {
     public GameMode Mode { get; set; } = GameMode.Loading;
 
-    // Stubs for future plans
-    // public PlayerState Player { get; set; }
-    // public WorldState World { get; set; }
+    /// <summary>Player state (position, health, direction, animation).</summary>
+    public PlayerState Player { get; set; } = new();
+
+    /// <summary>Collision map for the current screen.</summary>
+    public CollisionMap CollisionMap { get; set; } = new();
+
+    /// <summary>Player sprite renderer.</summary>
+    public PlayerRenderer PlayerRenderer { get; set; } = new();
+
+    // Screen edge detection constants (game area: 256x176)
+    private const int GameAreaWidth = 256;
+    private const int GameAreaHeight = 176;
 
     /// <summary>
     /// Update game logic based on current mode.
@@ -88,7 +99,11 @@ public sealed class GameState
 
     private void UpdatePlaying(InputState input, double deltaMs)
     {
-        // Placeholder: will be filled by later plans (player movement, combat, etc.)
+        // Update player movement and collision
+        PlayerController.Update(Player, input, CollisionMap);
+
+        // Detect screen edge transitions (detection only; actual transition in Plan 04)
+        DetectScreenEdge();
     }
 
     private void UpdateScrollTransition(double deltaMs)
@@ -121,8 +136,15 @@ public sealed class GameState
 
     private void RenderPlaying(PixelBuffer buffer)
     {
-        // Placeholder: will render world, sprites, HUD
+        // 1. Clear/render background (placeholder black)
         buffer.Clear(0x00, 0x00, 0x00, 0xFF);
+
+        // 2. Render world tiles (TODO: Plan 02-04 screen rendering)
+
+        // 3. Render player sprite on top of background
+        PlayerRenderer.Render(buffer, Player);
+
+        // 4. Render HUD (TODO: Plan 02-04)
     }
 
     private void RenderScrollTransition(PixelBuffer buffer)
@@ -147,5 +169,30 @@ public sealed class GameState
     {
         // Placeholder: red tint
         buffer.Clear(0x40, 0x00, 0x00, 0xFF);
+    }
+
+    /// <summary>
+    /// Detects if the player has reached a screen edge, which would trigger a scroll transition.
+    /// Sets up state for screen transition (actual scroll in Plan 04).
+    /// </summary>
+    private void DetectScreenEdge()
+    {
+        // Player at screen edge? (using game-area coordinates, not screen coordinates)
+        if (Player.X <= 0 && Player.Facing == Direction.Left)
+        {
+            // Would transition left
+        }
+        else if (Player.X >= GameAreaWidth - 16 && Player.Facing == Direction.Right)
+        {
+            // Would transition right
+        }
+        else if (Player.Y <= 0 && Player.Facing == Direction.Up)
+        {
+            // Would transition up
+        }
+        else if (Player.Y >= GameAreaHeight - 16 && Player.Facing == Direction.Down)
+        {
+            // Would transition down
+        }
     }
 }
