@@ -92,7 +92,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. ROM Decoder | 3/3 | Complete | 2026-03-25 |
+| 1. ROM Decoder | 3/3 | Complete    | 2026-03-25 |
 | 2. Rendering Engine and Core Gameplay | 0/3 | Not started | - |
 | 3. Complete Game Content | 0/3 | Not started | - |
 | 4. Audio, Save, and Polish | 0/2 | Not started | - |
