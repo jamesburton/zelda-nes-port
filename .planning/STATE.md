@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-03-PLAN.md
-last_updated: "2026-03-25T23:15:20Z"
-last_activity: 2026-03-25 — Plan 02-03 complete (Player movement and rendering)
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-25T23:27:15Z"
+last_activity: 2026-03-25 — Plan 02-02 complete (Data loading and overworld rendering)
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 13
-  completed_plans: 5
-  percent: 38
+  completed_plans: 6
+  percent: 46
 ---
 
 # Project State
@@ -28,26 +28,26 @@ See: .planning/PROJECT.md (updated 2026-03-25)
 Phase: 2 of 4 (Rendering Engine and Core Gameplay)
 Plan: 3 of 5 in current phase
 Status: Executing
-Last activity: 2026-03-25 — Plan 02-03 complete (Player movement and rendering)
+Last activity: 2026-03-25 — Plan 02-02 complete (Data loading and overworld rendering)
 
 Progress: [#####░░░░░] 46%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 22 min
-- Total execution time: 1.5 hours
+- Total plans completed: 6
+- Average duration: 19 min
+- Total execution time: 1.9 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. ROM Decoder | 3/3 | 81 min | 27 min |
-| 2. Rendering Engine | 2/5 | 16 min | 8 min |
+| 2. Rendering Engine | 3/5 | 35 min | 12 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (24 min), 01-02 (45 min), 01-03 (12 min), 02-01 (7 min), 02-03 (9 min)
+- Last 5 plans: 01-02 (45 min), 01-03 (12 min), 02-01 (7 min), 02-02 (19 min), 02-03 (9 min)
 - Trend: accelerating
 
 *Updated after each plan completion*
@@ -80,6 +80,10 @@ Recent decisions affecting current work:
 - Grid correction nudges perpendicular axis 1px/tick toward nearest 8px line
 - CollisionMap treats out-of-bounds and negative coords as solid
 - PlayerRenderer uses SpriteFrame lookup table with flip flag for Left/Right mirroring
+- Reused CollisionType enum from Game.World namespace (avoid duplicate in Data namespace)
+- MetatileData uses default tile mapping table (decoder does not export metatile definitions JSON)
+- HudRenderer uses pixel-level drawing helpers (not tile-based) for Phase 2 initial implementation
+- Decoder output served from wwwroot/game-data/ as Blazor static assets
 
 ### Pending Todos
 
@@ -91,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-25T23:15:20Z
-Stopped at: Completed 02-03-PLAN.md
-Resume file: .planning/phases/02-rendering-engine-and-core-gameplay/02-03-SUMMARY.md
+Last session: 2026-03-25T23:27:15Z
+Stopped at: Completed 02-02-PLAN.md
+Resume file: .planning/phases/02-rendering-engine-and-core-gameplay/02-02-SUMMARY.md

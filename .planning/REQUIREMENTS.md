@@ -25,9 +25,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **RENDER-01**: Game renders at NES-native 256x240 resolution with pixel-perfect tile accuracy
 - [x] **RENDER-02**: Game loop runs at stable 60fps using requestAnimationFrame driving C# game loop
 - [x] **RENDER-03**: Rendering uses pixel buffer pattern (full frame composited in C#, single putImageData per frame)
-- [ ] **RENDER-04**: Overworld renders all 128 screens from decoded JSON data with correct tilesets
+- [x] **RENDER-04**: Overworld renders all 128 screens from decoded JSON data with correct tilesets
 - [ ] **RENDER-05**: Dungeons render with correct room layouts, tilesets, and door states
-- [ ] **RENDER-06**: HUD renders correctly as fixed top section (hearts, rupees, keys, current item, minimap)
+- [x] **RENDER-06**: HUD renders correctly as fixed top section (hearts, rupees, keys, current item, minimap)
 - [ ] **RENDER-07**: Screen scroll transitions match NES timing (~32 frames) for overworld movement
 
 ### Player & Movement
@@ -118,9 +118,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RENDER-01 | Phase 2 | Complete |
 | RENDER-02 | Phase 2 | Complete |
 | RENDER-03 | Phase 2 | Complete |
-| RENDER-04 | Phase 2 | Pending |
+| RENDER-04 | Phase 2 | Complete |
 | RENDER-05 | Phase 2 | Pending |
-| RENDER-06 | Phase 2 | Pending |
+| RENDER-06 | Phase 2 | Complete |
 | RENDER-07 | Phase 2 | Pending |
 | PLAYER-01 | Phase 2 | Complete |
 | PLAYER-02 | Phase 2 | Complete |
