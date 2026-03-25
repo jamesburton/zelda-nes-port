@@ -78,9 +78,14 @@ public class RoomRendererTests
         var borderPixel = buffer.RawBuffer[((56 + 0) * 256 + 0) * 4]; // Top-left of game area
         borderPixel.Should().NotBe(0xFF, "border should overwrite the red background");
 
-        // Inside the room area (32, 88) should also not be red
-        var roomPixel = buffer.RawBuffer[((88 + 0) * 256 + 32) * 4];
-        roomPixel.Should().NotBe(0xFF, "room interior should be rendered");
+        // Inside the room area (32, 88) should be rendered (not red background)
+        // Check green channel: red bg has G=0x00, rendered tiles will have different G
+        int roomOffset = ((88 + 0) * 256 + 32) * 4;
+        byte roomG = buffer.RawBuffer[roomOffset + 1]; // Green channel
+        byte roomB = buffer.RawBuffer[roomOffset + 2]; // Blue channel
+        // If still red (0xFF,0x00,0x00), G and B would be 0x00.
+        // Rendered tile should have different color values.
+        (roomG != 0x00 || roomB != 0x00).Should().BeTrue("room interior should not be original red background");
     }
 
     [Fact]
