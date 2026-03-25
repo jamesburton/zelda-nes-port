@@ -26,15 +26,15 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **RENDER-02**: Game loop runs at stable 60fps using requestAnimationFrame driving C# game loop
 - [x] **RENDER-03**: Rendering uses pixel buffer pattern (full frame composited in C#, single putImageData per frame)
 - [x] **RENDER-04**: Overworld renders all 128 screens from decoded JSON data with correct tilesets
-- [ ] **RENDER-05**: Dungeons render with correct room layouts, tilesets, and door states
+- [x] **RENDER-05**: Dungeons render with correct room layouts, tilesets, and door states
 - [x] **RENDER-06**: HUD renders correctly as fixed top section (hearts, rupees, keys, current item, minimap)
-- [ ] **RENDER-07**: Screen scroll transitions match NES timing (~32 frames) for overworld movement
+- [x] **RENDER-07**: Screen scroll transitions match NES timing (~32 frames) for overworld movement
 
 ### Player & Movement
 
 - [x] **PLAYER-01**: Player moves in 4 directions with NES-accurate speed and grid alignment
 - [x] **PLAYER-02**: Tile-based collision detection prevents movement through walls and obstacles
-- [ ] **PLAYER-03**: Player can enter caves, dungeons, and staircases via correct trigger tiles
+- [x] **PLAYER-03**: Player can enter caves, dungeons, and staircases via correct trigger tiles
 - [ ] **PLAYER-04**: Player takes damage from enemies with correct knockback distance and invincibility frames
 
 ### Combat & Weapons
@@ -119,12 +119,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RENDER-02 | Phase 2 | Complete |
 | RENDER-03 | Phase 2 | Complete |
 | RENDER-04 | Phase 2 | Complete |
-| RENDER-05 | Phase 2 | Pending |
+| RENDER-05 | Phase 2 | Complete |
 | RENDER-06 | Phase 2 | Complete |
-| RENDER-07 | Phase 2 | Pending |
+| RENDER-07 | Phase 2 | Complete |
 | PLAYER-01 | Phase 2 | Complete |
 | PLAYER-02 | Phase 2 | Complete |
-| PLAYER-03 | Phase 2 | Pending |
+| PLAYER-03 | Phase 2 | Complete |
 | PLAYER-04 | Phase 2 | Pending |
 | COMBAT-01 | Phase 2 | Pending |
 | INPUT-01 | Phase 2 | Complete |

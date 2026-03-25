@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-03-25T23:27:15Z"
-last_activity: 2026-03-25 — Plan 02-02 complete (Data loading and overworld rendering)
+stopped_at: Completed 02-04-PLAN.md
+last_updated: "2026-03-25T23:42:00Z"
+last_activity: 2026-03-25 — Plan 02-04 complete (Screen transitions, dungeon rendering, cave entry)
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 13
-  completed_plans: 6
-  percent: 46
+  completed_plans: 7
+  percent: 53
 ---
 
 # Project State
@@ -21,33 +21,33 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-25)
 
 **Core value:** Pixel-perfect faithful recreation of the complete original Legend of Zelda, playable in a browser via Blazor
-**Current focus:** Phase 2: Rendering Engine and Core Gameplay (plan 3 of 5 complete)
+**Current focus:** Phase 2: Rendering Engine and Core Gameplay (plan 4 of 5 complete)
 
 ## Current Position
 
 Phase: 2 of 4 (Rendering Engine and Core Gameplay)
-Plan: 3 of 5 in current phase
+Plan: 4 of 5 in current phase
 Status: Executing
-Last activity: 2026-03-25 — Plan 02-02 complete (Data loading and overworld rendering)
+Last activity: 2026-03-25 — Plan 02-04 complete (Screen transitions, dungeon rendering, cave entry)
 
-Progress: [#####░░░░░] 46%
+Progress: [######░░░░] 53%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: 19 min
-- Total execution time: 1.9 hours
+- Total plans completed: 7
+- Average duration: 18 min
+- Total execution time: 2.1 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. ROM Decoder | 3/3 | 81 min | 27 min |
-| 2. Rendering Engine | 3/5 | 35 min | 12 min |
+| 2. Rendering Engine | 4/5 | 45 min | 11 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (45 min), 01-03 (12 min), 02-01 (7 min), 02-02 (19 min), 02-03 (9 min)
+- Last 5 plans: 01-03 (12 min), 02-01 (7 min), 02-02 (19 min), 02-03 (9 min), 02-04 (10 min)
 - Trend: accelerating
 
 *Updated after each plan completion*
@@ -84,6 +84,11 @@ Recent decisions affecting current work:
 - MetatileData uses default tile mapping table (decoder does not export metatile definitions JSON)
 - HudRenderer uses pixel-level drawing helpers (not tile-based) for Phase 2 initial implementation
 - Decoder output served from wwwroot/game-data/ as Blazor static assets
+- 16-frame scroll transition (snappier per user decision, not 32)
+- Cascade wipe: 32 columns x 2 frames each, 128 total frames for full wipe cycle
+- Cave/stairs entry requires player facing Up (matching NES behavior)
+- DungeonMap uses position-based room lookup (row*16+col encoding)
+- RoomRenderer: 12x7 metatile room centered with 32px border walls
 
 ### Pending Todos
 
@@ -95,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-25T23:27:15Z
-Stopped at: Completed 02-02-PLAN.md
-Resume file: .planning/phases/02-rendering-engine-and-core-gameplay/02-02-SUMMARY.md
+Last session: 2026-03-25T23:42:00Z
+Stopped at: Completed 02-04-PLAN.md
+Resume file: .planning/phases/02-rendering-engine-and-core-gameplay/02-04-SUMMARY.md
