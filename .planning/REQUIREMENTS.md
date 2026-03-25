@@ -35,11 +35,11 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PLAYER-01**: Player moves in 4 directions with NES-accurate speed and grid alignment
 - [x] **PLAYER-02**: Tile-based collision detection prevents movement through walls and obstacles
 - [x] **PLAYER-03**: Player can enter caves, dungeons, and staircases via correct trigger tiles
-- [ ] **PLAYER-04**: Player takes damage from enemies with correct knockback distance and invincibility frames
+- [x] **PLAYER-04**: Player takes damage from enemies with correct knockback distance and invincibility frames
 
 ### Combat & Weapons
 
-- [ ] **COMBAT-01**: Sword attack works in 4 directions with correct hitbox and damage
+- [x] **COMBAT-01**: Sword attack works in 4 directions with correct hitbox and damage
 - [ ] **COMBAT-02**: Sword beam fires at full health matching NES range and speed
 - [ ] **COMBAT-03**: Boomerang stuns enemies and retrieves items with correct flight path
 - [ ] **COMBAT-04**: Bow fires arrows consuming rupees with correct damage
@@ -125,8 +125,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLAYER-01 | Phase 2 | Complete |
 | PLAYER-02 | Phase 2 | Complete |
 | PLAYER-03 | Phase 2 | Complete |
-| PLAYER-04 | Phase 2 | Pending |
-| COMBAT-01 | Phase 2 | Pending |
+| PLAYER-04 | Phase 2 | Complete |
+| COMBAT-01 | Phase 2 | Complete |
 | INPUT-01 | Phase 2 | Complete |
 | COMBAT-02 | Phase 3 | Pending |
 | COMBAT-03 | Phase 3 | Pending |

@@ -13,7 +13,7 @@ This roadmap delivers a pixel-perfect Legend of Zelda recreation in Blazor WebAs
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: ROM Decoder** - Extract all game data from zelda.nes into structured JSON and PNG sprite sheets
-- [ ] **Phase 2: Rendering Engine and Core Gameplay** - Pixel-perfect 60fps rendering with player movement, collision, screen transitions, and basic sword combat
+- [x] **Phase 2: Rendering Engine and Core Gameplay** - Pixel-perfect 60fps rendering with player movement, collision, screen transitions, and basic sword combat (completed 2026-03-25)
 - [ ] **Phase 3: Complete Game Content** - All enemies, bosses, weapons, items, dungeons, progression, and Second Quest
 - [ ] **Phase 4: Audio, Save, and Polish** - Music, sound effects, save/continue, title screen, and file select
 
@@ -95,6 +95,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. ROM Decoder | 3/3 | Complete    | 2026-03-25 |
-| 2. Rendering Engine and Core Gameplay | 4/5 | In Progress|  |
+| 2. Rendering Engine and Core Gameplay | 5/5 | Complete   | 2026-03-25 |
 | 3. Complete Game Content | 0/3 | Not started | - |
 | 4. Audio, Save, and Polish | 0/2 | Not started | - |

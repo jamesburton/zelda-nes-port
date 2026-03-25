@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-04-PLAN.md
-last_updated: "2026-03-25T23:42:00Z"
-last_activity: 2026-03-25 — Plan 02-04 complete (Screen transitions, dungeon rendering, cave entry)
+stopped_at: Completed 02-05-PLAN.md
+last_updated: "2026-03-25T23:48:00Z"
+last_activity: 2026-03-25 — Plan 02-05 complete (Sword combat and enemy contact damage)
 progress:
   total_phases: 4
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 13
-  completed_plans: 7
-  percent: 53
+  completed_plans: 8
+  percent: 61
 ---
 
 # Project State
@@ -21,33 +21,33 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-25)
 
 **Core value:** Pixel-perfect faithful recreation of the complete original Legend of Zelda, playable in a browser via Blazor
-**Current focus:** Phase 2: Rendering Engine and Core Gameplay (plan 4 of 5 complete)
+**Current focus:** Phase 2: Rendering Engine and Core Gameplay (COMPLETE - 5 of 5 plans done)
 
 ## Current Position
 
-Phase: 2 of 4 (Rendering Engine and Core Gameplay)
-Plan: 4 of 5 in current phase
-Status: Executing
-Last activity: 2026-03-25 — Plan 02-04 complete (Screen transitions, dungeon rendering, cave entry)
+Phase: 2 of 4 (Rendering Engine and Core Gameplay) -- COMPLETE
+Plan: 5 of 5 in current phase
+Status: Phase Complete
+Last activity: 2026-03-25 — Plan 02-05 complete (Sword combat and enemy contact damage)
 
-Progress: [######░░░░] 53%
+Progress: [######░░░░] 61%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 18 min
-- Total execution time: 2.1 hours
+- Total execution time: 2.4 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. ROM Decoder | 3/3 | 81 min | 27 min |
-| 2. Rendering Engine | 4/5 | 45 min | 11 min |
+| 2. Rendering Engine | 5/5 | 61 min | 12 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-03 (12 min), 02-01 (7 min), 02-02 (19 min), 02-03 (9 min), 02-04 (10 min)
+- Last 5 plans: 02-01 (7 min), 02-02 (19 min), 02-03 (9 min), 02-04 (10 min), 02-05 (16 min)
 - Trend: accelerating
 
 *Updated after each plan completion*
@@ -89,6 +89,10 @@ Recent decisions affecting current work:
 - Cave/stairs entry requires player facing Up (matching NES behavior)
 - DungeonMap uses position-based room lookup (row*16+col encoding)
 - RoomRenderer: 12x7 metatile room centered with 32px border walls
+- System.Drawing.Rectangle for hitbox intersection (built-in, no dependency)
+- Auto-incrementing EnemyInstance.Id via static counter for once-per-swing tracking
+- Contact damage uses center-to-center vector for knockback direction (larger axis wins)
+- EnemyManager.LoadForScreen is stub in Phase 2 -- actual enemy data loading in Phase 3
 
 ### Pending Todos
 
@@ -100,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-25T23:42:00Z
-Stopped at: Completed 02-04-PLAN.md
-Resume file: .planning/phases/02-rendering-engine-and-core-gameplay/02-04-SUMMARY.md
+Last session: 2026-03-25T23:48:00Z
+Stopped at: Completed 02-05-PLAN.md
+Resume file: .planning/phases/02-rendering-engine-and-core-gameplay/02-05-SUMMARY.md
