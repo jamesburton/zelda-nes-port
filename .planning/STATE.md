@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-03-25T19:02:00Z"
-last_activity: 2026-03-25 — Plan 01-01 complete (ROM decoder foundation)
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-03-25T19:47:00Z"
+last_activity: 2026-03-25 — Plan 01-02 complete (sprite sheets, overworld, dungeons)
 progress:
   total_phases: 4
   completed_phases: 0
   total_plans: 11
-  completed_plans: 1
-  percent: 9
+  completed_plans: 2
+  percent: 18
 ---
 
 # Project State
@@ -26,28 +26,28 @@ See: .planning/PROJECT.md (updated 2026-03-25)
 ## Current Position
 
 Phase: 1 of 4 (ROM Decoder)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: Executing
-Last activity: 2026-03-25 — Plan 01-01 complete (ROM decoder foundation)
+Last activity: 2026-03-25 — Plan 01-02 complete (sprite sheets, overworld, dungeons)
 
-Progress: [#░░░░░░░░░] 9%
+Progress: [##░░░░░░░░] 18%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 24 min
-- Total execution time: 0.4 hours
+- Total plans completed: 2
+- Average duration: 35 min
+- Total execution time: 1.2 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. ROM Decoder | 1/3 | 24 min | 24 min |
+| 1. ROM Decoder | 2/3 | 69 min | 35 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (24 min)
-- Trend: baseline
+- Last 5 plans: 01-01 (24 min), 01-02 (45 min)
+- Trend: stable
 
 *Updated after each plan completion*
 
@@ -65,6 +65,9 @@ Recent decisions affecting current work:
 - Palette data in zelda.nes is non-contiguous; extracted from multiple known offsets (Bank 2 + Bank 6)
 - Shannon entropy < 5.5 threshold for tile data vs code detection
 - Using .NET 10 with System.CommandLine 3.0.0-preview
+- SixLabors.ImageSharp for PNG generation (pure .NET, no native deps)
+- Column-based overworld decompression with fallback scanning for ROM offsets
+- Palette application functional but has room for refinement
 
 ### Pending Todos
 
@@ -76,6 +79,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-25T19:02:00Z
-Stopped at: Completed 01-01-PLAN.md
-Resume file: .planning/phases/01-rom-decoder/01-01-SUMMARY.md
+Last session: 2026-03-25T19:47:00Z
+Stopped at: Completed 01-02-PLAN.md
+Resume file: .planning/phases/01-rom-decoder/01-02-SUMMARY.md

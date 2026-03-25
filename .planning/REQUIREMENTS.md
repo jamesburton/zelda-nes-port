@@ -12,9 +12,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **DECODE-01**: Decoder parses iNES header and extracts PRG ROM banks correctly (8x16KB, MMC1 mapper)
 - [x] **DECODE-02**: Decoder extracts all tile/sprite graphics from PRG-ROM banks (CHR-RAM format, 2bpp 8x8 tiles)
 - [x] **DECODE-03**: Decoder applies correct NES palettes to extracted tiles (system palette + context-specific palette tables)
-- [ ] **DECODE-04**: Decoder exports organized PNG sprite sheets with correct palette colors
-- [ ] **DECODE-05**: Decoder extracts all 128 overworld screen layouts (column-based compression decoded)
-- [ ] **DECODE-06**: Decoder extracts all dungeon room layouts for both quests (42 room templates, quest-specific screen tables)
+- [x] **DECODE-04**: Decoder exports organized PNG sprite sheets with correct palette colors
+- [x] **DECODE-05**: Decoder extracts all 128 overworld screen layouts (column-based compression decoded)
+- [x] **DECODE-06**: Decoder extracts all dungeon room layouts for both quests (42 room templates, quest-specific screen tables)
 - [ ] **DECODE-07**: Decoder extracts enemy placement data per screen (monster type tables + placement data)
 - [ ] **DECODE-08**: Decoder extracts item, shop, and cave data (store data, item codes, cave contents)
 - [ ] **DECODE-09**: Decoder extracts audio/music sequence data from ROM
@@ -108,9 +108,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DECODE-01 | Phase 1 | Complete |
 | DECODE-02 | Phase 1 | Complete |
 | DECODE-03 | Phase 1 | Complete |
-| DECODE-04 | Phase 1 | Pending |
-| DECODE-05 | Phase 1 | Pending |
-| DECODE-06 | Phase 1 | Pending |
+| DECODE-04 | Phase 1 | Complete |
+| DECODE-05 | Phase 1 | Complete |
+| DECODE-06 | Phase 1 | Complete |
 | DECODE-07 | Phase 1 | Pending |
 | DECODE-08 | Phase 1 | Pending |
 | DECODE-09 | Phase 1 | Pending |
