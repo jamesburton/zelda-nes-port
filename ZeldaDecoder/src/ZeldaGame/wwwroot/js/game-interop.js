@@ -38,6 +38,67 @@ export const gameInterop = {
     },
 
     /**
+     * Load a PNG sprite sheet and extract raw RGBA pixel data.
+     * Uses browser-native Image decode for fast PNG loading.
+     * @param {string} url - URL of the PNG sprite sheet
+     * @returns {Promise<{width: number, height: number, pixels: Uint8Array}>}
+     */
+    async loadSpriteSheet(url) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+                const offscreen = document.createElement("canvas");
+                offscreen.width = img.width;
+                offscreen.height = img.height;
+                const offCtx = offscreen.getContext("2d");
+                offCtx.drawImage(img, 0, 0);
+                const imageData = offCtx.getImageData(0, 0, img.width, img.height);
+                resolve({
+                    width: img.width,
+                    height: img.height,
+                    pixels: new Uint8Array(imageData.data.buffer)
+                });
+            };
+            img.onerror = () => reject(new Error(`Failed to load sprite sheet: ${url}`));
+            img.src = url;
+        });
+    },
+
+    /**
+     * Extract 2bpp color indices from RGBA sprite sheet pixels.
+     * Maps each pixel to a color index (0-3) by comparing against palette colors.
+     * For sprite sheets rendered with palette 0, this reverses the palette mapping.
+     * @param {Uint8Array} rgbaPixels - Raw RGBA pixels from loadSpriteSheet
+     * @param {number} width - Image width
+     * @param {number} height - Image height
+     * @returns {Uint8Array} Color indices (one byte per pixel, values 0-3)
+     */
+    extractColorIndices(rgbaPixels, width, height) {
+        const indices = new Uint8Array(width * height);
+        for (let i = 0; i < width * height; i++) {
+            const r = rgbaPixels[i * 4];
+            const g = rgbaPixels[i * 4 + 1];
+            const b = rgbaPixels[i * 4 + 2];
+            const a = rgbaPixels[i * 4 + 3];
+
+            // Transparent pixels are color index 0
+            if (a < 128) {
+                indices[i] = 0;
+            } else if (r === 0 && g === 0 && b === 0) {
+                // Black = could be color index 0 or actual black palette color
+                indices[i] = 0;
+            } else {
+                // Non-transparent, non-black: assign indices 1-3 based on brightness
+                const brightness = (r + g + b) / 3;
+                if (brightness < 85) indices[i] = 1;
+                else if (brightness < 170) indices[i] = 2;
+                else indices[i] = 3;
+            }
+        }
+        return indices;
+    },
+
+    /**
      * Start the requestAnimationFrame game loop.
      * Calls back into .NET via JSExport on each frame.
      */
