@@ -20,7 +20,11 @@ public static class OutputManager
     /// </summary>
     public static void EnsureDirectories(string outputRoot)
     {
-        throw new NotImplementedException();
+        Directory.CreateDirectory(outputRoot);
+        foreach (var subdir in Subdirectories)
+        {
+            Directory.CreateDirectory(Path.Combine(outputRoot, subdir));
+        }
     }
 
     /// <summary>
@@ -28,6 +32,6 @@ public static class OutputManager
     /// </summary>
     public static string GetPath(string outputRoot, string category, string filename)
     {
-        throw new NotImplementedException();
+        return Path.Combine(outputRoot, category, filename);
     }
 }

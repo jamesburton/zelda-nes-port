@@ -1,5 +1,8 @@
 using System.CommandLine;
+using ZeldaDecoder.Export;
+using ZeldaDecoder.Palettes;
 using ZeldaDecoder.Rom;
+using ZeldaDecoder.Tiles;
 
 var romPathArg = new Argument<FileInfo>("rom-path")
 {
@@ -12,16 +15,49 @@ var outputOption = new Option<DirectoryInfo>("--output", "-o")
     DefaultValueFactory = (_) => new DirectoryInfo("./output")
 };
 
+var scaleOption = new Option<int>("--scale", "-s")
+{
+    Description = "Scale factor for exported PNGs (1, 2, 4)",
+    DefaultValueFactory = (_) => 1
+};
+
+var alphaColorOption = new Option<string?>("--alpha-color")
+{
+    Description = "Background color for palette index 0 (e.g., #FF00FF). Default: transparent."
+};
+
 var rootCommand = new RootCommand("ZeldaDecoder - Extract game data from The Legend of Zelda NES ROM");
 
 var tilesCommand = new Command("tiles", "Extract tile pattern data");
 tilesCommand.Add(romPathArg);
 tilesCommand.Add(outputOption);
+tilesCommand.Add(scaleOption);
+tilesCommand.Add(alphaColorOption);
 tilesCommand.SetAction((parseResult) =>
 {
     var romPath = parseResult.GetValue(romPathArg)!;
+    var output = parseResult.GetValue(outputOption)!;
+    var scale = parseResult.GetValue(scaleOption);
+    var alphaColor = parseResult.GetValue(alphaColorOption);
     ValidateRom(romPath);
-    Console.WriteLine("Tile extraction not implemented yet.");
+
+    Console.WriteLine("Reading ROM...");
+    var rom = RomReader.Read(romPath.FullName);
+
+    Console.WriteLine("Extracting tiles...");
+    var tables = TileDecoder.ExtractAllTables(rom);
+    Console.WriteLine($"Found {tables.Count} pattern tables.");
+
+    Console.WriteLine("Extracting palettes...");
+    var palettes = PaletteExtractor.ExtractPalettes(rom);
+    Console.WriteLine($"Found {palettes.Count} palette sets.");
+
+    OutputManager.EnsureDirectories(output.FullName);
+
+    Console.WriteLine("Exporting sprite sheets...");
+    SpriteSheetExporter.ExportNamedSheets(rom, tables, palettes, output.FullName, scale);
+
+    Console.WriteLine($"Tile extraction complete. Output: {output.FullName}/graphics/");
 });
 
 var overworldCommand = new Command("overworld", "Extract overworld map data");
