@@ -1,1 +1,82 @@
-﻿Console.WriteLine("Hello, World!");
+using System.CommandLine;
+using ZeldaDecoder.Rom;
+
+var romPathArg = new Argument<FileInfo>("rom-path")
+{
+    Description = "Path to zelda.nes ROM file"
+};
+
+var outputOption = new Option<DirectoryInfo>("--output", "-o")
+{
+    Description = "Output directory for extracted data",
+    DefaultValueFactory = (_) => new DirectoryInfo("./output")
+};
+
+var rootCommand = new RootCommand("ZeldaDecoder - Extract game data from The Legend of Zelda NES ROM");
+
+var tilesCommand = new Command("tiles", "Extract tile pattern data");
+tilesCommand.Add(romPathArg);
+tilesCommand.Add(outputOption);
+tilesCommand.SetAction((parseResult) =>
+{
+    var romPath = parseResult.GetValue(romPathArg)!;
+    ValidateRom(romPath);
+    Console.WriteLine("Tile extraction not implemented yet.");
+});
+
+var overworldCommand = new Command("overworld", "Extract overworld map data");
+overworldCommand.Add(romPathArg);
+overworldCommand.Add(outputOption);
+overworldCommand.SetAction((parseResult) =>
+{
+    var romPath = parseResult.GetValue(romPathArg)!;
+    ValidateRom(romPath);
+    Console.WriteLine("Overworld extraction not implemented yet.");
+});
+
+var dungeonsCommand = new Command("dungeons", "Extract dungeon room data");
+dungeonsCommand.Add(romPathArg);
+dungeonsCommand.Add(outputOption);
+dungeonsCommand.SetAction((parseResult) =>
+{
+    var romPath = parseResult.GetValue(romPathArg)!;
+    ValidateRom(romPath);
+    Console.WriteLine("Dungeon extraction not implemented yet.");
+});
+
+var allCommand = new Command("all", "Extract all game data");
+allCommand.Add(romPathArg);
+allCommand.Add(outputOption);
+allCommand.SetAction((parseResult) =>
+{
+    var romPath = parseResult.GetValue(romPathArg)!;
+    ValidateRom(romPath);
+    Console.WriteLine("Full extraction not implemented yet.");
+});
+
+rootCommand.Add(tilesCommand);
+rootCommand.Add(overworldCommand);
+rootCommand.Add(dungeonsCommand);
+rootCommand.Add(allCommand);
+
+return rootCommand.Parse(args).Invoke();
+
+static void ValidateRom(FileInfo romFile)
+{
+    if (!romFile.Exists)
+    {
+        Console.Error.WriteLine($"Error: ROM file not found: {romFile.FullName}");
+        Environment.Exit(1);
+    }
+
+    using var stream = romFile.OpenRead();
+    var magic = new byte[4];
+    if (stream.Read(magic, 0, 4) < 4 ||
+        magic[0] != 0x4E || magic[1] != 0x45 || magic[2] != 0x53 || magic[3] != 0x1A)
+    {
+        Console.Error.WriteLine($"Error: {romFile.Name} is not a valid iNES ROM file.");
+        Environment.Exit(1);
+    }
+
+    Console.WriteLine($"ROM validated: {romFile.Name}");
+}
