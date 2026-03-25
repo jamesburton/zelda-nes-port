@@ -2,6 +2,7 @@ using System.CommandLine;
 using ZeldaDecoder.Export;
 using ZeldaDecoder.Palettes;
 using ZeldaDecoder.Rom;
+using ZeldaDecoder.Dungeons;
 using ZeldaDecoder.Overworld;
 using ZeldaDecoder.Tiles;
 
@@ -97,11 +98,34 @@ overworldCommand.SetAction((parseResult) =>
 var dungeonsCommand = new Command("dungeons", "Extract dungeon room data");
 dungeonsCommand.Add(romPathArg);
 dungeonsCommand.Add(outputOption);
+dungeonsCommand.Add(scaleOption);
 dungeonsCommand.SetAction((parseResult) =>
 {
     var romPath = parseResult.GetValue(romPathArg)!;
+    var output = parseResult.GetValue(outputOption)!;
+    var scale = parseResult.GetValue(scaleOption);
     ValidateRom(romPath);
-    Console.WriteLine("Dungeon extraction not implemented yet.");
+
+    Console.WriteLine("Reading ROM...");
+    var rom = RomReader.Read(romPath.FullName);
+
+    Console.WriteLine("Decoding dungeon rooms...");
+    var dungeonData = DungeonDecoder.DecodeDungeons(rom);
+    Console.WriteLine($"Decoded {dungeonData.RoomTemplates.Length} room templates.");
+
+    OutputManager.EnsureDirectories(output.FullName);
+
+    Console.WriteLine("Exporting dungeon JSON...");
+    DungeonExporter.ExportDungeonJson(dungeonData,
+        OutputManager.GetPath(output.FullName, "dungeons", ""));
+
+    Console.WriteLine("Generating room previews...");
+    var tables = TileDecoder.ExtractAllTables(rom);
+    var palettes = PaletteExtractor.ExtractPalettes(rom);
+    DungeonExporter.ExportRoomPreviews(dungeonData, tables, palettes,
+        OutputManager.GetPath(output.FullName, "dungeons", ""), scale);
+
+    Console.WriteLine($"Dungeon extraction complete. Output: {output.FullName}/dungeons/");
 });
 
 var allCommand = new Command("all", "Extract all game data");
