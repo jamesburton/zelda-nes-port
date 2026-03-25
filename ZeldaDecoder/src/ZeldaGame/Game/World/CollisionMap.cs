@@ -50,6 +50,9 @@ public sealed class CollisionMap
     /// </summary>
     public bool IsSolid(int pixelX, int pixelY)
     {
+        // Negative pixel coords are out of bounds (solid)
+        if (pixelX < 0 || pixelY < 0) return true;
+
         int gx = pixelX / MetatileSize;
         int gy = pixelY / MetatileSize;
         var type = this[gx, gy];
