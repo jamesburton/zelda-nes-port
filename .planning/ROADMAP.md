@@ -49,7 +49,7 @@ Plans:
 **Plans**: 5 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Blazor WASM project foundation: pixel buffer, game loop, JS interop, input system
+- [x] 02-01-PLAN.md — Blazor WASM project foundation: pixel buffer, game loop, JS interop, input system
 - [ ] 02-02-PLAN.md — Data loading pipeline, overworld rendering, HUD, and collision maps
 - [ ] 02-03-PLAN.md — Player movement with NES-faithful grid alignment and collision detection
 - [ ] 02-04-PLAN.md — Screen transitions, dungeon rendering, and cave/dungeon entry
@@ -95,6 +95,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. ROM Decoder | 3/3 | Complete    | 2026-03-25 |
-| 2. Rendering Engine and Core Gameplay | 0/5 | Not started | - |
+| 2. Rendering Engine and Core Gameplay | 1/5 | In progress | - |
 | 3. Complete Game Content | 0/3 | Not started | - |
 | 4. Audio, Save, and Polish | 0/2 | Not started | - |

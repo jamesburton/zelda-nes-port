@@ -22,9 +22,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Rendering Engine
 
-- [ ] **RENDER-01**: Game renders at NES-native 256x240 resolution with pixel-perfect tile accuracy
-- [ ] **RENDER-02**: Game loop runs at stable 60fps using requestAnimationFrame driving C# game loop
-- [ ] **RENDER-03**: Rendering uses pixel buffer pattern (full frame composited in C#, single putImageData per frame)
+- [x] **RENDER-01**: Game renders at NES-native 256x240 resolution with pixel-perfect tile accuracy
+- [x] **RENDER-02**: Game loop runs at stable 60fps using requestAnimationFrame driving C# game loop
+- [x] **RENDER-03**: Rendering uses pixel buffer pattern (full frame composited in C#, single putImageData per frame)
 - [ ] **RENDER-04**: Overworld renders all 128 screens from decoded JSON data with correct tilesets
 - [ ] **RENDER-05**: Dungeons render with correct room layouts, tilesets, and door states
 - [ ] **RENDER-06**: HUD renders correctly as fixed top section (hearts, rupees, keys, current item, minimap)
@@ -72,7 +72,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Input & UI
 
-- [ ] **INPUT-01**: Keyboard controls mapped to NES controller (arrows + two action buttons + start + select)
+- [x] **INPUT-01**: Keyboard controls mapped to NES controller (arrows + two action buttons + start + select)
 - [ ] **INPUT-02**: Inventory/pause screen accessible and functional for item selection
 - [ ] **INPUT-03**: Title screen and file select screen functional
 - [ ] **INPUT-04**: Save/continue persists game state to browser storage (localStorage or IndexedDB)
@@ -115,9 +115,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DECODE-08 | Phase 1 | Complete |
 | DECODE-09 | Phase 1 | Complete |
 | DECODE-10 | Phase 1 | Complete |
-| RENDER-01 | Phase 2 | Pending |
-| RENDER-02 | Phase 2 | Pending |
-| RENDER-03 | Phase 2 | Pending |
+| RENDER-01 | Phase 2 | Complete |
+| RENDER-02 | Phase 2 | Complete |
+| RENDER-03 | Phase 2 | Complete |
 | RENDER-04 | Phase 2 | Pending |
 | RENDER-05 | Phase 2 | Pending |
 | RENDER-06 | Phase 2 | Pending |
@@ -127,7 +127,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLAYER-03 | Phase 2 | Pending |
 | PLAYER-04 | Phase 2 | Pending |
 | COMBAT-01 | Phase 2 | Pending |
-| INPUT-01 | Phase 2 | Pending |
+| INPUT-01 | Phase 2 | Complete |
 | COMBAT-02 | Phase 3 | Pending |
 | COMBAT-03 | Phase 3 | Pending |
 | COMBAT-04 | Phase 3 | Pending |
