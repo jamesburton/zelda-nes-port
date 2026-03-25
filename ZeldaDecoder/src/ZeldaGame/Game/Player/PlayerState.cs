@@ -1,0 +1,49 @@
+using ZeldaGame.Engine;
+
+namespace ZeldaGame.Game.Player;
+
+/// <summary>
+/// Stores all mutable player state: position, direction, health, animation, and combat state.
+/// Position is in game-area coordinates (relative to HUD bottom edge).
+/// </summary>
+public sealed class PlayerState
+{
+    // --- Position (pixel + subpixel) ---
+    public int X { get; set; } = 120;
+    public int Y { get; set; } = 136;
+
+    /// <summary>Subpixel accumulator for X (0-255 range, 256 = 1 full pixel).</summary>
+    public int SubX { get; set; }
+
+    /// <summary>Subpixel accumulator for Y (0-255 range, 256 = 1 full pixel).</summary>
+    public int SubY { get; set; }
+
+    // --- Direction and movement ---
+    public Direction Facing { get; set; } = Direction.Up;
+    public bool IsMoving { get; set; }
+
+    // --- Health ---
+    /// <summary>HP in half-hearts. 6 = 3 full hearts.</summary>
+    public int HP { get; set; } = 6;
+    public int MaxHP { get; set; } = 6;
+
+    // --- Combat ---
+    public bool IsAttacking { get; set; }
+
+    // --- Animation ---
+    /// <summary>0 or 1 for walking animation frame.</summary>
+    public int AnimationFrame { get; set; }
+
+    /// <summary>Pixel distance counter, toggles AnimationFrame every 8px.</summary>
+    public int AnimationCounter { get; set; }
+
+    // --- Invincibility and Knockback ---
+    /// <summary>Frames remaining of invincibility after taking damage (0 = vulnerable).</summary>
+    public int InvincibilityTimer { get; set; }
+
+    /// <summary>Frames remaining of knockback movement.</summary>
+    public int KnockbackTimer { get; set; }
+
+    /// <summary>Direction of knockback push.</summary>
+    public Direction KnockbackDirection { get; set; } = Direction.None;
+}

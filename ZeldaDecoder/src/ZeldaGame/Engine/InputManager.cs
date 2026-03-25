@@ -117,7 +117,7 @@ public readonly struct InputState
     private readonly bool[] _current;
     private readonly bool[] _previous;
 
-    internal InputState(bool[] current, bool[] previous)
+    public InputState(bool[] current, bool[] previous)
     {
         // Copy to make this a snapshot
         _current = (bool[])current.Clone();
