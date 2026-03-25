@@ -105,13 +105,58 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| *(populated during roadmap creation)* | | |
+| DECODE-01 | Phase 1 | Pending |
+| DECODE-02 | Phase 1 | Pending |
+| DECODE-03 | Phase 1 | Pending |
+| DECODE-04 | Phase 1 | Pending |
+| DECODE-05 | Phase 1 | Pending |
+| DECODE-06 | Phase 1 | Pending |
+| DECODE-07 | Phase 1 | Pending |
+| DECODE-08 | Phase 1 | Pending |
+| DECODE-09 | Phase 1 | Pending |
+| DECODE-10 | Phase 1 | Pending |
+| RENDER-01 | Phase 2 | Pending |
+| RENDER-02 | Phase 2 | Pending |
+| RENDER-03 | Phase 2 | Pending |
+| RENDER-04 | Phase 2 | Pending |
+| RENDER-05 | Phase 2 | Pending |
+| RENDER-06 | Phase 2 | Pending |
+| RENDER-07 | Phase 2 | Pending |
+| PLAYER-01 | Phase 2 | Pending |
+| PLAYER-02 | Phase 2 | Pending |
+| PLAYER-03 | Phase 2 | Pending |
+| PLAYER-04 | Phase 2 | Pending |
+| COMBAT-01 | Phase 2 | Pending |
+| INPUT-01 | Phase 2 | Pending |
+| COMBAT-02 | Phase 3 | Pending |
+| COMBAT-03 | Phase 3 | Pending |
+| COMBAT-04 | Phase 3 | Pending |
+| COMBAT-05 | Phase 3 | Pending |
+| COMBAT-06 | Phase 3 | Pending |
+| COMBAT-07 | Phase 3 | Pending |
+| COMBAT-08 | Phase 3 | Pending |
+| ENEMY-01 | Phase 3 | Pending |
+| ENEMY-02 | Phase 3 | Pending |
+| ENEMY-03 | Phase 3 | Pending |
+| ENEMY-04 | Phase 3 | Pending |
+| ENEMY-05 | Phase 3 | Pending |
+| PROG-01 | Phase 3 | Pending |
+| PROG-02 | Phase 3 | Pending |
+| PROG-03 | Phase 3 | Pending |
+| PROG-04 | Phase 3 | Pending |
+| PROG-05 | Phase 3 | Pending |
+| INPUT-02 | Phase 3 | Pending |
+| AUDIO-01 | Phase 4 | Pending |
+| AUDIO-02 | Phase 4 | Pending |
+| AUDIO-03 | Phase 4 | Pending |
+| INPUT-03 | Phase 4 | Pending |
+| INPUT-04 | Phase 4 | Pending |
 
 **Coverage:**
-- v1 requirements: 35 total
-- Mapped to phases: 0
-- Unmapped: 35 ⚠️
+- v1 requirements: 46 total
+- Mapped to phases: 46
+- Unmapped: 0
 
 ---
 *Requirements defined: 2025-03-25*
-*Last updated: 2025-03-25 after initial definition*
+*Last updated: 2026-03-25 after roadmap creation*
