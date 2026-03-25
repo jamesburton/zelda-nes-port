@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-03-25T23:01:32Z"
-last_activity: 2026-03-25 — Plan 02-01 complete (Blazor WASM engine foundation)
+stopped_at: Completed 02-03-PLAN.md
+last_updated: "2026-03-25T23:15:20Z"
+last_activity: 2026-03-25 — Plan 02-03 complete (Player movement and rendering)
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 13
-  completed_plans: 4
-  percent: 31
+  completed_plans: 5
+  percent: 38
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-25)
 
 **Core value:** Pixel-perfect faithful recreation of the complete original Legend of Zelda, playable in a browser via Blazor
-**Current focus:** Phase 2: Rendering Engine and Core Gameplay (plan 1 of 5 complete)
+**Current focus:** Phase 2: Rendering Engine and Core Gameplay (plan 3 of 5 complete)
 
 ## Current Position
 
 Phase: 2 of 4 (Rendering Engine and Core Gameplay)
-Plan: 1 of 5 in current phase
+Plan: 3 of 5 in current phase
 Status: Executing
-Last activity: 2026-03-25 — Plan 02-01 complete (Blazor WASM engine foundation)
+Last activity: 2026-03-25 — Plan 02-03 complete (Player movement and rendering)
 
-Progress: [###░░░░░░░] 31%
+Progress: [#####░░░░░] 46%
 
 ## Performance Metrics
 
@@ -44,10 +44,10 @@ Progress: [###░░░░░░░] 31%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. ROM Decoder | 3/3 | 81 min | 27 min |
-| 2. Rendering Engine | 1/5 | 7 min | 7 min |
+| 2. Rendering Engine | 2/5 | 16 min | 8 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (24 min), 01-02 (45 min), 01-03 (12 min), 02-01 (7 min)
+- Last 5 plans: 01-01 (24 min), 01-02 (45 min), 01-03 (12 min), 02-01 (7 min), 02-03 (9 min)
 - Trend: accelerating
 
 *Updated after each plan completion*
@@ -76,6 +76,10 @@ Recent decisions affecting current work:
 - JSImport/JSExport with MemoryView ArraySegment for zero-copy pixel buffer transfer (not IJSRuntime)
 - InputManager uses backing-field setter to re-evaluate button state on scheme switch
 - GameLoop exposes UpdateCount/RenderCount for testability without browser context
+- Subpixel movement: 96/256 per tick x 4 ticks/frame = 1.5px/frame (NES-faithful)
+- Grid correction nudges perpendicular axis 1px/tick toward nearest 8px line
+- CollisionMap treats out-of-bounds and negative coords as solid
+- PlayerRenderer uses SpriteFrame lookup table with flip flag for Left/Right mirroring
 
 ### Pending Todos
 
@@ -87,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-25T23:01:32Z
-Stopped at: Completed 02-01-PLAN.md
-Resume file: .planning/phases/02-rendering-engine-and-core-gameplay/02-01-SUMMARY.md
+Last session: 2026-03-25T23:15:20Z
+Stopped at: Completed 02-03-PLAN.md
+Resume file: .planning/phases/02-rendering-engine-and-core-gameplay/02-03-SUMMARY.md

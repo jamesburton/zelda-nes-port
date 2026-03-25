@@ -32,8 +32,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Player & Movement
 
-- [ ] **PLAYER-01**: Player moves in 4 directions with NES-accurate speed and grid alignment
-- [ ] **PLAYER-02**: Tile-based collision detection prevents movement through walls and obstacles
+- [x] **PLAYER-01**: Player moves in 4 directions with NES-accurate speed and grid alignment
+- [x] **PLAYER-02**: Tile-based collision detection prevents movement through walls and obstacles
 - [ ] **PLAYER-03**: Player can enter caves, dungeons, and staircases via correct trigger tiles
 - [ ] **PLAYER-04**: Player takes damage from enemies with correct knockback distance and invincibility frames
 
@@ -122,8 +122,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RENDER-05 | Phase 2 | Pending |
 | RENDER-06 | Phase 2 | Pending |
 | RENDER-07 | Phase 2 | Pending |
-| PLAYER-01 | Phase 2 | Pending |
-| PLAYER-02 | Phase 2 | Pending |
+| PLAYER-01 | Phase 2 | Complete |
+| PLAYER-02 | Phase 2 | Complete |
 | PLAYER-03 | Phase 2 | Pending |
 | PLAYER-04 | Phase 2 | Pending |
 | COMBAT-01 | Phase 2 | Pending |
