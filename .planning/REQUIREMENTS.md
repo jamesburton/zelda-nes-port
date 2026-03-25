@@ -15,10 +15,10 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **DECODE-04**: Decoder exports organized PNG sprite sheets with correct palette colors
 - [x] **DECODE-05**: Decoder extracts all 128 overworld screen layouts (column-based compression decoded)
 - [x] **DECODE-06**: Decoder extracts all dungeon room layouts for both quests (42 room templates, quest-specific screen tables)
-- [ ] **DECODE-07**: Decoder extracts enemy placement data per screen (monster type tables + placement data)
-- [ ] **DECODE-08**: Decoder extracts item, shop, and cave data (store data, item codes, cave contents)
-- [ ] **DECODE-09**: Decoder extracts audio/music sequence data from ROM
-- [ ] **DECODE-10**: Decoder outputs all extracted data as structured JSON consumable by any platform target
+- [x] **DECODE-07**: Decoder extracts enemy placement data per screen (monster type tables + placement data)
+- [x] **DECODE-08**: Decoder extracts item, shop, and cave data (store data, item codes, cave contents)
+- [x] **DECODE-09**: Decoder extracts audio/music sequence data from ROM
+- [x] **DECODE-10**: Decoder outputs all extracted data as structured JSON consumable by any platform target
 
 ### Rendering Engine
 
@@ -111,10 +111,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DECODE-04 | Phase 1 | Complete |
 | DECODE-05 | Phase 1 | Complete |
 | DECODE-06 | Phase 1 | Complete |
-| DECODE-07 | Phase 1 | Pending |
-| DECODE-08 | Phase 1 | Pending |
-| DECODE-09 | Phase 1 | Pending |
-| DECODE-10 | Phase 1 | Pending |
+| DECODE-07 | Phase 1 | Complete |
+| DECODE-08 | Phase 1 | Complete |
+| DECODE-09 | Phase 1 | Complete |
+| DECODE-10 | Phase 1 | Complete |
 | RENDER-01 | Phase 2 | Pending |
 | RENDER-02 | Phase 2 | Pending |
 | RENDER-03 | Phase 2 | Pending |

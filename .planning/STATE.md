@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-03-25T19:47:00Z"
-last_activity: 2026-03-25 — Plan 01-02 complete (sprite sheets, overworld, dungeons)
+stopped_at: Completed 01-03-PLAN.md
+last_updated: "2026-03-25T19:38:00Z"
+last_activity: 2026-03-25 — Plan 01-03 complete (enemies, items, audio, CLI all command)
 progress:
   total_phases: 4
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 11
-  completed_plans: 2
-  percent: 18
+  completed_plans: 3
+  percent: 27
 ---
 
 # Project State
@@ -21,33 +21,33 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-25)
 
 **Core value:** Pixel-perfect faithful recreation of the complete original Legend of Zelda, playable in a browser via Blazor
-**Current focus:** Phase 1: ROM Decoder
+**Current focus:** Phase 1 COMPLETE. Ready for Phase 2: Rendering Engine
 
 ## Current Position
 
-Phase: 1 of 4 (ROM Decoder)
-Plan: 2 of 3 in current phase
+Phase: 1 of 4 (ROM Decoder) -- COMPLETE
+Plan: 3 of 3 in current phase (all done)
 Status: Executing
-Last activity: 2026-03-25 — Plan 01-02 complete (sprite sheets, overworld, dungeons)
+Last activity: 2026-03-25 — Plan 01-03 complete (enemies, items, audio, CLI all command)
 
-Progress: [##░░░░░░░░] 18%
+Progress: [###░░░░░░░] 27%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 35 min
-- Total execution time: 1.2 hours
+- Total plans completed: 3
+- Average duration: 27 min
+- Total execution time: 1.4 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. ROM Decoder | 2/3 | 69 min | 35 min |
+| 1. ROM Decoder | 3/3 | 81 min | 27 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (24 min), 01-02 (45 min)
-- Trend: stable
+- Last 5 plans: 01-01 (24 min), 01-02 (45 min), 01-03 (12 min)
+- Trend: accelerating
 
 *Updated after each plan completion*
 
@@ -68,6 +68,10 @@ Recent decisions affecting current work:
 - SixLabors.ImageSharp for PNG generation (pure .NET, no native deps)
 - Column-based overworld decompression with fallback scanning for ROM offsets
 - Palette application functional but has room for refinement
+- Enemy types use curated stat data combined with ROM stat table scanning
+- Audio extraction is best-effort with pointer table scanning and heuristic fallback
+- ManifestGenerator scans actual output directory for accuracy
+- --strict flag on root command applies to all subcommands
 
 ### Pending Todos
 
@@ -79,6 +83,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-25T19:47:00Z
-Stopped at: Completed 01-02-PLAN.md
-Resume file: .planning/phases/01-rom-decoder/01-02-SUMMARY.md
+Last session: 2026-03-25T19:38:00Z
+Stopped at: Completed 01-03-PLAN.md
+Resume file: .planning/phases/01-rom-decoder/01-03-SUMMARY.md
