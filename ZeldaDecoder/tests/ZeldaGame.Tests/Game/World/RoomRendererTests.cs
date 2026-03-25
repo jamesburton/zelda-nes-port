@@ -1,0 +1,189 @@
+using FluentAssertions;
+using ZeldaGame.Data;
+using ZeldaGame.Engine;
+using ZeldaGame.Game.World;
+
+namespace ZeldaGame.Tests.Game.World;
+
+public class RoomRendererTests
+{
+    /// <summary>
+    /// Creates a minimal TileLookup that can render tiles for testing.
+    /// Uses a simple SpriteAtlas with identifiable pixel patterns.
+    /// </summary>
+    private static TileLookup CreateTestTileLookup()
+    {
+        // Create a simple atlas with 256 tiles, each tile has all pixels set to its tile index % 4
+        var pixelData = new byte[256 * 64]; // 256 tiles * 64 pixels each
+        for (int tileId = 0; tileId < 256; tileId++)
+        {
+            int baseOffset = tileId * 64;
+            byte colorIndex = (byte)((tileId % 3) + 1); // 1, 2, or 3 (non-transparent)
+            for (int p = 0; p < 64; p++)
+            {
+                pixelData[baseOffset + p] = colorIndex;
+            }
+        }
+        var atlas = new SpriteAtlas(pixelData, 256);
+
+        // Create simple palette data
+        var palettes = new PaletteData[]
+        {
+            new PaletteData
+            {
+                Palettes = new[]
+                {
+                    new[] { "0x0F", "0x00", "0x10", "0x30" },
+                    new[] { "0x0F", "0x01", "0x11", "0x21" },
+                    new[] { "0x0F", "0x06", "0x16", "0x26" },
+                    new[] { "0x0F", "0x09", "0x19", "0x29" }
+                }
+            }
+        };
+
+        var lookup = new TileLookup();
+        lookup.PreComputeAll(atlas, palettes);
+        return lookup;
+    }
+
+    [Fact]
+    public void RoomRenderer_Constants_CorrectDimensions()
+    {
+        // Dungeon room is 12x7 metatiles
+        RoomRenderer.RoomCols.Should().Be(12);
+        RoomRenderer.RoomRows.Should().Be(7);
+
+        // Room pixel size: 192x112
+        RoomRenderer.RoomPixelWidth.Should().Be(192);
+        RoomRenderer.RoomPixelHeight.Should().Be(112);
+
+        // Border: 32px on each side
+        RoomRenderer.BorderSize.Should().Be(32);
+    }
+
+    [Fact]
+    public void RoomRenderer_RoomRendersAtCorrectCenteredPosition()
+    {
+        var buffer = new PixelBuffer();
+        buffer.Clear(0xFF, 0x00, 0x00, 0xFF); // Red background
+
+        var room = CreateTestRoom();
+        var metatiles = MetatileData.CreateDefault();
+        var tileLookup = CreateTestTileLookup();
+
+        RoomRenderer.RenderRoom(buffer, room, metatiles, tileLookup);
+
+        // Room interior starts at (32, 88) absolute (32 X offset, 56 HUD + 32 border)
+        // The border area should have been drawn (not red)
+        var borderPixel = buffer.RawBuffer[((56 + 0) * 256 + 0) * 4]; // Top-left of game area
+        borderPixel.Should().NotBe(0xFF, "border should overwrite the red background");
+
+        // Inside the room area (32, 88) should also not be red
+        var roomPixel = buffer.RawBuffer[((88 + 0) * 256 + 32) * 4];
+        roomPixel.Should().NotBe(0xFF, "room interior should be rendered");
+    }
+
+    [Fact]
+    public void RoomRenderer_BorderRendersAroundRoom()
+    {
+        var buffer = new PixelBuffer();
+        buffer.Clear(0xFF, 0x00, 0x00, 0xFF); // Red background
+
+        var room = CreateTestRoom();
+        var metatiles = MetatileData.CreateDefault();
+        var tileLookup = CreateTestTileLookup();
+
+        RoomRenderer.RenderRoom(buffer, room, metatiles, tileLookup);
+
+        // Top border (game area top to room top): Y=56 to Y=88
+        // Should be dungeon wall color (0x10, 0x10, 0x10)
+        int borderY = 60; // Within top border
+        int borderX = 10; // Within left border
+        int offset = (borderY * 256 + borderX) * 4;
+        buffer.RawBuffer[offset].Should().Be(0x10, "top border should be dungeon wall color");
+    }
+
+    [Fact]
+    public void RoomRenderer_DoorOpenRendersAtCorrectPosition()
+    {
+        var buffer = new PixelBuffer();
+        buffer.Clear(0xFF, 0x00, 0x00, 0xFF);
+
+        var room = CreateTestRoom(northDoor: "Open");
+        var metatiles = MetatileData.CreateDefault();
+        var tileLookup = CreateTestTileLookup();
+
+        RoomRenderer.RenderRoom(buffer, room, metatiles, tileLookup);
+
+        // North door should be centered horizontally: (256-32)/2 = 112 to 144
+        // At Y=56 (top of game area), should be black opening (0x00)
+        int doorX = 128; // Center of north door
+        int doorY = 56 + 10; // Within north border
+        int offset = (doorY * 256 + doorX) * 4;
+        buffer.RawBuffer[offset].Should().Be(0x00, "north door opening should be black");
+    }
+
+    [Fact]
+    public void RoomRenderer_AccountsForHudHeightOffset()
+    {
+        // Room rendering should not touch the HUD area (top 56 pixels)
+        var buffer = new PixelBuffer();
+        buffer.Clear(0xFF, 0x00, 0xFF, 0xFF); // Magenta
+
+        var room = CreateTestRoom();
+        var metatiles = MetatileData.CreateDefault();
+        var tileLookup = CreateTestTileLookup();
+
+        RoomRenderer.RenderRoom(buffer, room, metatiles, tileLookup);
+
+        // HUD area (Y < 56) should still be magenta
+        int hudY = 30;
+        int hudOffset = (hudY * 256 + 128) * 4;
+        buffer.RawBuffer[hudOffset].Should().Be(0xFF, "HUD area should not be modified by room renderer");
+        buffer.RawBuffer[hudOffset + 1].Should().Be(0x00);
+        buffer.RawBuffer[hudOffset + 2].Should().Be(0xFF);
+    }
+
+    [Fact]
+    public void RoomRenderer_ParseDoorState_CorrectMappings()
+    {
+        RoomRenderer.ParseDoorState("Open").Should().Be(DoorState.Open);
+        RoomRenderer.ParseDoorState("Locked").Should().Be(DoorState.Locked);
+        RoomRenderer.ParseDoorState("Bombed").Should().Be(DoorState.Bombed);
+        RoomRenderer.ParseDoorState("Shutter").Should().Be(DoorState.Shutter);
+        RoomRenderer.ParseDoorState("Wall").Should().Be(DoorState.Wall);
+        RoomRenderer.ParseDoorState("Unknown").Should().Be(DoorState.Wall);
+    }
+
+    [Fact]
+    public void RoomRenderer_NullRoom_DoesNothing()
+    {
+        var buffer = new PixelBuffer();
+        buffer.Clear(0xAA, 0xBB, 0xCC, 0xFF);
+
+        var metatiles = MetatileData.CreateDefault();
+        var tileLookup = CreateTestTileLookup();
+
+        RoomRenderer.RenderRoom(buffer, null, metatiles, tileLookup);
+
+        // Buffer should be unchanged
+        buffer.RawBuffer[0].Should().Be(0xAA);
+    }
+
+    private static RoomEntry CreateTestRoom(string northDoor = "Wall", string southDoor = "Wall",
+                                             string eastDoor = "Wall", string westDoor = "Wall")
+    {
+        return new RoomEntry
+        {
+            Position = 0x33,
+            TemplateId = 1,
+            DoorStates = new DoorStates
+            {
+                North = northDoor,
+                South = southDoor,
+                East = eastDoor,
+                West = westDoor
+            }
+        };
+    }
+}
