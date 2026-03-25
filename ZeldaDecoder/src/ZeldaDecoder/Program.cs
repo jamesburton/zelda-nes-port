@@ -2,6 +2,7 @@ using System.CommandLine;
 using ZeldaDecoder.Export;
 using ZeldaDecoder.Palettes;
 using ZeldaDecoder.Rom;
+using ZeldaDecoder.Overworld;
 using ZeldaDecoder.Tiles;
 
 var romPathArg = new Argument<FileInfo>("rom-path")
@@ -63,11 +64,34 @@ tilesCommand.SetAction((parseResult) =>
 var overworldCommand = new Command("overworld", "Extract overworld map data");
 overworldCommand.Add(romPathArg);
 overworldCommand.Add(outputOption);
+overworldCommand.Add(scaleOption);
 overworldCommand.SetAction((parseResult) =>
 {
     var romPath = parseResult.GetValue(romPathArg)!;
+    var output = parseResult.GetValue(outputOption)!;
+    var scale = parseResult.GetValue(scaleOption);
     ValidateRom(romPath);
-    Console.WriteLine("Overworld extraction not implemented yet.");
+
+    Console.WriteLine("Reading ROM...");
+    var rom = RomReader.Read(romPath.FullName);
+
+    Console.WriteLine("Decoding overworld map...");
+    var overworldMap = OverworldDecoder.DecodeOverworld(rom);
+    Console.WriteLine($"Decoded {overworldMap.Screens.Length} screens with {overworldMap.ColumnDefinitions.Length} column definitions.");
+
+    OutputManager.EnsureDirectories(output.FullName);
+
+    Console.WriteLine("Exporting screens.json...");
+    OverworldMapExporter.ExportScreensJson(overworldMap,
+        OutputManager.GetPath(output.FullName, "overworld", "screens.json"));
+
+    Console.WriteLine("Generating composite overworld map...");
+    var tables = TileDecoder.ExtractAllTables(rom);
+    var palettes = PaletteExtractor.ExtractPalettes(rom);
+    OverworldMapExporter.ExportCompositeMap(overworldMap, tables, palettes,
+        OutputManager.GetPath(output.FullName, "overworld", "overworld-map.png"), scale);
+
+    Console.WriteLine($"Overworld extraction complete. Output: {output.FullName}/overworld/");
 });
 
 var dungeonsCommand = new Command("dungeons", "Extract dungeon room data");
