@@ -58,10 +58,10 @@ public class HudRendererTests
         renderer.Render(buffer, player);
 
         // Hearts should appear in the right portion of HUD (X > 176)
-        // Check a pixel in the hearts area
+        // Check a pixel inside the heart shape (col=1, row=0 of heart glyph)
         var raw = buffer.RawBuffer;
         int heartY = HudRenderer.HeartsRow * 8;
-        int heartX = HudRenderer.HeartsStartX;
+        int heartX = HudRenderer.HeartsStartX + 1; // col 1 of heart glyph is filled
         int offset = (heartY * PixelBuffer.Width + heartX) * 4;
         bool hasRender = raw[offset] != 0 || raw[offset + 1] != 0 || raw[offset + 2] != 0;
         hasRender.Should().BeTrue("hearts should render in the expected area");
@@ -79,9 +79,10 @@ public class HudRendererTests
         renderer.Render(buffer, player);
 
         // Should not crash, should render something in HUD area
+        // Check inside heart glyph (col=1 of first heart)
         var raw = buffer.RawBuffer;
         int heartY = HudRenderer.HeartsRow * 8;
-        int heartX = HudRenderer.HeartsStartX;
+        int heartX = HudRenderer.HeartsStartX + 1; // col 1 of heart glyph
         int offset = (heartY * PixelBuffer.Width + heartX) * 4;
         bool hasRender = raw[offset] != 0 || raw[offset + 1] != 0 || raw[offset + 2] != 0;
         hasRender.Should().BeTrue("heart display should render");

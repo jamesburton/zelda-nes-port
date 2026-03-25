@@ -1,4 +1,6 @@
+using ZeldaGame.Data;
 using ZeldaGame.Engine;
+using ZeldaGame.Game.HUD;
 using ZeldaGame.Game.Player;
 using ZeldaGame.Game.World;
 
@@ -29,6 +31,21 @@ public sealed class GameState
 
     /// <summary>Player sprite renderer.</summary>
     public PlayerRenderer PlayerRenderer { get; set; } = new();
+
+    /// <summary>HUD renderer for top 56 pixels.</summary>
+    public HudRenderer HudRenderer { get; set; } = new();
+
+    /// <summary>Overworld map (16x8 grid of screens).</summary>
+    public OverworldMap? OverworldMap { get; set; }
+
+    /// <summary>Current screen data for rendering.</summary>
+    public ScreenEntry? CurrentScreen { get; set; }
+
+    /// <summary>Metatile definitions for tile resolution.</summary>
+    public MetatileData? Metatiles { get; set; }
+
+    /// <summary>Pre-computed tile lookup for rendering.</summary>
+    public TileLookup? TileLookup { get; set; }
 
     // Screen edge detection constants (game area: 256x176)
     private const int GameAreaWidth = 256;
@@ -136,15 +153,20 @@ public sealed class GameState
 
     private void RenderPlaying(PixelBuffer buffer)
     {
-        // 1. Clear/render background (placeholder black)
+        // 1. Clear buffer
         buffer.Clear(0x00, 0x00, 0x00, 0xFF);
 
-        // 2. Render world tiles (TODO: Plan 02-04 screen rendering)
+        // 2. Render overworld screen tiles (below HUD)
+        if (CurrentScreen != null && Metatiles != null && TileLookup != null)
+        {
+            ScreenRenderer.RenderScreen(buffer, CurrentScreen, Metatiles, TileLookup);
+        }
 
         // 3. Render player sprite on top of background
         PlayerRenderer.Render(buffer, Player);
 
-        // 4. Render HUD (TODO: Plan 02-04)
+        // 4. Render HUD in top 56 pixels (overwrites any screen content there)
+        HudRenderer.Render(buffer, Player);
     }
 
     private void RenderScrollTransition(PixelBuffer buffer)
