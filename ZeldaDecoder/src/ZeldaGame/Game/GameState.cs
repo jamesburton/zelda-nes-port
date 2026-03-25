@@ -2,6 +2,7 @@ using ZeldaGame.Data;
 using ZeldaGame.Engine;
 using ZeldaGame.Game.HUD;
 using ZeldaGame.Game.Player;
+using ZeldaGame.Game.Transitions;
 using ZeldaGame.Game.World;
 
 namespace ZeldaGame.Game;
@@ -46,6 +47,18 @@ public sealed class GameState
 
     /// <summary>Pre-computed tile lookup for rendering.</summary>
     public TileLookup? TileLookup { get; set; }
+
+    /// <summary>Active scroll transition (non-null during ScrollTransition mode).</summary>
+    public ScrollTransition? ActiveScrollTransition { get; set; }
+
+    /// <summary>Active cascade wipe (non-null during CascadeWipe mode).</summary>
+    public CascadeWipe? ActiveCascadeWipe { get; set; }
+
+    /// <summary>Scene manager for overworld/dungeon/cave switching.</summary>
+    public SceneManager? SceneManager { get; set; }
+
+    /// <summary>Screen data before scroll transition (for rendering during scroll).</summary>
+    public ScreenEntry? OldScreen { get; set; }
 
     // Screen edge detection constants (game area: 256x176)
     private const int GameAreaWidth = 256;
@@ -107,7 +120,7 @@ public sealed class GameState
         }
     }
 
-    // --- Mode-specific update stubs ---
+    // --- Mode-specific update methods ---
 
     private void UpdateLoading(InputState input, double deltaMs)
     {
@@ -119,18 +132,69 @@ public sealed class GameState
         // Update player movement and collision
         PlayerController.Update(Player, input, CollisionMap);
 
-        // Detect screen edge transitions (detection only; actual transition in Plan 04)
+        // Detect screen edge transitions
         DetectScreenEdge();
+
+        // Detect cave/dungeon entry via collision type
+        DetectCaveEntry();
     }
 
     private void UpdateScrollTransition(double deltaMs)
     {
-        // Placeholder: screen scroll animation
+        if (ActiveScrollTransition == null) return;
+
+        ActiveScrollTransition.Update();
+
+        if (ActiveScrollTransition.IsComplete)
+        {
+            // Update position to new screen
+            int newRow = ActiveScrollTransition.NewRow;
+            int newCol = ActiveScrollTransition.NewCol;
+
+            if (SceneManager != null)
+            {
+                // Use SceneManager if available
+                if (SceneManager.CurrentScene == SceneType.Overworld && SceneManager.Overworld != null)
+                {
+                    SceneManager.Overworld.MoveToScreen(newRow, newCol);
+                    CurrentScreen = SceneManager.Overworld.GetCurrentScreen();
+                    if (CurrentScreen != null && Metatiles != null)
+                    {
+                        CollisionMap = CollisionMapBuilder.BuildFromScreen(CurrentScreen, Metatiles);
+                    }
+                }
+            }
+            else if (OverworldMap != null)
+            {
+                OverworldMap.MoveToScreen(newRow, newCol);
+                CurrentScreen = OverworldMap.GetCurrentScreen();
+                if (CurrentScreen != null && Metatiles != null)
+                {
+                    CollisionMap = CollisionMapBuilder.BuildFromScreen(CurrentScreen, Metatiles);
+                }
+            }
+
+            // Reposition player to opposite edge
+            RepositionPlayerAfterScroll(ActiveScrollTransition.Direction);
+
+            // Clean up transition
+            OldScreen = null;
+            ActiveScrollTransition = null;
+            Mode = GameMode.Playing;
+        }
     }
 
     private void UpdateCascadeWipe(double deltaMs)
     {
-        // Placeholder: cave/dungeon entry wipe
+        if (ActiveCascadeWipe == null) return;
+
+        ActiveCascadeWipe.Update();
+
+        if (ActiveCascadeWipe.IsComplete)
+        {
+            ActiveCascadeWipe = null;
+            Mode = GameMode.Playing;
+        }
     }
 
     private void UpdatePaused(InputState input)
@@ -143,7 +207,7 @@ public sealed class GameState
         // Placeholder: death animation
     }
 
-    // --- Mode-specific render stubs ---
+    // --- Mode-specific render methods ---
 
     private void RenderLoading(PixelBuffer buffer)
     {
@@ -171,14 +235,32 @@ public sealed class GameState
 
     private void RenderScrollTransition(PixelBuffer buffer)
     {
-        // Placeholder
         buffer.Clear(0x00, 0x00, 0x00, 0xFF);
+
+        if (ActiveScrollTransition != null && Metatiles != null && TileLookup != null)
+        {
+            ActiveScrollTransition.Render(buffer, OldScreen, CurrentScreen, Metatiles, TileLookup);
+        }
+
+        // HUD stays on top during scroll
+        HudRenderer.Render(buffer, Player);
     }
 
     private void RenderCascadeWipe(PixelBuffer buffer)
     {
-        // Placeholder
         buffer.Clear(0x00, 0x00, 0x00, 0xFF);
+
+        // Render the current scene behind the wipe
+        if (CurrentScreen != null && Metatiles != null && TileLookup != null)
+        {
+            ScreenRenderer.RenderScreen(buffer, CurrentScreen, Metatiles, TileLookup);
+        }
+
+        // Overlay the cascade wipe effect
+        ActiveCascadeWipe?.Render(buffer);
+
+        // HUD stays on top
+        HudRenderer.Render(buffer, Player);
     }
 
     private void RenderPaused(PixelBuffer buffer)
@@ -194,27 +276,107 @@ public sealed class GameState
     }
 
     /// <summary>
-    /// Detects if the player has reached a screen edge, which would trigger a scroll transition.
-    /// Sets up state for screen transition (actual scroll in Plan 04).
+    /// Detects if the player has reached a screen edge, triggering a scroll transition.
     /// </summary>
     private void DetectScreenEdge()
     {
-        // Player at screen edge? (using game-area coordinates, not screen coordinates)
+        TransitionDirection? direction = null;
+
         if (Player.X <= 0 && Player.Facing == Direction.Left)
-        {
-            // Would transition left
-        }
+            direction = TransitionDirection.Left;
         else if (Player.X >= GameAreaWidth - 16 && Player.Facing == Direction.Right)
-        {
-            // Would transition right
-        }
+            direction = TransitionDirection.Right;
         else if (Player.Y <= 0 && Player.Facing == Direction.Up)
-        {
-            // Would transition up
-        }
+            direction = TransitionDirection.Up;
         else if (Player.Y >= GameAreaHeight - 16 && Player.Facing == Direction.Down)
+            direction = TransitionDirection.Down;
+
+        if (direction == null) return;
+
+        // Check if adjacent screen exists
+        var map = SceneManager?.Overworld ?? OverworldMap;
+        if (map == null) return;
+
+        var adjacent = map.GetAdjacentScreen(direction.Value);
+        if (adjacent == null) return;
+
+        // Start scroll transition
+        int oldRow = map.CurrentRow;
+        int oldCol = map.CurrentCol;
+        int newRow = adjacent.Row;
+        int newCol = adjacent.Col;
+
+        OldScreen = CurrentScreen;
+        CurrentScreen = adjacent;
+
+        ActiveScrollTransition = new ScrollTransition(direction.Value, oldRow, oldCol, newRow, newCol);
+        Mode = GameMode.ScrollTransition;
+
+        // Freeze player during transition
+        Player.IsMoving = false;
+    }
+
+    /// <summary>
+    /// Detects if the player is standing on a cave/stairs collision tile.
+    /// Triggers cascade wipe for cave/dungeon entry.
+    /// </summary>
+    private void DetectCaveEntry()
+    {
+        // Get collision type at player center
+        int centerX = Player.X + 8;
+        int centerY = Player.Y + 8;
+        int gridX = centerX / CollisionMap.MetatileSize;
+        int gridY = centerY / CollisionMap.MetatileSize;
+
+        if (gridX < 0 || gridX >= CollisionMap.GridWidth || gridY < 0 || gridY >= CollisionMap.GridHeight)
+            return;
+
+        var tileType = CollisionMap[gridX, gridY];
+
+        if ((tileType == CollisionType.Cave || tileType == CollisionType.Stairs) && Player.Facing == Direction.Up)
         {
-            // Would transition down
+            // Start cascade wipe for cave/dungeon entry
+            ActiveCascadeWipe = new CascadeWipe();
+            ActiveCascadeWipe.OnWipeOutComplete = () =>
+            {
+                // Load target scene when wipe out completes
+                if (SceneManager != null)
+                {
+                    if (tileType == CollisionType.Stairs)
+                    {
+                        SceneManager.EnterDungeon(1); // Dungeon number determined by cave data
+                    }
+                    else
+                    {
+                        SceneManager.EnterCave(0); // Cave ID determined by cave data
+                    }
+                }
+            };
+
+            Mode = GameMode.CascadeWipe;
+            Player.IsMoving = false;
+        }
+    }
+
+    /// <summary>
+    /// Repositions the player to the opposite edge after a scroll transition completes.
+    /// </summary>
+    private void RepositionPlayerAfterScroll(TransitionDirection direction)
+    {
+        switch (direction)
+        {
+            case TransitionDirection.Left:
+                Player.X = GameAreaWidth - 17; // Near right edge
+                break;
+            case TransitionDirection.Right:
+                Player.X = 1; // Near left edge
+                break;
+            case TransitionDirection.Up:
+                Player.Y = GameAreaHeight - 17; // Near bottom edge
+                break;
+            case TransitionDirection.Down:
+                Player.Y = 1; // Near top edge
+                break;
         }
     }
 }
