@@ -32,7 +32,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: TBD
 
 Plans:
-- [ ] 01-01: TBD
+- [x] 01-01: ROM decoder foundation (RomReader, TileDecoder, PaletteExtractor)
 - [ ] 01-02: TBD
 - [ ] 01-03: TBD
 
@@ -92,7 +92,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. ROM Decoder | 0/3 | Not started | - |
+| 1. ROM Decoder | 1/3 | In progress | - |
 | 2. Rendering Engine and Core Gameplay | 0/3 | Not started | - |
 | 3. Complete Game Content | 0/3 | Not started | - |
 | 4. Audio, Save, and Polish | 0/2 | Not started | - |
