@@ -29,7 +29,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Overworld JSON contains all 128 screen layouts that match the original game map when visualized
   4. Dungeon JSON contains room layouts for all 9 dungeons across both quests
   5. Enemy, item, and audio data JSON files are present and contain structured, non-empty data
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
 - [x] 01-01: ROM decoder foundation (RomReader, TileDecoder, PaletteExtractor)
@@ -46,12 +46,14 @@ Plans:
   3. Screen-scroll transitions animate correctly when the player walks to the edge of a screen
   4. Player can enter caves and dungeons, and dungeon rooms render with correct layouts and door states
   5. Player can swing the sword in four directions and take damage from enemies with knockback and invincibility frames
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
-- [ ] 02-03: TBD
+- [ ] 02-01-PLAN.md — Blazor WASM project foundation: pixel buffer, game loop, JS interop, input system
+- [ ] 02-02-PLAN.md — Data loading pipeline, overworld rendering, HUD, and collision maps
+- [ ] 02-03-PLAN.md — Player movement with NES-faithful grid alignment and collision detection
+- [ ] 02-04-PLAN.md — Screen transitions, dungeon rendering, and cave/dungeon entry
+- [ ] 02-05-PLAN.md — Sword combat system and enemy contact damage with knockback
 
 ### Phase 3: Complete Game Content
 **Goal**: The full Legend of Zelda game is playable from start to finish, including all enemies, bosses, weapons, items, dungeons, progression gates, and Second Quest
@@ -93,6 +95,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. ROM Decoder | 3/3 | Complete    | 2026-03-25 |
-| 2. Rendering Engine and Core Gameplay | 0/3 | Not started | - |
+| 2. Rendering Engine and Core Gameplay | 0/5 | Not started | - |
 | 3. Complete Game Content | 0/3 | Not started | - |
 | 4. Audio, Save, and Polish | 0/2 | Not started | - |
