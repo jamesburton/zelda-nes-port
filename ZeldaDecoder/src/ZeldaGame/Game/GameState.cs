@@ -1,7 +1,9 @@
 using ZeldaGame.Data;
 using ZeldaGame.Engine;
+using ZeldaGame.Game.Caves;
 using ZeldaGame.Game.Enemies;
 using ZeldaGame.Game.HUD;
+using ZeldaGame.Game.Items;
 using ZeldaGame.Game.Player;
 using ZeldaGame.Game.Transitions;
 using ZeldaGame.Game.World;
@@ -75,6 +77,27 @@ public sealed class GameState
 
     /// <summary>Game over screen handler.</summary>
     public GameOverScreen? GameOverScreen { get; set; }
+
+    /// <summary>Dungeon progression tracking (keys, doors, triforce).</summary>
+    public DungeonProgression DungeonProgression { get; set; } = new();
+
+    /// <summary>Second Quest manager.</summary>
+    public SecondQuest SecondQuest { get; set; } = new();
+
+    /// <summary>Cave renderer for cave interior scenes.</summary>
+    public CaveRenderer CaveRenderer { get; set; } = new();
+
+    /// <summary>Shop interaction handler.</summary>
+    public ShopInteraction? ShopInteraction { get; set; }
+
+    /// <summary>Item pickup manager for dropped/room items.</summary>
+    public ItemPickup ItemPickup { get; set; } = new();
+
+    /// <summary>Overworld secrets (bombable walls, burnable trees).</summary>
+    public OverworldSecrets OverworldSecrets { get; set; } = new();
+
+    /// <summary>Player name (for "ZELDA" Second Quest trigger).</summary>
+    public string PlayerName { get; set; } = "";
 
     /// <summary>Death animation frame counter.</summary>
     private int _deathAnimationFrame;

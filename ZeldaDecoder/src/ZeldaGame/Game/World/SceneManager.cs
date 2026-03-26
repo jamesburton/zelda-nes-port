@@ -31,6 +31,12 @@ public sealed class SceneManager
     /// <summary>Quest data for loading dungeons.</summary>
     public QuestFile? QuestData { get; set; }
 
+    /// <summary>Second Quest manager for quest-appropriate data selection.</summary>
+    public SecondQuest? SecondQuest { get; set; }
+
+    /// <summary>Currently active cave ID (when in cave scene).</summary>
+    public int ActiveCaveId { get; private set; }
+
     /// <summary>Return position on overworld when exiting cave/dungeon.</summary>
     public int ReturnRow { get; private set; }
     public int ReturnCol { get; private set; }
@@ -45,6 +51,7 @@ public sealed class SceneManager
             ReturnRow = Overworld.CurrentRow;
             ReturnCol = Overworld.CurrentCol;
         }
+        ActiveCaveId = caveId;
         CurrentScene = SceneType.Cave;
     }
 
@@ -60,13 +67,21 @@ public sealed class SceneManager
         }
 
         var dungeon = new DungeonMap();
-        if (QuestData != null)
+
+        // Use SecondQuest for quest-appropriate dungeon data, fallback to QuestData
+        DungeonEntry? dungeonEntry = null;
+        if (SecondQuest != null)
         {
-            var dungeonEntry = Array.Find(QuestData.Dungeons, d => d.DungeonNumber == dungeonNumber);
-            if (dungeonEntry != null)
-            {
-                dungeon.Initialize(dungeonEntry);
-            }
+            dungeonEntry = SecondQuest.GetDungeonEntrance(dungeonNumber);
+        }
+        else if (QuestData != null)
+        {
+            dungeonEntry = Array.Find(QuestData.Dungeons, d => d.DungeonNumber == dungeonNumber);
+        }
+
+        if (dungeonEntry != null)
+        {
+            dungeon.Initialize(dungeonEntry);
         }
 
         ActiveDungeon = dungeon;
