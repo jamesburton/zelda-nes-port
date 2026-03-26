@@ -1,16 +1,16 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.0
-milestone_name: Pixel-Perfect Recreation
-status: underway
-stopped_at: Gap analysis — many features need verification and completion
-last_updated: "2026-03-26T00:00:00.000Z"
-last_activity: 2026-03-26 — Status revised to underway after playability assessment
+milestone_name: milestone
+status: verifying
+stopped_at: Completed 05-01-PLAN.md
+last_updated: "2026-03-26T19:32:00.802Z"
+last_activity: 2026-03-26 — Status revised after playability assessment
 progress:
-  total_phases: 4
-  completed_phases: 1
-  total_plans: 17
-  completed_plans: 3
+  total_phases: 8
+  completed_phases: 4
+  total_plans: 19
+  completed_plans: 18
   percent: 18
 ---
 
@@ -60,6 +60,7 @@ Progress: [█░░░░░░░░░] ~18% (decoder done, game needs major 
 | Phase 04 P01 | 10 | 2 tasks | 17 files |
 | Phase 04 P02 | 11 | 2 tasks | 13 files |
 | Phase 04 P03 | 10 | 2 tasks | 14 files |
+| Phase 05 P01 | 3 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -141,6 +142,8 @@ Recent decisions affecting current work:
 - [Phase 04]: Mode-based music dedup: _lastMusicMode prevents redundant PlayTrack calls
 - [Phase 04]: NES-faithful consumable reset on continue: rupees=0, keys cleared, bombs=8
 - [Phase 04]: Save-quit from inventory via Select button (NES pause menu pattern)
+- [Phase 05]: Column-major flattening for metatile grids (col*7+row indexing)
+- [Phase 05]: Sprite palette offset defaults to 4 when context data unavailable
 
 ### Pending Todos
 
@@ -152,6 +155,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T10:01:00Z
-Stopped at: Completed 04-03-PLAN.md (ALL PLANS COMPLETE)
-Resume file: .planning/phases/04-audio-save-and-polish/04-03-SUMMARY.md
+Last session: 2026-03-26T19:32:00.793Z
+Stopped at: Completed 05-01-PLAN.md
+Resume file: None

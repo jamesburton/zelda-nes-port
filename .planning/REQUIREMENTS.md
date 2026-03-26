@@ -22,11 +22,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Rendering Engine
 
-- [ ] **RENDER-01**: Game renders at NES-native 256x240 resolution with pixel-perfect tile accuracy
+- [x] **RENDER-01**: Game renders at NES-native 256x240 resolution with pixel-perfect tile accuracy
 - [x] **RENDER-02**: Game loop runs at stable 60fps using requestAnimationFrame driving C# game loop
 - [x] **RENDER-03**: Rendering uses pixel buffer pattern (full frame composited in C#, single putImageData per frame)
 - [ ] **RENDER-04**: Overworld renders all 128 screens from decoded JSON data with correct tilesets
-- [ ] **RENDER-05**: Dungeons render with correct room layouts, tilesets, and door states
+- [x] **RENDER-05**: Dungeons render with correct room layouts, tilesets, and door states
 - [ ] **RENDER-06**: HUD renders correctly as fixed top section (hearts, rupees, keys, current item, minimap)
 - [ ] **RENDER-07**: Screen scroll transitions match NES timing (~32 frames) for overworld movement
 
