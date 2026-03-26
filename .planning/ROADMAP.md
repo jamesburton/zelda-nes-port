@@ -97,8 +97,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — Data pipeline fix: decoder metatile grid export, sprite tile loading, palette context tracking
-- [ ] 05-02-PLAN.md — Rendering fixes: scene-aware dispatch, Link sprites, per-cell dungeon rooms, HUD live data
+- [x] 05-01-PLAN.md — Data pipeline fix: decoder metatile grid export, sprite tile loading, palette context tracking
+- [x] 05-02-PLAN.md — Rendering fixes: scene-aware dispatch, Link sprites, per-cell dungeon rooms, HUD live data
 
 ### Phase 6: Playable Overworld and Dungeons
 **Goal**: Player can navigate the full overworld and all 9 dungeons — movement, collision, screen transitions, cave/dungeon entry, and enemies appearing on screen
@@ -110,7 +110,12 @@ Plans:
   3. Player can enter caves, dungeons, and staircases from the overworld
   4. Enemies spawn on overworld screens using decoded placement data
   5. Enemies spawn in dungeon rooms with correct types and counts
-**Plans**: TBD (to be created via /gsd:plan-phase 6)
+**Plans**: 3 plans
+
+Plans:
+- [ ] 06-01-PLAN.md — Fix collision system (MetatileData mapping, 8x8 hitbox) and wire cave/dungeon entry to decoded data
+- [ ] 06-02-PLAN.md — Wire enemy spawning into game loop and fix enemy sprite rendering
+- [ ] 06-03-PLAN.md — Dungeon room-to-room transitions, combat integration verification, visual checkpoint
 
 ### Phase 7: Combat, Weapons, and Bosses
 **Goal**: All combat is functional — sword, all secondary weapons, all enemy encounters, all 9 bosses defeatable, inventory screen working
@@ -148,6 +153,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 | 3. Game Content (initial) | 4/6 | Code written, unverified | 2026-03-26 |
 | 4. Audio/Save (initial) | 3/3 | Code written, unverified | 2026-03-26 |
 | 5. Graphics Fix-up | 2/2 | Complete   | 2026-03-26 |
-| 6. Playable Overworld/Dungeons | 0/? | Not started | — |
+| 6. Playable Overworld/Dungeons | 0/3 | Planned | — |
 | 7. Combat/Weapons/Bosses | 0/? | Not started | — |
 | 8. Progression/Audio/Save/E2E | 0/? | Not started | — |
