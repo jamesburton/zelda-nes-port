@@ -20,6 +20,9 @@ public sealed class EnemyInstance
     /// <summary>Frames remaining of hit flash visual effect.</summary>
     public int HitFlashTimer { get; set; }
 
+    /// <summary>Frames remaining of stun effect (boomerang). 0 = not stunned.</summary>
+    public int StunTimer { get; set; }
+
     /// <summary>Enemy hitbox width (16x16 like player).</summary>
     public const int HitboxSize = 16;
 }
