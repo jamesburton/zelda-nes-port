@@ -52,7 +52,7 @@ public class GameOverTests
     // === Inventory Preservation Tests ===
 
     [Fact]
-    public void Continue_PreservesAllInventoryItems()
+    public void Continue_PreservesPermanentItems_ResetsConsumables()
     {
         var gs = new GameState { Mode = GameMode.GameOver };
         gs.Player.HP = 0;
@@ -70,15 +70,18 @@ public class GameOverTests
         gs.GameOverScreen = new GameOverScreen();
         gs.Update(MakeInput(NesButton.A), 16.67);
 
+        // Permanent items preserved
         gs.Player.Inventory.HasBoomerang.Should().BeTrue();
         gs.Player.Inventory.HasBow.Should().BeTrue();
         gs.Player.Inventory.HasBlueCandle.Should().BeTrue();
         gs.Player.Inventory.HasWand.Should().BeTrue();
         gs.Player.Inventory.SwordLevel.Should().Be(2);
-        gs.Player.Inventory.RupeeCount.Should().Be(100);
-        gs.Player.Inventory.BombCount.Should().Be(5);
-        gs.Player.Inventory.GetKeyCount(1).Should().Be(2);
         gs.Player.Inventory.EquippedBItem.Should().Be(ItemId.Boomerang);
+
+        // Consumables reset per NES-faithful behavior
+        gs.Player.Inventory.RupeeCount.Should().Be(0, "rupees reset on continue");
+        gs.Player.Inventory.BombCount.Should().Be(8, "bombs reset to starting count");
+        gs.Player.Inventory.GetKeyCount(1).Should().Be(0, "keys reset on continue");
     }
 
     // === Retry Count Tests ===

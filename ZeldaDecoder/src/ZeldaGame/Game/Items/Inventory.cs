@@ -93,6 +93,12 @@ public sealed class Inventory
         return true;
     }
 
+    /// <summary>Resets all dungeon keys to 0 (NES continue behavior).</summary>
+    public void ResetKeys()
+    {
+        _dungeonKeys.Clear();
+    }
+
     // --- Dungeon collectibles ---
 
     public void AddMap(int dungeonId) => _maps.Add(dungeonId);

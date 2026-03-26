@@ -267,12 +267,13 @@ public sealed class GameState
         {
             case GameMode.Playing:
                 // Start game with selected save data
+                ActiveSaveSlot = FileSelectScreenHandler.CursorIndex + 1;
                 var saveData = FileSelectScreenHandler.SelectedSaveData;
                 if (saveData != null)
                 {
                     PlayerName = saveData.PlayerName;
                     Player.MaxHP = saveData.MaxHP;
-                    Player.HP = saveData.MaxHP;
+                    Player.HP = 6; // NES: reset HP to 3 hearts on load (not MaxHP)
                     Player.RetryCount = saveData.DeathCount;
                     SaveManager.ApplyToInventory(saveData, Player.Inventory);
                     if (SecondQuest.CheckNameTrigger(saveData.PlayerName))
@@ -280,6 +281,12 @@ public sealed class GameState
                         SecondQuest.QuestNumber = saveData.QuestNumber;
                     }
                 }
+                // Reset position/rupees/keys/bombs (NES continue behavior)
+                Player.X = 120;
+                Player.Y = 136;
+                Player.Inventory.RupeeCount = 0;
+                Player.Inventory.ResetKeys();
+                Player.Inventory.BombCount = 8;
                 // Transition through Loading if data not yet loaded
                 Mode = DataLoaded ? GameMode.Playing : GameMode.Loading;
                 break;
@@ -314,8 +321,9 @@ public sealed class GameState
                 QuestNumber = NameEntryScreenHandler.IsSecondQuestTriggered ? 2 : 1
             };
 
-            // Save to the selected slot
-            SaveManager.Instance?.SaveSlot(NameEntryScreenHandler.SelectedSaveSlot, newSave);
+            // Set active save slot and save immediately (so slot shows up next time)
+            ActiveSaveSlot = NameEntryScreenHandler.SelectedSaveSlot;
+            SaveManager.Instance?.SaveSlot(ActiveSaveSlot, newSave);
 
             // Check for Second Quest trigger
             if (NameEntryScreenHandler.IsSecondQuestTriggered)
@@ -323,7 +331,7 @@ public sealed class GameState
                 SecondQuest.TriggerSecondQuest();
             }
 
-            // Reset player state for new game
+            // Reset player state for new game (3 hearts, default inventory)
             Player = new PlayerState();
 
             // Transition through Loading if data not yet loaded
@@ -468,6 +476,17 @@ public sealed class GameState
             return;
         }
 
+        // Select button = Save & Quit (return to title screen)
+        if (input.IsButtonDown(NesButton.Select))
+        {
+            SaveCurrentProgress();
+            AudioManager.Instance?.PlayTrack(MusicTrackId.Title);
+            Mode = GameMode.TitleScreen;
+            TitleScreenHandler = new TitleScreen();
+            ActiveInventoryTransition = null;
+            return;
+        }
+
         InventoryScreen.Update(input, Player);
     }
 
@@ -499,6 +518,16 @@ public sealed class GameState
         if (GameOverScreen.ContinueSelected)
         {
             HandleContinue();
+        }
+        else if (GameOverScreen.SaveSelected)
+        {
+            // Save progress, then return to title screen
+            Player.RetryCount++;
+            SaveCurrentProgress();
+            Mode = GameMode.TitleScreen;
+            TitleScreenHandler = new TitleScreen();
+            GameOverScreen = null;
+            _deathAnimationFrame = 0;
         }
     }
 
@@ -605,20 +634,27 @@ public sealed class GameState
 
     /// <summary>
     /// Handles the Continue selection from game over screen.
-    /// Resets HP to 6 (3 hearts), preserves inventory, respawns at correct location.
+    /// Saves progress (with death count increment), resets HP to 6 (3 hearts),
+    /// resets position/rupees/keys/bombs, respawns at correct location.
     /// </summary>
     private void HandleContinue()
     {
-        // 1. Reset HP to 3 hearts (6 half-hearts) -- locked decision, NOT MaxHP
-        Player.HP = 6;
-
-        // 2. MaxHP preserved (heart containers kept)
-        // 3. Inventory preserved (all items, rupees, keys kept)
-
-        // 4. Increment retry count
+        // 1. Increment retry/death count
         Player.RetryCount++;
 
-        // 5-6. Respawn location
+        // 2. Save progress before resetting (NES-faithful: save on continue)
+        SaveCurrentProgress();
+
+        // 3. Reset HP to 3 hearts (6 half-hearts) -- locked decision, NOT MaxHP
+        Player.HP = 6;
+
+        // 4. MaxHP preserved (heart containers kept)
+        // 5. Inventory preserved (items kept), but reset consumables per NES behavior
+        Player.Inventory.RupeeCount = 0;
+        Player.Inventory.ResetKeys();
+        Player.Inventory.BombCount = 8; // Reset to starting bomb count
+
+        // 6. Respawn location
         if (Player.DiedInDungeon && SceneManager != null)
         {
             // Respawn at dungeon entrance room
@@ -639,6 +675,23 @@ public sealed class GameState
         _deathAnimationFrame = 0;
         GameOverScreen = null;
         Mode = GameMode.Playing;
+    }
+
+    /// <summary>
+    /// Saves current game progress to the active save slot.
+    /// Called from continue, save-quit, and game over save.
+    /// </summary>
+    private void SaveCurrentProgress()
+    {
+        if (SaveManager.Instance == null || ActiveSaveSlot <= 0) return;
+
+        var saveData = SaveManager.Instance.LoadSlot(ActiveSaveSlot) ?? new SaveData();
+        saveData.PlayerName = PlayerName;
+        saveData.MaxHP = Player.MaxHP;
+        saveData.DeathCount = Player.RetryCount;
+        saveData.QuestNumber = SecondQuest.QuestNumber;
+        SaveManager.PopulateFromInventory(saveData, Player.Inventory);
+        SaveManager.Instance.SaveSlot(ActiveSaveSlot, saveData);
     }
 
     /// <summary>
