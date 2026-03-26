@@ -94,7 +94,11 @@ Plans:
   3. Dungeon rooms render with per-cell metatile layouts (not single repeated tile)
   4. HUD displays correctly with hearts, rupees, keys, minimap, and equipped item
   5. Screen scroll transitions animate smoothly without visual glitches
-**Plans**: TBD (to be created via /gsd:plan-phase 5)
+**Plans**: 2 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — Data pipeline fix: decoder metatile grid export, sprite tile loading, palette context tracking
+- [ ] 05-02-PLAN.md — Rendering fixes: scene-aware dispatch, Link sprites, per-cell dungeon rooms, HUD live data
 
 ### Phase 6: Playable Overworld and Dungeons
 **Goal**: Player can navigate the full overworld and all 9 dungeons — movement, collision, screen transitions, cave/dungeon entry, and enemies appearing on screen
@@ -143,7 +147,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 | 2. Rendering Engine (initial) | 5/5 | Code written, unverified | 2026-03-25 |
 | 3. Game Content (initial) | 4/6 | Code written, unverified | 2026-03-26 |
 | 4. Audio/Save (initial) | 3/3 | Code written, unverified | 2026-03-26 |
-| 5. Graphics Fix-up | 0/? | Not started | — |
+| 5. Graphics Fix-up | 0/2 | Planned | — |
 | 6. Playable Overworld/Dungeons | 0/? | Not started | — |
 | 7. Combat/Weapons/Bosses | 0/? | Not started | — |
 | 8. Progression/Audio/Save/E2E | 0/? | Not started | — |
