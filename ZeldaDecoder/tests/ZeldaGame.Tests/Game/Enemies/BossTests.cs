@@ -100,15 +100,18 @@ public class AquamentusAITests
         var collision = new CollisionMap();
         collision.Fill(CollisionType.Walkable);
 
-        // Force fire timer to expire
+        // Run updates and track maximum projectiles spawned in a single frame
+        int maxProjectilesInOneFrame = 0;
         for (int i = 0; i < 130; i++)
         {
             ai.PendingProjectiles.Clear();
             ai.Update(player, collision);
+            if (ai.PendingProjectiles.Count > maxProjectilesInOneFrame)
+                maxProjectilesInOneFrame = ai.PendingProjectiles.Count;
         }
 
-        // Should have fired 3 fireballs in a spread pattern
-        ai.PendingProjectiles.Count.Should().Be(3,
+        // Should have fired 3 fireballs in a spread pattern on at least one frame
+        maxProjectilesInOneFrame.Should().Be(3,
             "Aquamentus fires 3 fireballs in a spread pattern");
     }
 
