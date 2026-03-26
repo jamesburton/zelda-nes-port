@@ -1,5 +1,6 @@
 using System.Drawing;
 using ZeldaGame.Data;
+using ZeldaGame.Game.Enemies.Dungeon;
 using ZeldaGame.Game.Enemies.Overworld;
 using ZeldaGame.Game.Player;
 using ZeldaGame.Game.World;
@@ -158,7 +159,23 @@ public sealed class EnemyManager
             "Peahat" => new PeahatAI(enemy),
             "Armos" => new ArmosAI(enemy),
             "Ghini" => new GhiniAI(enemy, isLeader: true),
-            _ => null // Unknown types stay static (dungeon/boss AI added later)
+
+            // Dungeon enemies
+            "Stalfos" => new StalfosAI(enemy),
+            "RedDarknut" => new DarknutAI(enemy, isBlue: false),
+            "BlueDarknut" => new DarknutAI(enemy, isBlue: true),
+            "RedWizzrobe" => new WizzrobeAI(enemy, isBlue: false),
+            "BlueWizzrobe" => new WizzrobeAI(enemy, isBlue: true),
+            "RedGoriya" or "Goriya" => new GoriyaAI(enemy, isBlue: false),
+            "BlueGoriya" => new GoriyaAI(enemy, isBlue: true),
+            "Gibdo" => new GibdoAI(enemy),
+            "LikeLike" => new LikeLikeAI(enemy),
+            "Keese" => new KeeseAI(enemy),
+            "Gel" => new GelZolAI(enemy, isZol: false),
+            "Zol" => new GelZolAI(enemy, isZol: true),
+            "Rope" => new RopeAI(enemy),
+            "Vire" => new VireAI(enemy),
+            _ => null // Boss/special AI added in later plans
         };
     }
 }

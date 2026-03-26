@@ -292,3 +292,234 @@ public class DigdoggerAITests
         ai.MiniDigdoggers.Count.Should().Be(1);
     }
 }
+
+// ============================================================
+// Gohma tests
+// ============================================================
+public class GohmaAITests
+{
+    [Fact]
+    public void Gohma_OnlyDamagedByArrowWhenEyeOpen()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100, HP = 3, Speed = 1 };
+        var ai = new GohmaAI(enemy, 6, isBlue: true);
+
+        // Eye starts closed -> arrows should not damage
+        ai.ForceEyeState(GohmaEyeState.Closed);
+        ai.TakeDamage(WeaponDamage.Arrow, "Arrow").Should().BeFalse(
+            "Arrow to closed eye should not damage Gohma");
+        enemy.HP.Should().Be(3);
+
+        // Open eye -> arrow should damage
+        ai.ForceEyeState(GohmaEyeState.Open);
+        ai.TakeDamage(WeaponDamage.Arrow, "Arrow").Should().BeTrue(
+            "Arrow to open eye should damage Gohma");
+        enemy.HP.Should().Be(2);
+    }
+
+    [Fact]
+    public void Gohma_ImmuneToNonArrowWeapons()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100, HP = 1, Speed = 1 };
+        var ai = new GohmaAI(enemy, 6, isBlue: false);
+
+        ai.ForceEyeState(GohmaEyeState.Open);
+        ai.TakeDamage(WeaponDamage.WoodenSword, "Sword").Should().BeFalse();
+        ai.TakeDamage(WeaponDamage.Bomb, "Bomb").Should().BeFalse();
+        ai.TakeDamage(WeaponDamage.WandBeam, "Wand").Should().BeFalse();
+
+        enemy.HP.Should().Be(1, "Only arrows can damage Gohma");
+    }
+
+    [Fact]
+    public void Gohma_RedVariant_1ArrowKill()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100, HP = 1, Speed = 1 };
+        var ai = new GohmaAI(enemy, 6, isBlue: false);
+
+        ai.ForceEyeState(GohmaEyeState.Open);
+        ai.TakeDamage(WeaponDamage.Arrow, "Arrow");
+
+        enemy.IsAlive.Should().BeFalse("Red Gohma dies in 1 arrow");
+    }
+
+    [Fact]
+    public void Gohma_BlueVariant_3ArrowKill()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100, HP = 3, Speed = 1 };
+        var ai = new GohmaAI(enemy, 8, isBlue: true);
+
+        ai.ForceEyeState(GohmaEyeState.Open);
+        ai.TakeDamage(WeaponDamage.Arrow, "Arrow");
+        enemy.HP.Should().Be(2);
+
+        ai.TakeDamage(WeaponDamage.Arrow, "Arrow");
+        enemy.HP.Should().Be(1);
+
+        ai.TakeDamage(WeaponDamage.Arrow, "Arrow");
+        enemy.IsAlive.Should().BeFalse("Blue Gohma dies in 3 arrows");
+    }
+}
+
+// ============================================================
+// Patra tests
+// ============================================================
+public class PatraAITests
+{
+    [Fact]
+    public void Patra_Has8OrbitingPieces()
+    {
+        var enemy = new EnemyInstance { X = 128, Y = 80, HP = 11, Speed = 1 };
+        var ai = new PatraAI(enemy, 9);
+
+        ai.AlivePieceCount.Should().Be(8, "Patra starts with 8 orbiting pieces");
+    }
+
+    [Fact]
+    public void Patra_CoreInvulnerableWhilePiecesAlive()
+    {
+        var enemy = new EnemyInstance { X = 128, Y = 80, HP = 11, Speed = 1 };
+        var ai = new PatraAI(enemy, 9);
+
+        ai.TakeDamage(WeaponDamage.MagicalSword, "Sword").Should().BeFalse(
+            "Core is invulnerable while any piece is alive");
+        enemy.HP.Should().Be(11);
+    }
+
+    [Fact]
+    public void Patra_CoreVulnerableAfterAllPiecesDestroyed()
+    {
+        var enemy = new EnemyInstance { X = 128, Y = 80, HP = 11, Speed = 1 };
+        var ai = new PatraAI(enemy, 9);
+
+        // Destroy all 8 pieces
+        for (int i = 0; i < 8; i++)
+            ai.DestroyPiece(i);
+
+        ai.AlivePieceCount.Should().Be(0);
+
+        // Now core should be vulnerable
+        ai.TakeDamage(WeaponDamage.WoodenSword, "Sword").Should().BeTrue(
+            "Core becomes vulnerable after all pieces destroyed");
+        enemy.HP.Should().Be(10);
+    }
+}
+
+// ============================================================
+// Ganon tests
+// ============================================================
+public class GanonAITests
+{
+    [Fact]
+    public void Ganon_StartsInvisible()
+    {
+        var enemy = new EnemyInstance { X = 128, Y = 80, HP = 16, Speed = 1 };
+        var ai = new GanonAI(enemy, 9);
+
+        ai.IsVisible.Should().BeFalse("Ganon starts invisible");
+    }
+
+    [Fact]
+    public void Ganon_SwordHitRevealsTemporarily()
+    {
+        var enemy = new EnemyInstance { X = 128, Y = 80, HP = 16, Speed = 1 };
+        var ai = new GanonAI(enemy, 9);
+
+        ai.TakeDamage(WeaponDamage.WoodenSword, "Sword");
+
+        ai.IsVisible.Should().BeTrue("Sword hit should reveal Ganon briefly");
+        ai.RevealTimer.Should().BeGreaterThan(0);
+    }
+
+    [Fact]
+    public void Ganon_EntersFinalPhaseAfterEnoughSwordHits()
+    {
+        var enemy = new EnemyInstance { X = 128, Y = 80, HP = 16, Speed = 1 };
+        var ai = new GanonAI(enemy, 9);
+
+        // 16 wooden sword hits needed (WoodenSword = 1 damage, threshold = HP)
+        for (int i = 0; i < 16; i++)
+            ai.TakeDamage(WeaponDamage.WoodenSword, "Sword");
+
+        ai.InFinalPhase.Should().BeTrue("After enough sword hits, Ganon enters final phase");
+        ai.IsVisible.Should().BeTrue("Ganon is visible in final phase");
+    }
+
+    [Fact]
+    public void Ganon_OnlySilverArrowKillsInFinalPhase()
+    {
+        var enemy = new EnemyInstance { X = 128, Y = 80, HP = 16, Speed = 1 };
+        var ai = new GanonAI(enemy, 9);
+
+        // Enter final phase
+        for (int i = 0; i < 16; i++)
+            ai.TakeDamage(WeaponDamage.WoodenSword, "Sword");
+
+        // Non-silver-arrow should not kill
+        ai.TakeDamage(WeaponDamage.WoodenSword, "Sword");
+        enemy.IsAlive.Should().BeTrue("Only Silver Arrow kills Ganon in final phase");
+
+        ai.TakeDamage(WeaponDamage.Bomb, "Bomb");
+        enemy.IsAlive.Should().BeTrue();
+
+        // Silver Arrow kills
+        ai.TakeDamage(WeaponDamage.SilverArrow, "SilverArrow");
+        enemy.IsAlive.Should().BeFalse("Silver Arrow kills Ganon in final phase");
+    }
+
+    [Fact]
+    public void Ganon_ImmuneToNonSwordBeforeFinalPhase()
+    {
+        var enemy = new EnemyInstance { X = 128, Y = 80, HP = 16, Speed = 1 };
+        var ai = new GanonAI(enemy, 9);
+
+        ai.TakeDamage(WeaponDamage.Arrow, "Arrow");
+        ai.TakeDamage(WeaponDamage.Bomb, "Bomb");
+        ai.TakeDamage(WeaponDamage.WandBeam, "Wand");
+
+        ai.RevealHits.Should().Be(0, "Only sword hits count toward revealing Ganon");
+    }
+
+    [Fact]
+    public void Ganon_DropsTriforcePower()
+    {
+        var enemy = new EnemyInstance { X = 128, Y = 80, HP = 16, Speed = 1 };
+        var ai = new GanonAI(enemy, 9);
+
+        // Enter final phase and kill
+        for (int i = 0; i < 16; i++)
+            ai.TakeDamage(WeaponDamage.WoodenSword, "Sword");
+        ai.TakeDamage(WeaponDamage.SilverArrow, "SilverArrow");
+
+        ai.DroppedTriforcePower.Should().BeTrue(
+            "Ganon drops Triforce of Power when killed");
+    }
+}
+
+// ============================================================
+// Boss room state tests
+// ============================================================
+public class BossRoomStateTests
+{
+    [Fact]
+    public void BossRoomState_TracksDefeatedBosses()
+    {
+        var state = new BossRoomState();
+        state.IsBossDefeated(1).Should().BeFalse();
+
+        state.MarkBossDefeated(1);
+        state.IsBossDefeated(1).Should().BeTrue();
+    }
+
+    [Fact]
+    public void BossRoomState_DoorsLockedWhileBossAlive()
+    {
+        var state = new BossRoomState();
+        state.AreDoorsLocked(1).Should().BeTrue(
+            "Doors locked while boss alive in dungeon 1");
+
+        state.MarkBossDefeated(1);
+        state.AreDoorsLocked(1).Should().BeFalse(
+            "Doors unlock when boss defeated");
+    }
+}
