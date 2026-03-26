@@ -328,6 +328,23 @@ export const gameInterop = {
         }
     },
 
+    /**
+     * Load a sprite sheet PNG, extract 2bpp color indices, return as base64 string.
+     * (JSImport async cannot return arrays, so we encode as base64.)
+     * @param {string} url - URL of the PNG sprite sheet
+     * @returns {Promise<string>} Base64-encoded color indices (one byte per pixel, values 0-3)
+     */
+    async loadSpriteIndices(url) {
+        const { width, height, pixels } = await this.loadSpriteSheet(url);
+        const indices = this.extractColorIndices(new Uint8Array(pixels), width, height);
+        // Convert Uint8Array to base64 string for JSImport marshalling
+        let binary = '';
+        for (let i = 0; i < indices.length; i++) {
+            binary += String.fromCharCode(indices[i]);
+        }
+        return btoa(binary);
+    },
+
     // --- localStorage save/load methods ---
 
     /**

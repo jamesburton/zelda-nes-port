@@ -1,5 +1,11 @@
+@using ZeldaGame.Audio
+@using ZeldaGame.Data
 @using ZeldaGame.Engine
 @using ZeldaGame.Game
+@using ZeldaGame.Game.Save
+@using ZeldaGame.Game.World
+@inject GameState GameState
+@inject HttpClient Http
 @implements IDisposable
 
 @* Minimal Blazor component -- the actual game renders to #game-canvas via JS interop *@
@@ -15,9 +21,67 @@
 
             if (OperatingSystem.IsBrowser())
             {
-                // GameLoop and GameState are initialized in Program.cs
+                // Initialize audio: create Web Audio context and wire JS bridge
+                JsInterop.InitAudio();
+                AudioManager.Instance = new AudioManager(
+                    (ch, freq, vol, duty) => JsInterop.SetChannel(ch, freq, vol, duty));
+
+                // Initialize save manager with localStorage bridge
+                SaveManager.Instance = new SaveManager(
+                    slot => JsInterop.LoadSave(slot),
+                    (slot, json) => JsInterop.WriteSave(slot, json),
+                    slot => JsInterop.DeleteSave(slot));
+
+                // Start game loop (title screen runs while data loads)
                 GameLoop.Instance?.Start();
+
+                // Load game data in background while title screen plays
+                await LoadGameDataAsync();
             }
+        }
+    }
+
+    private async Task LoadGameDataAsync()
+    {
+        var loader = new GameDataLoader(Http);
+        var success = await loader.LoadAllAsync();
+
+        if (success)
+        {
+            // Wire loaded data into GameState
+            if (loader.Screens != null)
+            {
+                var overworldMap = new OverworldMap();
+                overworldMap.Initialize(loader.Screens);
+                GameState.OverworldMap = overworldMap;
+                GameState.CurrentScreen = overworldMap.GetCurrentScreen();
+            }
+
+            GameState.Metatiles = loader.Metatiles;
+
+            // Build tile lookup from JSON tile data (no PNG extraction needed)
+            if (loader.RawTileIndices != null && loader.RawTileIndices.Length > 0)
+            {
+                loader.BuildTileLookup(loader.RawTileIndices, loader.RawTileCount);
+            }
+
+            GameState.TileLookup = loader.TileLookup;
+
+            if (GameState.CurrentScreen != null && GameState.Metatiles != null)
+            {
+                GameState.CollisionMap = CollisionMapBuilder.BuildFromScreen(
+                    GameState.CurrentScreen, GameState.Metatiles);
+            }
+
+            // Initialize SceneManager if we have enough data
+            if (GameState.OverworldMap != null)
+            {
+                var sceneManager = new SceneManager();
+                sceneManager.Overworld = GameState.OverworldMap;
+                GameState.SceneManager = sceneManager;
+            }
+
+            GameState.DataLoaded = true;
         }
     }
 

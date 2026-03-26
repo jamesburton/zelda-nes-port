@@ -71,6 +71,12 @@ public sealed class GameLoop
         _gameState.Render(_pixelBuffer);
         RenderCount++;
 
+        // Push pixel buffer to canvas
+        if (OperatingSystem.IsBrowser())
+        {
+            JsInterop.RenderFrame(_pixelBuffer.AsSegment());
+        }
+
         // Track input edge detection
         InputManager.Instance.EndFrame();
     }

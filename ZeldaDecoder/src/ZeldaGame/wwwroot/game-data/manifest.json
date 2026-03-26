@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "romFile": "zelda.nes",
-  "generatedAt": "2026-03-25T23:09:05.7102102Z",
+  "generatedAt": "2026-03-26T11:56:31.7327676Z",
   "files": [
     {
       "path": "audio/sequences.json",
@@ -731,6 +731,17 @@
       }
     },
     {
+      "path": "graphics/metatiles.json",
+      "type": "json",
+      "domain": "graphics",
+      "size": 38063,
+      "metadata": {
+        "tileCount": 2048,
+        "patternTableCount": 8,
+        "paletteSetCount": 13
+      }
+    },
+    {
       "path": "graphics/overworld-tiles.png",
       "type": "png",
       "domain": "graphics",
@@ -757,6 +768,17 @@
       "type": "png",
       "domain": "graphics",
       "size": 5549,
+      "metadata": {
+        "tileCount": 2048,
+        "patternTableCount": 8,
+        "paletteSetCount": 13
+      }
+    },
+    {
+      "path": "graphics/tiles.json",
+      "type": "json",
+      "domain": "graphics",
+      "size": 207775,
       "metadata": {
         "tileCount": 2048,
         "patternTableCount": 8,

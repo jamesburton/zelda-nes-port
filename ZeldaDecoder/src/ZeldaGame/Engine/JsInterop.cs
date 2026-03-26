@@ -83,6 +83,13 @@ public static partial class JsInterop
         InputManager.Instance.KeyUp(keyCode);
     }
 
+    /// <summary>
+    /// Load a sprite sheet PNG and return flat 2bpp color indices as base64 string.
+    /// Decode with Convert.FromBase64String. Tile count = result.Length / 64.
+    /// </summary>
+    [JSImport("gameInterop.loadSpriteIndices", "GameInterop")]
+    public static partial Task<string> LoadSpriteIndices(string url);
+
     // --- localStorage save/load methods ---
 
     /// <summary>

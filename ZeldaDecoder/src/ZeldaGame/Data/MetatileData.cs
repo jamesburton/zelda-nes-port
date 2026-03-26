@@ -81,20 +81,8 @@ public sealed class MetatileData
     /// </summary>
     private static CollisionType GetDefaultCollision(int metatileId)
     {
-        return metatileId switch
-        {
-            0 => CollisionType.Walkable,
-            1 => CollisionType.Walkable,
-            2 => CollisionType.Walkable,
-            3 => CollisionType.Walkable,
-            >= 4 and <= 10 => CollisionType.Solid,
-            >= 24 and <= 35 => CollisionType.Solid,
-            >= 11 and <= 15 => CollisionType.Water,
-            16 or 17 => CollisionType.Stairs,
-            18 or 19 => CollisionType.Cave,
-            20 or 21 => CollisionType.Ladder,
-            >= 22 and <= 23 => CollisionType.Special,
-            _ => CollisionType.Solid
-        };
+        // Without real ROM collision data, default to walkable.
+        // Solid-by-default blocks all player movement.
+        return CollisionType.Walkable;
     }
 }

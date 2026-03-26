@@ -219,10 +219,18 @@ public sealed class PlayerRenderer
 
     private static void RenderPlaceholder(PixelBuffer buffer, int screenX, int screenY)
     {
-        // Render a green placeholder square for Link
+        // Render Link as a bright white/green character outline so it's visible
         for (int py = 0; py < SpriteSize; py++)
+        {
             for (int px = 0; px < SpriteSize; px++)
-                buffer.SetPixel(screenX + px, screenY + py, 0x24, 0xC8, 0x24, 0xFF);
+            {
+                bool border = px == 0 || px == SpriteSize - 1 || py == 0 || py == SpriteSize - 1;
+                if (border)
+                    buffer.SetPixel(screenX + px, screenY + py, 0xFF, 0xFF, 0xFF, 0xFF);
+                else
+                    buffer.SetPixel(screenX + px, screenY + py, 0x24, 0xC8, 0x24, 0xFF);
+            }
+        }
     }
 
     /// <summary>

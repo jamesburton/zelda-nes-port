@@ -20,7 +20,7 @@ var host = builder.Build();
 // Import the JS interop module before starting
 if (OperatingSystem.IsBrowser())
 {
-    await JSHost.ImportAsync("GameInterop", "./js/game-interop.js");
+    await JSHost.ImportAsync("GameInterop", "/js/game-interop.js");
 }
 
 // Resolve GameLoop to trigger Instance assignment

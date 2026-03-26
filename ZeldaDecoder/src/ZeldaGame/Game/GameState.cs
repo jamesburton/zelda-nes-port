@@ -341,7 +341,10 @@ public sealed class GameState
 
     private void UpdateLoading(InputState input, double deltaMs)
     {
-        // Placeholder: transition to Playing once data loaded
+        if (DataLoaded)
+        {
+            Mode = GameMode.Playing;
+        }
     }
 
     private void UpdatePlaying(InputState input, double deltaMs)

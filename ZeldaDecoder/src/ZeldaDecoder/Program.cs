@@ -215,6 +215,44 @@ allCommand.SetAction((parseResult) =>
             Warn($"Sprite sheet export issue: {ex.Message}");
         }
 
+        // Export raw tile data as JSON for game engine
+        Log("Exporting raw tile data...");
+        var tileExportData = tables.Select(t => new
+        {
+            bankIndex = t.BankIndex,
+            tableIndex = t.TableIndex,
+            tileCount = t.TileCount,
+            tiles = Enumerable.Range(0, t.TileCount).Select(i =>
+            {
+                var tile = t.GetTile(i);
+                var flat = new byte[64];
+                for (int r = 0; r < 8; r++)
+                    for (int c = 0; c < 8; c++)
+                        flat[r * 8 + c] = tile[r, c];
+                return flat;
+            }).ToArray()
+        }).ToList();
+        JsonExporter.Export(new { tables = tileExportData },
+            OutputManager.GetPath(output.FullName, "graphics", "tiles.json"));
+
+        // Export metatile definitions
+        Log("Extracting metatile definitions...");
+        var metatileDefs = MetatileExtractor.ExtractOverworldMetatiles(rom);
+        LogVerbose($"Extracted {metatileDefs.Count} metatile definitions");
+        JsonExporter.Export(new
+        {
+            metatiles = metatileDefs.Select((m, i) => new
+            {
+                id = i,
+                tl = m.TopLeft,
+                tr = m.TopRight,
+                bl = m.BottomLeft,
+                br = m.BottomRight,
+                palette = m.PaletteIndex,
+                collision = m.Collision.ToString()
+            })
+        }, OutputManager.GetPath(output.FullName, "graphics", "metatiles.json"));
+
         // Step 5: Decode and export overworld
         Log("[5/9] Decoding overworld map...");
         var overworld = OverworldDecoder.DecodeOverworld(rom);
