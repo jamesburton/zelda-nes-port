@@ -1,4 +1,5 @@
 using ZeldaGame.Engine;
+using ZeldaGame.Game.Items;
 
 namespace ZeldaGame.Game.Player;
 
@@ -52,4 +53,8 @@ public sealed class PlayerState
 
     /// <summary>Direction of knockback push.</summary>
     public Direction KnockbackDirection { get; set; } = Direction.None;
+
+    // --- Inventory ---
+    /// <summary>Player's inventory tracking all collected items and equipped B-weapon.</summary>
+    public Inventory Inventory { get; set; } = new();
 }

@@ -1,12 +1,16 @@
 using System.Drawing;
 using ZeldaGame.Engine;
 using ZeldaGame.Game.Enemies;
+using ZeldaGame.Game.Items;
+using ZeldaGame.Game.Weapons;
 
 namespace ZeldaGame.Game.Player;
 
 /// <summary>
-/// Handles sword attack logic: initiation, duration, hitbox calculation, and damage dealing.
-/// Sword attack is a 12-frame thrust extending one tile (16px) in the facing direction.
+/// Handles sword attack logic and B-button weapon system integration.
+/// B-button (Z/J key): sword swing (12-frame thrust). At full HP, sword swing
+/// also fires a sword beam projectile.
+/// A-button (X/K key): fires equipped item weapon via WeaponSystem.
 /// </summary>
 public static class PlayerCombat
 {
@@ -15,11 +19,20 @@ public static class PlayerCombat
 
     /// <summary>
     /// Updates combat state for one frame.
-    /// If B is pressed and not already attacking, starts a new attack.
-    /// During attack, increments frame counter and checks sword hitbox against enemies.
-    /// After 12 frames, ends attack.
+    /// B-button: sword swing. A-button: use equipped item.
     /// </summary>
     public static void Update(PlayerState player, InputState input, List<EnemyInstance> enemies)
+    {
+        Update(player, input, enemies, null, 0);
+    }
+
+    /// <summary>
+    /// Updates combat state with weapon system integration.
+    /// B-button: sword swing (fires sword beam at full HP).
+    /// A-button: fires equipped item weapon via WeaponSystem.
+    /// </summary>
+    public static void Update(PlayerState player, InputState input, List<EnemyInstance> enemies,
+        WeaponSystem? weaponSystem, int currentScreenId)
     {
         if (player.IsAttacking)
         {
@@ -39,13 +52,77 @@ public static class PlayerCombat
         }
         else if (input.IsButtonDown(NesButton.B))
         {
-            // Start new attack
+            // Start new sword attack
             player.IsAttacking = true;
             player.AttackFrame = 0;
             player.HitEnemiesThisSwing.Clear();
 
             // Check hits immediately on first frame
             CheckHits(player, enemies);
+
+            // Fire sword beam at full HP (NES: beam extends from sword swing)
+            if (weaponSystem != null && player.HP == player.MaxHP && player.Inventory.SwordLevel > 0)
+            {
+                weaponSystem.FireSwordBeam(player);
+            }
+        }
+
+        // A-button: fire equipped item weapon
+        if (input.IsButtonDown(NesButton.A) && !player.IsAttacking && weaponSystem != null)
+        {
+            FireEquippedWeapon(player, weaponSystem, currentScreenId);
+        }
+    }
+
+    /// <summary>
+    /// Fires the weapon currently equipped on the B-item slot via the A button.
+    /// Checks that player has the required item and ammo before firing.
+    /// </summary>
+    private static void FireEquippedWeapon(PlayerState player, WeaponSystem weaponSystem, int screenId)
+    {
+        var inv = player.Inventory;
+        switch (inv.EquippedBItem)
+        {
+            case ItemId.Boomerang:
+                if (inv.HasBoomerang)
+                    weaponSystem.FireBoomerang(player, isMagical: false);
+                break;
+
+            case ItemId.MagicalBoomerang:
+                if (inv.HasMagicalBoomerang)
+                    weaponSystem.FireBoomerang(player, isMagical: true);
+                break;
+
+            case ItemId.Bomb:
+                if (inv.ConsumeBomb())
+                    weaponSystem.PlaceBomb(player);
+                break;
+
+            case ItemId.Bow:
+            case ItemId.Arrow:
+                if (inv.HasBow && inv.ConsumeRupee())
+                    weaponSystem.FireArrow(player, isSilver: false);
+                break;
+
+            case ItemId.SilverArrow:
+                if (inv.HasBow && inv.ConsumeRupee())
+                    weaponSystem.FireArrow(player, isSilver: true);
+                break;
+
+            case ItemId.BlueCandle:
+                if (inv.HasBlueCandle)
+                    weaponSystem.FireCandle(player, isRed: false, screenId);
+                break;
+
+            case ItemId.RedCandle:
+                if (inv.HasRedCandle)
+                    weaponSystem.FireCandle(player, isRed: true, screenId);
+                break;
+
+            case ItemId.Wand:
+                if (inv.HasWand)
+                    weaponSystem.FireWand(player, inv.HasBook);
+                break;
         }
     }
 
@@ -87,8 +164,14 @@ public static class PlayerCombat
 
             if (swordRect.IntersectsWith(enemyRect))
             {
-                // Deal damage
-                enemy.HP -= SwordDamage;
+                // Deal damage based on sword level
+                int damage = player.Inventory.SwordLevel switch
+                {
+                    3 => WeaponDamage.MagicalSword,
+                    2 => WeaponDamage.WhiteSword,
+                    _ => WeaponDamage.WoodenSword
+                };
+                enemy.HP -= damage;
                 if (enemy.HP <= 0)
                 {
                     enemy.IsAlive = false;
