@@ -62,7 +62,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **PROG-02**: Triforce piece collection tracked, game completion triggers Second Quest
 - [ ] **PROG-03**: Item gates function correctly (raft passages, ladder gaps, power bracelet rocks, etc.)
 - [ ] **PROG-04**: Second Quest accessible with different dungeon layouts, item locations, and enemy placement
-- [ ] **PROG-05**: Game over and continue system works with correct death/respawn behavior
+- [x] **PROG-05**: Game over and continue system works with correct death/respawn behavior
 
 ### Audio
 
@@ -73,7 +73,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Input & UI
 
 - [x] **INPUT-01**: Keyboard controls mapped to NES controller (arrows + two action buttons + start + select)
-- [ ] **INPUT-02**: Inventory/pause screen accessible and functional for item selection
+- [x] **INPUT-02**: Inventory/pause screen accessible and functional for item selection
 - [ ] **INPUT-03**: Title screen and file select screen functional
 - [ ] **INPUT-04**: Save/continue persists game state to browser storage (localStorage or IndexedDB)
 
@@ -144,8 +144,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PROG-02 | Phase 3 | Pending |
 | PROG-03 | Phase 3 | Pending |
 | PROG-04 | Phase 3 | Pending |
-| PROG-05 | Phase 3 | Pending |
-| INPUT-02 | Phase 3 | Pending |
+| PROG-05 | Phase 3 | Complete |
+| INPUT-02 | Phase 3 | Complete |
 | AUDIO-01 | Phase 4 | Pending |
 | AUDIO-02 | Phase 4 | Pending |
 | AUDIO-03 | Phase 4 | Pending |

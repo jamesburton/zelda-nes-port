@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-02-PLAN.md
-last_updated: "2026-03-26T01:16:57.303Z"
-last_activity: 2026-03-26 — Plan 03-02 complete (Enemy base system and overworld AI)
+stopped_at: Completed 03-05-PLAN.md
+last_updated: "2026-03-26T01:35:09.759Z"
+last_activity: 2026-03-26 — Plan 03-05 complete (Inventory screen and game over system)
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 14
-  completed_plans: 10
-  percent: 71
+  completed_plans: 11
+  percent: 79
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-25)
 
 **Core value:** Pixel-perfect faithful recreation of the complete original Legend of Zelda, playable in a browser via Blazor
-**Current focus:** Phase 3: Complete Game Content (2 of 6 plans done)
+**Current focus:** Phase 3: Complete Game Content (3 of 6 plans done)
 
 ## Current Position
 
 Phase: 3 of 4 (Complete Game Content)
-Plan: 2 of 6 in current phase
+Plan: 5 of 6 in current phase
 Status: In Progress
-Last activity: 2026-03-26 — Plan 03-02 complete (Enemy base system and overworld AI)
+Last activity: 2026-03-26 — Plan 03-05 complete (Inventory screen and game over system)
 
-Progress: [███████░░░] 71%
+Progress: [████████░░] 79%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
+- Total plans completed: 11
 - Average duration: 17 min
-- Total execution time: 2.8 hours
+- Total execution time: 3.0 hours
 
 **By Phase:**
 
@@ -45,14 +45,14 @@ Progress: [███████░░░] 71%
 |-------|-------|-------|----------|
 | 1. ROM Decoder | 3/3 | 81 min | 27 min |
 | 2. Rendering Engine | 5/5 | 61 min | 12 min |
-| 3. Game Content | 2/6 | 23 min | 12 min |
+| 3. Game Content | 3/6 | 37 min | 12 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-03 (9 min), 02-04 (10 min), 02-05 (16 min), 03-01 (7 min), 03-02 (16 min)
+- Last 5 plans: 02-04 (10 min), 02-05 (16 min), 03-01 (7 min), 03-02 (16 min), 03-05 (14 min)
 - Trend: accelerating
 
 *Updated after each plan completion*
-| Phase 03 P02 | 16 | 2 tasks | 22 files |
+| Phase 03 P05 | 14 | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -106,6 +106,9 @@ Recent decisions affecting current work:
 - Per-dungeon key tracking via Dictionary<int,int> in Inventory
 - [Phase 03]: Curated NES-accurate stats in EnemyStats lookup (not decoder values)
 - [Phase 03]: Per-type AI classes extending EnemyBase with state machine pattern for complex enemies
+- [Phase 03]: HP reset on continue locked at 6 (3 hearts), never MaxHP
+- [Phase 03]: Inventory screen uses pixel-level drawing matching HudRenderer pattern
+- [Phase 03]: Death flow: Dead(60 frames) -> GameOver(menu) -> HandleContinue -> Playing
 
 ### Pending Todos
 
@@ -117,6 +120,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T01:16:57.296Z
-Stopped at: Completed 03-02-PLAN.md
+Last session: 2026-03-26T01:35:09.751Z
+Stopped at: Completed 03-05-PLAN.md
 Resume file: None
