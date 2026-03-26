@@ -56,4 +56,25 @@ public static partial class JsInterop
     {
         InputManager.Instance.KeyUp(keyCode);
     }
+
+    // --- localStorage save/load methods ---
+
+    /// <summary>
+    /// Loads save data JSON from localStorage for the given slot.
+    /// Returns null if slot is empty.
+    /// </summary>
+    [JSImport("gameInterop.loadSave", "GameInterop")]
+    public static partial string? LoadSave(int slot);
+
+    /// <summary>
+    /// Writes save data JSON to localStorage for the given slot.
+    /// </summary>
+    [JSImport("gameInterop.writeSave", "GameInterop")]
+    public static partial void WriteSave(int slot, string json);
+
+    /// <summary>
+    /// Deletes save data from localStorage for the given slot.
+    /// </summary>
+    [JSImport("gameInterop.deleteSave", "GameInterop")]
+    public static partial void DeleteSave(int slot);
 }

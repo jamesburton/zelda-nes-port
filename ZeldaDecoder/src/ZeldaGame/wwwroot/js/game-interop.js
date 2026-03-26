@@ -125,5 +125,33 @@ export const gameInterop = {
             requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
+    },
+
+    // --- localStorage save/load methods ---
+
+    /**
+     * Load save data JSON from localStorage for the given slot.
+     * @param {number} slot - Save slot number (1-3)
+     * @returns {string|null} JSON string or null if empty
+     */
+    loadSave(slot) {
+        return localStorage.getItem(`zelda_save_${slot}`);
+    },
+
+    /**
+     * Write save data JSON to localStorage for the given slot.
+     * @param {number} slot - Save slot number (1-3)
+     * @param {string} json - Serialized save data
+     */
+    writeSave(slot, json) {
+        localStorage.setItem(`zelda_save_${slot}`, json);
+    },
+
+    /**
+     * Delete save data from localStorage for the given slot.
+     * @param {number} slot - Save slot number (1-3)
+     */
+    deleteSave(slot) {
+        localStorage.removeItem(`zelda_save_${slot}`);
     }
 };
