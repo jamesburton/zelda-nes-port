@@ -123,6 +123,7 @@ public sealed class EnemyManager
             {
                 var dead = Enemies[i];
                 Enemies.RemoveAt(i);
+                DropCounter.OnEnemyKilled(dead.DropGroup, false);
                 int aliveCount = Enemies.Count(e => e.IsAlive);
                 OnEnemyKilled?.Invoke(dead, aliveCount);
             }
