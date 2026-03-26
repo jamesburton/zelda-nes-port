@@ -595,10 +595,10 @@ public sealed class GameState
         buffer.Clear(0x00, 0x00, 0x00, 0xFF);
 
         // Render the current scene behind the wipe
-        if (CurrentScreen != null && Metatiles != null && TileLookup != null)
-        {
+        if (SceneManager != null && Metatiles != null && TileLookup != null)
+            SceneManager.RenderCurrentScene(buffer, Metatiles, TileLookup);
+        else if (CurrentScreen != null && Metatiles != null && TileLookup != null)
             ScreenRenderer.RenderScreen(buffer, CurrentScreen, Metatiles, TileLookup);
-        }
 
         // Overlay the cascade wipe effect
         ActiveCascadeWipe?.Render(buffer);
