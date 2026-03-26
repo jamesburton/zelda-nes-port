@@ -58,10 +58,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Progression
 
-- [ ] **PROG-01**: All 9 dungeons accessible in correct order with item-gated progression
-- [ ] **PROG-02**: Triforce piece collection tracked, game completion triggers Second Quest
-- [ ] **PROG-03**: Item gates function correctly (raft passages, ladder gaps, power bracelet rocks, etc.)
-- [ ] **PROG-04**: Second Quest accessible with different dungeon layouts, item locations, and enemy placement
+- [x] **PROG-01**: All 9 dungeons accessible in correct order with item-gated progression
+- [x] **PROG-02**: Triforce piece collection tracked, game completion triggers Second Quest
+- [x] **PROG-03**: Item gates function correctly (raft passages, ladder gaps, power bracelet rocks, etc.)
+- [x] **PROG-04**: Second Quest accessible with different dungeon layouts, item locations, and enemy placement
 - [x] **PROG-05**: Game over and continue system works with correct death/respawn behavior
 
 ### Audio
@@ -140,10 +140,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ENEMY-03 | Phase 3 | Complete |
 | ENEMY-04 | Phase 3 | Complete |
 | ENEMY-05 | Phase 3 | Complete |
-| PROG-01 | Phase 3 | Pending |
-| PROG-02 | Phase 3 | Pending |
-| PROG-03 | Phase 3 | Pending |
-| PROG-04 | Phase 3 | Pending |
+| PROG-01 | Phase 3 | Complete |
+| PROG-02 | Phase 3 | Complete |
+| PROG-03 | Phase 3 | Complete |
+| PROG-04 | Phase 3 | Complete |
 | PROG-05 | Phase 3 | Complete |
 | INPUT-02 | Phase 3 | Complete |
 | AUDIO-01 | Phase 4 | Pending |
