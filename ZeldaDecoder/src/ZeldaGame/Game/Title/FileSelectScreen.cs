@@ -1,3 +1,4 @@
+using ZeldaGame.Audio;
 using ZeldaGame.Engine;
 using ZeldaGame.Game.Save;
 
@@ -55,10 +56,12 @@ public sealed class FileSelectScreen
         if (input.IsButtonDown(NesButton.Up))
         {
             CursorIndex = CursorIndex == 0 ? 2 : CursorIndex - 1;
+            AudioManager.Instance?.PlaySfx(SfxId.MenuCursor);
         }
         else if (input.IsButtonDown(NesButton.Down))
         {
             CursorIndex = CursorIndex == 2 ? 0 : CursorIndex + 1;
+            AudioManager.Instance?.PlaySfx(SfxId.MenuCursor);
         }
 
         // Toggle Select/Eliminate mode

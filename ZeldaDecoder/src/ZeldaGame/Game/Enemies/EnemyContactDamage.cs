@@ -1,4 +1,5 @@
 using System.Drawing;
+using ZeldaGame.Audio;
 using ZeldaGame.Engine;
 using ZeldaGame.Game.Player;
 using ZeldaGame.Game.World;
@@ -37,6 +38,9 @@ public static class EnemyContactDamage
             {
                 // Apply damage
                 player.HP -= enemy.ContactDamage;
+
+                // SFX: Link takes damage
+                AudioManager.Instance?.PlaySfx(SfxId.LinkDamage);
 
                 // Set invincibility
                 player.InvincibilityTimer = InvincibilityDuration;

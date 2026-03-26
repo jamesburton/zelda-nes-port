@@ -1,4 +1,5 @@
 using System.Drawing;
+using ZeldaGame.Audio;
 using ZeldaGame.Engine;
 using ZeldaGame.Game.Enemies;
 using ZeldaGame.Game.Items;
@@ -57,12 +58,16 @@ public static class PlayerCombat
             player.AttackFrame = 0;
             player.HitEnemiesThisSwing.Clear();
 
+            // SFX: sword swing
+            AudioManager.Instance?.PlaySfx(SfxId.SwordSwing);
+
             // Check hits immediately on first frame
             CheckHits(player, enemies);
 
             // Fire sword beam at full HP (NES: beam extends from sword swing)
             if (weaponSystem != null && player.HP == player.MaxHP && player.Inventory.SwordLevel > 0)
             {
+                AudioManager.Instance?.PlaySfx(SfxId.SwordBeam);
                 weaponSystem.FireSwordBeam(player);
             }
         }
@@ -175,6 +180,11 @@ public static class PlayerCombat
                 if (enemy.HP <= 0)
                 {
                     enemy.IsAlive = false;
+                    AudioManager.Instance?.PlaySfx(SfxId.EnemyDeath);
+                }
+                else
+                {
+                    AudioManager.Instance?.PlaySfx(SfxId.EnemyHit);
                 }
                 enemy.HitFlashTimer = 8; // Visual feedback
 

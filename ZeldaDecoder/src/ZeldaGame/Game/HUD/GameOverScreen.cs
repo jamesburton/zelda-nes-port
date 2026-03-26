@@ -1,3 +1,4 @@
+using ZeldaGame.Audio;
 using ZeldaGame.Engine;
 
 namespace ZeldaGame.Game.HUD;
@@ -44,6 +45,7 @@ public sealed class GameOverScreen
                 MenuOption.Retry => MenuOption.Continue,
                 _ => MenuOption.Continue
             };
+            AudioManager.Instance?.PlaySfx(SfxId.MenuCursor);
         }
         else if (input.IsButtonDown(NesButton.Up))
         {
@@ -54,6 +56,7 @@ public sealed class GameOverScreen
                 MenuOption.Retry => MenuOption.Save,
                 _ => MenuOption.Continue
             };
+            AudioManager.Instance?.PlaySfx(SfxId.MenuCursor);
         }
 
         // Confirm selection

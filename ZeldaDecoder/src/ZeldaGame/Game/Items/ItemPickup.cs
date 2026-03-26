@@ -1,3 +1,4 @@
+using ZeldaGame.Audio;
 using ZeldaGame.Game.Player;
 
 namespace ZeldaGame.Game.Items;
@@ -129,32 +130,42 @@ public sealed class ItemPickup
             // --- Instant pickups (no animation freeze) ---
             case ItemId.Heart:
                 player.HP = Math.Min(player.MaxHP, player.HP + 2);
+                AudioManager.Instance?.PlaySfx(SfxId.HeartPickup);
                 return; // No animation
             case ItemId.Fairy:
                 player.HP = Math.Min(player.MaxHP, player.HP + 6);
+                AudioManager.Instance?.PlaySfx(SfxId.Fairy);
                 return;
             case ItemId.Rupee:
                 inv.RupeeCount++;
+                AudioManager.Instance?.PlaySfx(SfxId.RupeeClink);
                 return;
             case ItemId.FiveRupees:
                 inv.RupeeCount += 5;
+                AudioManager.Instance?.PlaySfx(SfxId.RupeeClink);
                 return;
             case ItemId.Clock:
                 // Freezes all enemies (handled externally)
+                AudioManager.Instance?.PlaySfx(SfxId.ItemPickupSmall);
                 return;
 
             // --- Dungeon-scoped items ---
             case ItemId.Key:
                 inv.AddKey(item.Parameter);
+                AudioManager.Instance?.PlaySfx(SfxId.ItemPickupSmall);
                 return;
             case ItemId.Map:
                 inv.AddMap(item.Parameter);
+                AudioManager.Instance?.PlaySfx(SfxId.ItemPickupSmall);
                 break;
             case ItemId.Compass:
                 inv.AddCompass(item.Parameter);
+                AudioManager.Instance?.PlaySfx(SfxId.ItemPickupSmall);
                 break;
             case ItemId.TriforcePiece:
                 inv.AddTriforcePiece(item.Parameter);
+                AudioManager.Instance?.PlaySfx(SfxId.TriforceGet);
+                AudioManager.Instance?.PlayTrack(MusicTrackId.Triforce);
                 break;
 
             // --- Major items (trigger animation) ---
@@ -170,6 +181,7 @@ public sealed class ItemPickup
                 break;
             case ItemId.Bomb:
                 inv.BombCount = Math.Min(inv.MaxBombs, inv.BombCount + 4);
+                AudioManager.Instance?.PlaySfx(SfxId.ItemPickupSmall);
                 return;
             case ItemId.Bow:
                 inv.HasBow = true;
@@ -231,6 +243,12 @@ public sealed class ItemPickup
                 break;
             default:
                 return; // Unknown item, no animation
+        }
+
+        // SFX for major items (unless TriforceGet already played above)
+        if (item.ItemId != ItemId.TriforcePiece)
+        {
+            AudioManager.Instance?.PlaySfx(SfxId.ItemPickupBig);
         }
 
         // Trigger pickup animation for major items

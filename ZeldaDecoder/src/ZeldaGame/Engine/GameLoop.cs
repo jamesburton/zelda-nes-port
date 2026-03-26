@@ -1,4 +1,5 @@
 using System.Runtime.Versioning;
+using ZeldaGame.Audio;
 using ZeldaGame.Game;
 
 namespace ZeldaGame.Engine;
@@ -62,6 +63,9 @@ public sealed class GameLoop
             _accumulator -= TargetFrameTime;
             UpdateCount++;
         }
+
+        // Tick audio after update, before render (per plan)
+        AudioManager.Instance?.Tick();
 
         // Render once per frame
         _gameState.Render(_pixelBuffer);

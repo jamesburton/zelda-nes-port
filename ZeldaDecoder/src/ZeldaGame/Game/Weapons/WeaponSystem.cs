@@ -1,3 +1,4 @@
+using ZeldaGame.Audio;
 using ZeldaGame.Engine;
 using ZeldaGame.Game.Enemies;
 using ZeldaGame.Game.Player;
@@ -51,6 +52,7 @@ public sealed class WeaponSystem
         int y = player.Y;
         OffsetForDirection(ref x, ref y, player.Facing, 16);
 
+        AudioManager.Instance?.PlaySfx(SfxId.BoomerangThrow);
         ActiveProjectiles.Add(new Boomerang(x, y, player.Facing, isMagical, player.X, player.Y));
     }
 
@@ -65,6 +67,7 @@ public sealed class WeaponSystem
         int y = player.Y;
         OffsetForDirection(ref x, ref y, player.Facing, 16);
 
+        AudioManager.Instance?.PlaySfx(SfxId.ArrowFire);
         ActiveProjectiles.Add(new Arrow(x, y, player.Facing, isSilver));
     }
 
@@ -79,6 +82,7 @@ public sealed class WeaponSystem
         int y = player.Y;
         OffsetForDirection(ref x, ref y, player.Facing, 16);
 
+        AudioManager.Instance?.PlaySfx(SfxId.BombPlace);
         ActiveProjectiles.Add(new Bomb(x, y));
     }
 
@@ -99,6 +103,7 @@ public sealed class WeaponSystem
         int y = player.Y;
         OffsetForDirection(ref x, ref y, player.Facing, 16);
 
+        AudioManager.Instance?.PlaySfx(SfxId.CandleFire);
         ActiveProjectiles.Add(new CandleFire(x, y, player.Facing));
     }
 

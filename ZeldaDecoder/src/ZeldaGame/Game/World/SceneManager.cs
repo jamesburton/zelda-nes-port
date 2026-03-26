@@ -1,3 +1,4 @@
+using ZeldaGame.Audio;
 using ZeldaGame.Data;
 using ZeldaGame.Engine;
 using ZeldaGame.Game.Transitions;
@@ -53,6 +54,8 @@ public sealed class SceneManager
         }
         ActiveCaveId = caveId;
         CurrentScene = SceneType.Cave;
+        // Caves are silent in NES Zelda
+        AudioManager.Instance?.StopMusic();
     }
 
     /// <summary>
@@ -86,6 +89,7 @@ public sealed class SceneManager
 
         ActiveDungeon = dungeon;
         CurrentScene = SceneType.Dungeon;
+        AudioManager.Instance?.PlayTrack(MusicTrackId.Dungeon);
     }
 
     /// <summary>
@@ -96,6 +100,7 @@ public sealed class SceneManager
         ActiveDungeon = null;
         CurrentScene = SceneType.Overworld;
         Overworld?.MoveToScreen(screenRow, screenCol);
+        AudioManager.Instance?.PlayTrack(MusicTrackId.Overworld);
     }
 
     /// <summary>

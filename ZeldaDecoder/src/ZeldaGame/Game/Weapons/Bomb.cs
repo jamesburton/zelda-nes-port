@@ -1,4 +1,5 @@
 using System.Drawing;
+using ZeldaGame.Audio;
 using ZeldaGame.Engine;
 using ZeldaGame.Game.Enemies;
 using ZeldaGame.Game.World;
@@ -44,6 +45,7 @@ public sealed class Bomb : Projectile
             {
                 IsExploding = true;
                 ExplosionTimer = ExplosionDuration;
+                AudioManager.Instance?.PlaySfx(SfxId.BombExplode);
             }
         }
         else

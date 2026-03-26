@@ -55,6 +55,10 @@ public sealed class InputManager
     private readonly bool[] _currentButtons = new bool[8];
     private readonly bool[] _previousButtons = new bool[8];
 
+    // Non-NES key edge detection (M=77, +=187/107, -=189/109)
+    private readonly HashSet<int> _nonNesKeysJustPressed = new();
+    private readonly HashSet<int> _nonNesKeysProcessed = new();
+
     private ControlScheme _activeScheme = ControlScheme.ArrowsZX;
 
     public ControlScheme ActiveScheme
@@ -73,12 +77,29 @@ public sealed class InputManager
     {
         _keysDown.Add(keyCode);
         UpdateButtonState();
+
+        // Track non-NES keys for edge detection
+        if (!_nonNesKeysProcessed.Contains(keyCode))
+        {
+            _nonNesKeysJustPressed.Add(keyCode);
+            _nonNesKeysProcessed.Add(keyCode);
+        }
     }
 
     public void KeyUp(int keyCode)
     {
         _keysDown.Remove(keyCode);
         UpdateButtonState();
+        _nonNesKeysProcessed.Remove(keyCode);
+    }
+
+    /// <summary>
+    /// Returns true if the given non-NES key was just pressed this frame (one-shot).
+    /// Consumes the event so subsequent calls return false.
+    /// </summary>
+    public bool ConsumeKeyPress(int keyCode)
+    {
+        return _nonNesKeysJustPressed.Remove(keyCode);
     }
 
     /// <summary>
@@ -87,6 +108,7 @@ public sealed class InputManager
     public void EndFrame()
     {
         Array.Copy(_currentButtons, _previousButtons, _currentButtons.Length);
+        _nonNesKeysJustPressed.Clear();
     }
 
     public InputState GetState()

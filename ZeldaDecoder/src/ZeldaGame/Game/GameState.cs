@@ -1,3 +1,4 @@
+using ZeldaGame.Audio;
 using ZeldaGame.Data;
 using ZeldaGame.Engine;
 using ZeldaGame.Game.Caves;
@@ -116,6 +117,21 @@ public sealed class GameState
     /// <summary>True when game data has finished loading (can transition from title to gameplay).</summary>
     public bool DataLoaded { get; set; }
 
+    /// <summary>Active save slot index (1-3) for save triggers.</summary>
+    public int ActiveSaveSlot { get; set; }
+
+    /// <summary>Master volume (0.0-1.0).</summary>
+    public double MasterVolume { get; set; } = 1.0;
+
+    /// <summary>Volume overlay display timer (frames remaining).</summary>
+    private int _volumeOverlayTimer;
+
+    /// <summary>Text to display in volume overlay.</summary>
+    private string _volumeOverlayText = "";
+
+    /// <summary>The last GameMode that had music set, to avoid redundant PlayTrack calls.</summary>
+    private GameMode _lastMusicMode = (GameMode)(-1);
+
     /// <summary>Death animation frame counter.</summary>
     private int _deathAnimationFrame;
 
@@ -128,6 +144,12 @@ public sealed class GameState
     /// </summary>
     public void Update(InputState input, double deltaMs)
     {
+        // Handle mute/volume keys (non-NES keys, any mode)
+        HandleAudioKeys();
+
+        // Switch music track on mode change
+        HandleMusicForMode();
+
         switch (Mode)
         {
             case GameMode.TitleScreen:
@@ -213,6 +235,9 @@ public sealed class GameState
                 RenderGameOver(buffer);
                 break;
         }
+
+        // Volume/mute overlay on top of everything
+        RenderVolumeOverlay(buffer);
     }
 
     // --- Mode-specific update methods ---
@@ -339,6 +364,16 @@ public sealed class GameState
             Mode = GameMode.Dead;
             _deathAnimationFrame = 0;
             return;
+        }
+
+        // Low-health beep: play when HP <= 2 (1 heart or less)
+        if (Player.HP > 0 && Player.HP <= 2)
+        {
+            var audio = AudioManager.Instance;
+            if (audio != null && !audio.IsSfxPlaying(SfxId.LowHealthBeep))
+            {
+                audio.PlaySfx(SfxId.LowHealthBeep);
+            }
         }
 
         // Detect screen edge transitions
@@ -666,6 +701,9 @@ public sealed class GameState
 
         if ((tileType == CollisionType.Cave || tileType == CollisionType.Stairs) && Player.Facing == Direction.Up)
         {
+            // SFX: stairs/cave entry
+            AudioManager.Instance?.PlaySfx(SfxId.Stairs);
+
             // Start cascade wipe for cave/dungeon entry
             ActiveCascadeWipe = new CascadeWipe();
             ActiveCascadeWipe.OnWipeOutComplete = () =>
@@ -686,6 +724,129 @@ public sealed class GameState
 
             Mode = GameMode.CascadeWipe;
             Player.IsMoving = false;
+        }
+    }
+
+    // --- Audio integration ---
+
+    /// <summary>
+    /// Handles mute toggle (M key) and volume +/- keys.
+    /// Key codes: M=77, =/+=187 or numpad+=107, -=189 or numpad-=109
+    /// </summary>
+    private void HandleAudioKeys()
+    {
+        var im = InputManager.Instance;
+        var audio = AudioManager.Instance;
+        if (audio == null) return;
+
+        // M key toggles mute
+        if (im.ConsumeKeyPress(77))
+        {
+            audio.SetMuted(!audio.IsMuted);
+            ShowVolumeOverlay(audio.IsMuted ? "MUTED" : $"VOL {(int)(MasterVolume * 100)}%");
+        }
+
+        // + key (= key 187, numpad + 107) increases volume
+        if (im.ConsumeKeyPress(187) || im.ConsumeKeyPress(107))
+        {
+            MasterVolume = Math.Min(1.0, MasterVolume + 0.1);
+            audio.SetMusicVolume(MasterVolume);
+            audio.SetSfxVolume(MasterVolume);
+            ShowVolumeOverlay($"VOL {(int)(MasterVolume * 100)}%");
+        }
+
+        // - key (189, numpad - 109) decreases volume
+        if (im.ConsumeKeyPress(189) || im.ConsumeKeyPress(109))
+        {
+            MasterVolume = Math.Max(0.0, MasterVolume - 0.1);
+            audio.SetMusicVolume(MasterVolume);
+            audio.SetSfxVolume(MasterVolume);
+            ShowVolumeOverlay($"VOL {(int)(MasterVolume * 100)}%");
+        }
+    }
+
+    private void ShowVolumeOverlay(string text)
+    {
+        _volumeOverlayText = text;
+        _volumeOverlayTimer = 60; // Show for 1 second
+    }
+
+    /// <summary>
+    /// Switches music track based on current game mode. Only triggers on mode change.
+    /// </summary>
+    private void HandleMusicForMode()
+    {
+        if (Mode == _lastMusicMode) return;
+        _lastMusicMode = Mode;
+
+        var audio = AudioManager.Instance;
+        if (audio == null) return;
+
+        switch (Mode)
+        {
+            case GameMode.TitleScreen:
+                audio.PlayTrack(MusicTrackId.Title);
+                break;
+            case GameMode.Playing:
+                // Music depends on scene type
+                if (SceneManager != null)
+                {
+                    switch (SceneManager.CurrentScene)
+                    {
+                        case SceneType.Overworld:
+                            audio.PlayTrack(MusicTrackId.Overworld);
+                            break;
+                        case SceneType.Dungeon:
+                            audio.PlayTrack(MusicTrackId.Dungeon);
+                            break;
+                        case SceneType.Cave:
+                            audio.StopMusic();
+                            break;
+                    }
+                }
+                else
+                {
+                    audio.PlayTrack(MusicTrackId.Overworld);
+                }
+                break;
+            case GameMode.Dead:
+                audio.StopMusic();
+                break;
+            case GameMode.GameOver:
+                audio.PlayTrack(MusicTrackId.GameOver);
+                break;
+            // Paused/Inventory: music continues (NES behavior)
+        }
+    }
+
+    /// <summary>
+    /// Renders the volume/mute overlay text when active (60 frames).
+    /// Called at the end of Render() to overlay on top of everything.
+    /// </summary>
+    private void RenderVolumeOverlay(PixelBuffer buffer)
+    {
+        if (_volumeOverlayTimer <= 0) return;
+        _volumeOverlayTimer--;
+
+        // Render overlay text centered near top of screen
+        int x = (256 - _volumeOverlayText.Length * 8) / 2;
+        int y = 4;
+
+        // Dark background for readability
+        for (int py = y - 1; py < y + 8; py++)
+            for (int px = x - 2; px < x + _volumeOverlayText.Length * 8 + 2 && px < 256; px++)
+                if (px >= 0 && py >= 0 && py < PixelBuffer.Height)
+                    buffer.SetPixel(px, py, 0x00, 0x00, 0x00, 0xFF);
+
+        // White text using TitleScreen glyph system
+        for (int i = 0; i < _volumeOverlayText.Length; i++)
+        {
+            var glyph = Title.TitleScreen.GetGlyph(_volumeOverlayText[i]);
+            if (glyph == null) continue;
+            for (int row = 0; row < 7; row++)
+                for (int col = 0; col < 5; col++)
+                    if (((glyph[row] >> (4 - col)) & 1) == 1)
+                        buffer.SetPixel(x + i * 8 + col, y + row, 0xFF, 0xFF, 0xFF, 0xFF);
         }
     }
 
