@@ -39,6 +39,32 @@ public static partial class JsInterop
         GameLoop.Instance?.Tick(timestamp);
     }
 
+    // --- Audio methods ---
+
+    /// <summary>
+    /// Initialize the Web Audio API audio context and oscillator nodes.
+    /// </summary>
+    [JSImport("gameInterop.initAudio", "GameInterop")]
+    public static partial void InitAudio();
+
+    /// <summary>
+    /// Set a channel's frequency, volume, and duty cycle.
+    /// </summary>
+    [JSImport("gameInterop.setChannel", "GameInterop")]
+    public static partial void SetChannel(int channel, double frequency, double volume, int dutyCycle);
+
+    /// <summary>
+    /// Set the master audio volume (0.0 - 1.0).
+    /// </summary>
+    [JSImport("gameInterop.setMasterVolume", "GameInterop")]
+    public static partial void SetMasterVolume(double volume);
+
+    /// <summary>
+    /// Mute or unmute all audio.
+    /// </summary>
+    [JSImport("gameInterop.setMuted", "GameInterop")]
+    public static partial void SetMuted(bool muted);
+
     /// <summary>
     /// Called by JS on keydown events.
     /// </summary>

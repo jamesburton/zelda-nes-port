@@ -12,6 +12,9 @@ namespace ZeldaGame.Game;
 
 public enum GameMode
 {
+    TitleScreen,
+    FileSelect,
+    NameEntry,
     Loading,
     Playing,
     ScrollTransition,

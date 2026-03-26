@@ -6,6 +6,61 @@ let ctx = null;
 let imageData = null;
 let dotnetExports = null;
 
+// --- Audio state ---
+let audioCtx = null;
+let audioChannels = []; // {osc, gain, type, currentDuty}
+let masterVolume = 0.5;
+let isMuted = false;
+let channelVolumes = [0, 0, 0, 0]; // Track per-channel volumes for mute/unmute restore
+let noiseBuffer = null;
+let noiseSource = null;
+let noiseGain = null;
+
+// Pre-built PeriodicWave objects for NES pulse duty cycles (12.5%, 25%, 50%, 75%)
+let dutyWaves = [];
+
+/**
+ * Generate Fourier coefficients for a pulse wave with given duty cycle.
+ * NES APU uses 4 duty cycles: 12.5%, 25%, 50%, 75%.
+ * @param {number} duty - Duty cycle as fraction (0.125, 0.25, 0.5, 0.75)
+ * @param {number} numHarmonics - Number of harmonics
+ * @returns {{real: Float32Array, imag: Float32Array}}
+ */
+function generatePulseCoefficients(duty, numHarmonics) {
+    const real = new Float32Array(numHarmonics + 1);
+    const imag = new Float32Array(numHarmonics + 1);
+    real[0] = 0;
+    imag[0] = 0;
+    for (let n = 1; n <= numHarmonics; n++) {
+        // Fourier series for pulse wave: b_n = (2/(n*pi)) * sin(n*pi*duty)
+        imag[n] = (2 / (n * Math.PI)) * Math.sin(n * Math.PI * duty);
+        real[n] = 0;
+    }
+    return { real, imag };
+}
+
+/**
+ * Generate LFSR noise buffer matching NES noise channel characteristics.
+ * @param {AudioContext} ctx - Audio context for sample rate
+ * @returns {AudioBuffer} 2-second looping noise buffer
+ */
+function generateNoiseBuffer(ctx) {
+    const sampleRate = ctx.sampleRate;
+    const length = sampleRate * 2; // 2 seconds
+    const buffer = ctx.createBuffer(1, length, sampleRate);
+    const data = buffer.getChannelData(0);
+
+    // NES LFSR-style noise generation
+    let lfsr = 1;
+    for (let i = 0; i < length; i++) {
+        // Feedback bit from bits 0 and 1 (short mode approximation)
+        const feedback = ((lfsr >> 0) ^ (lfsr >> 1)) & 1;
+        lfsr = (lfsr >> 1) | (feedback << 14);
+        data[i] = (lfsr & 1) ? 0.5 : -0.5;
+    }
+    return buffer;
+}
+
 export const gameInterop = {
     /**
      * Initialize the canvas context and ImageData buffer.
@@ -125,6 +180,152 @@ export const gameInterop = {
             requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
+    },
+
+    // --- Audio methods ---
+
+    /**
+     * Initialize Web Audio API context and NES APU channel nodes.
+     * Creates 2 pulse oscillators, 1 triangle oscillator, 1 noise buffer source.
+     */
+    initAudio() {
+        if (audioCtx) return; // Already initialized
+
+        audioCtx = new AudioContext();
+
+        // Pre-build PeriodicWave objects for NES duty cycles
+        const duties = [0.125, 0.25, 0.5, 0.75];
+        dutyWaves = duties.map(d => {
+            const coeffs = generatePulseCoefficients(d, 64);
+            return audioCtx.createPeriodicWave(coeffs.real, coeffs.imag, { disableNormalization: false });
+        });
+
+        // Channel 0: Pulse1
+        // Channel 1: Pulse2
+        for (let i = 0; i < 2; i++) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.setPeriodicWave(dutyWaves[2]); // Default 50% duty
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            gain.gain.value = 0;
+            osc.start();
+            audioChannels.push({ osc, gain, type: "pulse", currentDuty: 2 });
+        }
+
+        // Channel 2: Triangle
+        {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            gain.gain.value = 0;
+            osc.start();
+            audioChannels.push({ osc, gain, type: "triangle", currentDuty: -1 });
+        }
+
+        // Channel 3: Noise (AudioBufferSourceNode with LFSR buffer)
+        {
+            noiseBuffer = generateNoiseBuffer(audioCtx);
+            noiseSource = audioCtx.createBufferSource();
+            noiseSource.buffer = noiseBuffer;
+            noiseSource.loop = true;
+            noiseGain = audioCtx.createGain();
+            noiseSource.connect(noiseGain);
+            noiseGain.connect(audioCtx.destination);
+            noiseGain.gain.value = 0;
+            noiseSource.start();
+            audioChannels.push({ osc: noiseSource, gain: noiseGain, type: "noise", currentDuty: -1 });
+        }
+
+        // Handle AudioContext autoplay policy: resume on first user gesture
+        const resumeAudio = () => {
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+        };
+        document.addEventListener("keydown", resumeAudio, { once: false });
+        document.addEventListener("click", resumeAudio, { once: false });
+    },
+
+    /**
+     * Set a channel's frequency, volume, and duty cycle.
+     * Uses setTargetAtTime for smooth transitions (avoids clicks).
+     * @param {number} ch - Channel index (0-3)
+     * @param {number} freq - Frequency in Hz (0 = silence)
+     * @param {number} vol - Volume 0.0-1.0
+     * @param {number} duty - Duty cycle index 0-3 (pulse channels only)
+     */
+    setChannel(ch, freq, vol, duty) {
+        if (!audioCtx || ch < 0 || ch >= audioChannels.length) return;
+
+        const channel = audioChannels[ch];
+        const now = audioCtx.currentTime;
+        const smoothing = 0.003; // 3ms ramp to avoid clicks
+
+        // Store volume for mute/unmute restore
+        channelVolumes[ch] = vol;
+
+        const effectiveVol = isMuted ? 0 : vol * masterVolume;
+
+        if (channel.type === "pulse") {
+            // Update frequency
+            if (freq > 0) {
+                channel.osc.frequency.setTargetAtTime(freq, now, smoothing);
+            }
+            // Update duty cycle if changed
+            if (duty !== channel.currentDuty && duty >= 0 && duty < dutyWaves.length) {
+                channel.osc.setPeriodicWave(dutyWaves[duty]);
+                channel.currentDuty = duty;
+            }
+            // Update volume
+            channel.gain.gain.setTargetAtTime(effectiveVol, now, smoothing);
+        } else if (channel.type === "triangle") {
+            if (freq > 0) {
+                channel.osc.frequency.setTargetAtTime(freq, now, smoothing);
+            }
+            channel.gain.gain.setTargetAtTime(effectiveVol, now, smoothing);
+        } else if (channel.type === "noise") {
+            // Noise channel: volume only (frequency affects playback rate somewhat)
+            channel.gain.gain.setTargetAtTime(effectiveVol, now, smoothing);
+            if (freq > 0 && channel.osc.playbackRate) {
+                // Adjust playback rate for pitch variation
+                const rate = Math.max(0.1, Math.min(4.0, freq / 440));
+                channel.osc.playbackRate.setTargetAtTime(rate, now, smoothing);
+            }
+        }
+    },
+
+    /**
+     * Set the master volume for all audio channels.
+     * @param {number} vol - Master volume 0.0-1.0
+     */
+    setMasterVolume(vol) {
+        masterVolume = Math.max(0, Math.min(1, vol));
+        if (!audioCtx || isMuted) return;
+
+        const now = audioCtx.currentTime;
+        for (let i = 0; i < audioChannels.length; i++) {
+            audioChannels[i].gain.gain.setTargetAtTime(
+                channelVolumes[i] * masterVolume, now, 0.003
+            );
+        }
+    },
+
+    /**
+     * Mute or unmute all audio output.
+     * @param {boolean} muted - True to mute, false to unmute
+     */
+    setMuted(muted) {
+        isMuted = muted;
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        for (let i = 0; i < audioChannels.length; i++) {
+            const vol = muted ? 0 : channelVolumes[i] * masterVolume;
+            audioChannels[i].gain.gain.setTargetAtTime(vol, now, 0.003);
+        }
     },
 
     // --- localStorage save/load methods ---
