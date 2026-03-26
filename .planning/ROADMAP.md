@@ -84,11 +84,12 @@ Plans:
   2. Sound effects play for sword swings, damage, item pickups, menu navigation, and other game events
   3. Title screen and file select screen are functional, allowing the player to start or continue a game
   4. Game progress persists across browser sessions via save/continue
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
+- [ ] 04-01-PLAN.md — NES APU audio engine: Web Audio bridge, MusicEngine, SfxEngine, hardcoded tracks and effects
+- [ ] 04-02-PLAN.md — Save/load persistence and title screen/file select/name entry flow
+- [ ] 04-03-PLAN.md — Audio-gameplay integration: SFX triggers, music switching, save timing, mute/volume
 
 ## Progress
 
@@ -100,4 +101,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. ROM Decoder | 3/3 | Complete    | 2026-03-25 |
 | 2. Rendering Engine and Core Gameplay | 5/5 | Complete    | 2026-03-25 |
 | 3. Complete Game Content | 5/6 | Complete    | 2026-03-26 |
-| 4. Audio, Save, and Polish | 0/2 | Not started | - |
+| 4. Audio, Save, and Polish | 0/3 | Not started | - |
