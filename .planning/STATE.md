@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: in_progress
-stopped_at: Completed 03-01-PLAN.md
-last_updated: "2026-03-26T01:04:57Z"
-last_activity: 2026-03-26 — Plan 03-01 complete (Weapons, items, and inventory)
+status: executing
+stopped_at: Completed 03-02-PLAN.md
+last_updated: "2026-03-26T01:16:57.303Z"
+last_activity: 2026-03-26 — Plan 03-02 complete (Enemy base system and overworld AI)
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 14
-  completed_plans: 9
-  percent: 64
+  completed_plans: 10
+  percent: 71
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-25)
 
 **Core value:** Pixel-perfect faithful recreation of the complete original Legend of Zelda, playable in a browser via Blazor
-**Current focus:** Phase 3: Complete Game Content (1 of 6 plans done)
+**Current focus:** Phase 3: Complete Game Content (2 of 6 plans done)
 
 ## Current Position
 
 Phase: 3 of 4 (Complete Game Content)
-Plan: 1 of 6 in current phase
+Plan: 2 of 6 in current phase
 Status: In Progress
-Last activity: 2026-03-26 — Plan 03-01 complete (Weapons, items, and inventory)
+Last activity: 2026-03-26 — Plan 03-02 complete (Enemy base system and overworld AI)
 
-Progress: [######░░░░] 64%
+Progress: [███████░░░] 71%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
+- Total plans completed: 10
 - Average duration: 17 min
-- Total execution time: 2.5 hours
+- Total execution time: 2.8 hours
 
 **By Phase:**
 
@@ -45,13 +45,14 @@ Progress: [######░░░░] 64%
 |-------|-------|-------|----------|
 | 1. ROM Decoder | 3/3 | 81 min | 27 min |
 | 2. Rendering Engine | 5/5 | 61 min | 12 min |
-| 3. Game Content | 1/6 | 7 min | 7 min |
+| 3. Game Content | 2/6 | 23 min | 12 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-02 (19 min), 02-03 (9 min), 02-04 (10 min), 02-05 (16 min), 03-01 (7 min)
+- Last 5 plans: 02-03 (9 min), 02-04 (10 min), 02-05 (16 min), 03-01 (7 min), 03-02 (16 min)
 - Trend: accelerating
 
 *Updated after each plan completion*
+| Phase 03 P02 | 16 | 2 tasks | 22 files |
 
 ## Accumulated Context
 
@@ -94,11 +95,17 @@ Recent decisions affecting current work:
 - Auto-incrementing EnemyInstance.Id via static counter for once-per-swing tracking
 - Contact damage uses center-to-center vector for knockback direction (larger axis wins)
 - EnemyManager.LoadForScreen is stub in Phase 2 -- actual enemy data loading in Phase 3
+- Curated NES-accurate stats in EnemyStats lookup (not decoder values which have byte alignment issues)
+- Per-type AI classes extending EnemyBase abstract class with shared movement helpers
+- EnemyProjectile separate from weapon Projectile (enemy-owned vs player-owned)
+- State machines for complex enemies (Tektite, Leever, Zora, Peahat) with timer-driven transitions
 - Abstract Projectile base with virtual OnEnemyHit for weapon-specific behavior (stun vs damage)
 - WeaponSystem factory pattern with CountOfType<T> for slot limit enforcement
 - B-button = sword swing (beam at full HP), A-button = fire equipped item weapon
 - Sword damage scales with sword level in PlayerCombat.CheckHits
 - Per-dungeon key tracking via Dictionary<int,int> in Inventory
+- [Phase 03]: Curated NES-accurate stats in EnemyStats lookup (not decoder values)
+- [Phase 03]: Per-type AI classes extending EnemyBase with state machine pattern for complex enemies
 
 ### Pending Todos
 
@@ -110,6 +117,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T01:04:57Z
-Stopped at: Completed 03-01-PLAN.md
-Resume file: .planning/phases/03-complete-game-content/03-01-SUMMARY.md
+Last session: 2026-03-26T01:16:57.296Z
+Stopped at: Completed 03-02-PLAN.md
+Resume file: None
