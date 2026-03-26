@@ -36,9 +36,15 @@ public class DropCounterTests
     {
         var counter = new DropCounter();
 
-        // Kill 10 enemies to cycle through
-        for (int i = 0; i < 10; i++)
+        // Kill 9 enemies to advance kill counter to position 9
+        // Then reset consecutive counter so forced drop doesn't interfere
+        for (int i = 0; i < 9; i++)
             counter.OnEnemyKilled(EnemyDropGroup.A, killedWithBomb: false);
+        counter.OnPlayerHit(); // Reset consecutive to avoid forced drop on kill 10
+
+        // Kill 10th -- counter at position 9 (last)
+        counter.OnEnemyKilled(EnemyDropGroup.A, killedWithBomb: false);
+        counter.OnPlayerHit();
 
         // Kill 11th -- should wrap back to position 0
         var drop11 = counter.OnEnemyKilled(EnemyDropGroup.A, killedWithBomb: false);
