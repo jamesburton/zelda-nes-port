@@ -39,6 +39,18 @@ public sealed class GameDataLoader
     public bool IsLoaded { get; private set; }
 
     /// <summary>
+    /// Index where sprite tiles start in the combined tile array.
+    /// Background tiles occupy indices 0 to SpriteTileOffset-1.
+    /// </summary>
+    public int SpriteTileOffset { get; private set; }
+
+    /// <summary>
+    /// Palette index where sprite palettes start.
+    /// Background palettes occupy indices 0 to SpritePaletteOffset-1.
+    /// </summary>
+    public int SpritePaletteOffset { get; private set; }
+
+    /// <summary>
     /// Loads all game data from wwwroot/game-data/.
     /// Returns true on success.
     /// </summary>
@@ -65,24 +77,57 @@ public sealed class GameDataLoader
             Quest2 = await quest2Task;
 
             var palettesFile = await palettesTask;
-            Palettes = palettesFile?.PaletteSets;
+            if (palettesFile?.PaletteSets != null)
+            {
+                // Sort palettes so background contexts come before sprite contexts
+                var sorted = palettesFile.PaletteSets
+                    .OrderBy(p => IsSpriteContext(p.Context) ? 1 : 0)
+                    .ToArray();
+
+                // Calculate sprite palette offset (each PaletteData has 4 sub-palettes)
+                int bgPaletteCount = sorted.Count(p => !IsSpriteContext(p.Context));
+                SpritePaletteOffset = bgPaletteCount > 0 ? bgPaletteCount * 4 : 4;
+
+                Palettes = sorted;
+            }
+            else
+            {
+                SpritePaletteOffset = 4; // Default: first PaletteData is bg, sprite starts at 4
+            }
 
             // 3. Load raw tile data from JSON (no PNG extraction needed)
+            // Load both background (Bank 0 Table 0) and sprite (Bank 0 Table 1) tiles
             var tilesFile = await tilesTask;
             if (tilesFile?.Tables != null && tilesFile.Tables.Length > 0)
             {
-                // Use Bank 0 Table 0 (overworld background tiles)
                 var bgTable = tilesFile.Tables.FirstOrDefault(t => t.BankIndex == 0 && t.TableIndex == 0)
                               ?? tilesFile.Tables[0];
-                // Flatten all tiles into a single byte array (64 bytes per tile)
+                var spriteTable = tilesFile.Tables.FirstOrDefault(t => t.BankIndex == 0 && t.TableIndex == 1);
+
+                // Flatten background tiles
                 var allIndices = new List<byte>();
                 foreach (var tile in bgTable.Tiles)
                 {
                     foreach (var val in tile)
                         allIndices.Add(val);
                 }
+
+                SpriteTileOffset = bgTable.Tiles.Length;
+                int combinedCount = bgTable.Tiles.Length;
+
+                // Append sprite tiles if available
+                if (spriteTable != null)
+                {
+                    foreach (var tile in spriteTable.Tiles)
+                    {
+                        foreach (var val in tile)
+                            allIndices.Add(val);
+                    }
+                    combinedCount += spriteTable.Tiles.Length;
+                }
+
                 RawTileIndices = allIndices.ToArray();
-                RawTileCount = bgTable.Tiles.Length;
+                RawTileCount = combinedCount;
             }
 
             // 4. Build metatile definitions from JSON or fall back to defaults
@@ -133,6 +178,15 @@ public sealed class GameDataLoader
 
         var atlas = new SpriteAtlas(spritePixelIndices, tileCount);
         TileLookup.PreComputeAll(atlas, Palettes);
+    }
+
+    /// <summary>
+    /// Returns true if the palette context string indicates sprite palettes.
+    /// </summary>
+    private static bool IsSpriteContext(string context)
+    {
+        return context.Contains("Sprite", StringComparison.OrdinalIgnoreCase)
+            || context.Contains("sprite", StringComparison.Ordinal);
     }
 
     private async Task<T?> LoadJsonAsync<T>(string path) where T : class
