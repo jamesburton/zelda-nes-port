@@ -1,0 +1,818 @@
+{
+  "version": "1.0.0",
+  "romFile": "zelda.nes",
+  "generatedAt": "2026-03-25T23:09:05.7102102Z",
+  "files": [
+    {
+      "path": "audio/sequences.json",
+      "type": "json",
+      "domain": "audio",
+      "size": 98081,
+      "metadata": {
+        "trackCount": 10,
+        "soundEffectCount": 24
+      }
+    },
+    {
+      "path": "dungeons/quest1.json",
+      "type": "json",
+      "domain": "dungeons",
+      "size": 40611,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/quest2.json",
+      "type": "json",
+      "domain": "dungeons",
+      "size": 70636,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-000.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 615,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-001.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 586,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-002.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 636,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-003.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 645,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-004.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 617,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-005.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 574,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-006.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 587,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-007.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 637,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-008.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 557,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-009.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 628,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-010.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 632,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-011.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 585,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-012.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 555,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-013.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 564,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-014.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 565,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-015.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 582,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-016.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 570,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-017.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 582,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-018.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 615,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-019.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 610,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-020.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 575,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-021.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 601,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-022.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 552,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-023.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 571,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-024.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 582,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-025.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 608,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-026.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 581,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-027.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 579,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-028.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 577,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-029.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 592,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-030.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 577,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-031.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 628,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-032.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 605,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-033.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 642,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-034.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 652,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-035.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 586,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-036.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 508,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-037.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 591,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-038.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 616,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-039.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 485,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-040.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 534,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-041.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 571,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-042.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 466,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-043.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 515,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-044.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 491,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-045.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 577,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-046.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 597,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-047.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 556,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-048.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 503,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-049.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 543,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-050.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 583,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-051.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 601,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-052.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 591,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-053.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 592,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-054.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 658,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-055.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 586,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-056.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 623,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-057.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 621,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-058.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 581,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-059.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 600,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-060.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 634,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-061.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 609,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-062.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 650,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-063.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 586,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-064.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 598,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-065.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 639,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-066.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 659,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-067.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 583,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-068.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 568,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-069.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 606,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-070.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 637,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-071.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 605,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "dungeons/room-072.png",
+      "type": "png",
+      "domain": "dungeons",
+      "size": 594,
+      "metadata": {
+        "roomTemplateCount": 73
+      }
+    },
+    {
+      "path": "enemies/enemies.json",
+      "type": "json",
+      "domain": "enemies",
+      "size": 9768,
+      "metadata": {
+        "enemyTypeCount": 46,
+        "placementCount": 123127
+      }
+    },
+    {
+      "path": "enemies/placements.json",
+      "type": "json",
+      "domain": "enemies",
+      "size": 22000483,
+      "metadata": {
+        "enemyTypeCount": 46,
+        "placementCount": 123127
+      }
+    },
+    {
+      "path": "graphics/dungeon-tiles.png",
+      "type": "png",
+      "domain": "graphics",
+      "size": 4515,
+      "metadata": {
+        "tileCount": 2048,
+        "patternTableCount": 8,
+        "paletteSetCount": 13
+      }
+    },
+    {
+      "path": "graphics/hud.png",
+      "type": "png",
+      "domain": "graphics",
+      "size": 5897,
+      "metadata": {
+        "tileCount": 2048,
+        "patternTableCount": 8,
+        "paletteSetCount": 13
+      }
+    },
+    {
+      "path": "graphics/overworld-tiles.png",
+      "type": "png",
+      "domain": "graphics",
+      "size": 2296,
+      "metadata": {
+        "tileCount": 2048,
+        "patternTableCount": 8,
+        "paletteSetCount": 13
+      }
+    },
+    {
+      "path": "graphics/palettes.json",
+      "type": "json",
+      "domain": "graphics",
+      "size": 6432,
+      "metadata": {
+        "tileCount": 2048,
+        "patternTableCount": 8,
+        "paletteSetCount": 13
+      }
+    },
+    {
+      "path": "graphics/sprites.png",
+      "type": "png",
+      "domain": "graphics",
+      "size": 5549,
+      "metadata": {
+        "tileCount": 2048,
+        "patternTableCount": 8,
+        "paletteSetCount": 13
+      }
+    },
+    {
+      "path": "graphics/title-screen.png",
+      "type": "png",
+      "domain": "graphics",
+      "size": 873,
+      "metadata": {
+        "tileCount": 2048,
+        "patternTableCount": 8,
+        "paletteSetCount": 13
+      }
+    },
+    {
+      "path": "items/caves.json",
+      "type": "json",
+      "domain": "items",
+      "size": 6044,
+      "metadata": {
+        "shopCount": 5,
+        "caveCount": 33,
+        "dungeonItemCount": 10
+      }
+    },
+    {
+      "path": "items/items.json",
+      "type": "json",
+      "domain": "items",
+      "size": 3065,
+      "metadata": {
+        "shopCount": 5,
+        "caveCount": 33,
+        "dungeonItemCount": 10
+      }
+    },
+    {
+      "path": "overworld/overworld-map.png",
+      "type": "png",
+      "domain": "overworld",
+      "size": 58792,
+      "metadata": {
+        "screenCount": 128
+      }
+    },
+    {
+      "path": "overworld/screens.json",
+      "type": "json",
+      "domain": "overworld",
+      "size": 433815,
+      "metadata": {
+        "screenCount": 128
+      }
+    }
+  ]
+}

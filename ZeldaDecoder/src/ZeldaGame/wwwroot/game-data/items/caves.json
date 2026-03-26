@@ -1,0 +1,268 @@
+{
+  "caves": [
+    {
+      "caveId": 0,
+      "caveType": "ItemShop",
+      "screenId": 0,
+      "contents": "Shop type 0",
+      "romOffset": 101520,
+      "rawBytes": "AAAA"
+    },
+    {
+      "caveId": 1,
+      "caveType": "ItemShop",
+      "screenId": 0,
+      "contents": "Shop type 5",
+      "romOffset": 101523,
+      "rawBytes": "AAAF"
+    },
+    {
+      "caveId": 2,
+      "caveType": "ItemShop",
+      "screenId": 0,
+      "contents": "Shop type 0",
+      "romOffset": 101526,
+      "rawBytes": "AAAA"
+    },
+    {
+      "caveId": 3,
+      "caveType": "ItemShop",
+      "screenId": 7,
+      "contents": "Shop type 7",
+      "romOffset": 101529,
+      "rawBytes": "BwEH"
+    },
+    {
+      "caveId": 4,
+      "caveType": "PayForInfo",
+      "screenId": 7,
+      "contents": "Pay for info (7 rupees)",
+      "romOffset": 101532,
+      "rawBytes": "BwUH"
+    },
+    {
+      "caveId": 5,
+      "caveType": "PayForInfo",
+      "screenId": 0,
+      "contents": "Pay for info (7 rupees)",
+      "romOffset": 101535,
+      "rawBytes": "AAUH"
+    },
+    {
+      "caveId": 6,
+      "caveType": "ItemShop",
+      "screenId": 7,
+      "contents": "Shop type 0",
+      "romOffset": 101538,
+      "rawBytes": "BwAA"
+    },
+    {
+      "caveId": 7,
+      "caveType": "DungeonEntrance",
+      "screenId": 7,
+      "contents": "Dungeon 17 entrance",
+      "romOffset": 101541,
+      "rawBytes": "BwcQ"
+    },
+    {
+      "caveId": 8,
+      "caveType": "ItemShop",
+      "screenId": 1,
+      "contents": "Shop type 0",
+      "romOffset": 101544,
+      "rawBytes": "AQEA"
+    },
+    {
+      "caveId": 9,
+      "caveType": "ItemShop",
+      "screenId": 7,
+      "contents": "Shop type 7",
+      "romOffset": 101547,
+      "rawBytes": "BwEH"
+    },
+    {
+      "caveId": 10,
+      "caveType": "ItemShop",
+      "screenId": 1,
+      "contents": "Shop type 0",
+      "romOffset": 101550,
+      "rawBytes": "AQEA"
+    },
+    {
+      "caveId": 11,
+      "caveType": "ItemShop",
+      "screenId": 32,
+      "contents": "Shop type 16",
+      "romOffset": 101553,
+      "rawBytes": "IAAQ"
+    },
+    {
+      "caveId": 12,
+      "caveType": "DungeonEntrance",
+      "screenId": 0,
+      "contents": "Dungeon 8 entrance",
+      "romOffset": 101556,
+      "rawBytes": "AAcH"
+    },
+    {
+      "caveId": 13,
+      "caveType": "ItemShop",
+      "screenId": 7,
+      "contents": "Shop type 0",
+      "romOffset": 101559,
+      "rawBytes": "BwAA"
+    },
+    {
+      "caveId": 14,
+      "caveType": "ItemShop",
+      "screenId": 7,
+      "contents": "Shop type 0",
+      "romOffset": 101562,
+      "rawBytes": "BwAA"
+    },
+    {
+      "caveId": 15,
+      "caveType": "DungeonEntrance",
+      "screenId": 0,
+      "contents": "Dungeon 1 entrance",
+      "romOffset": 101565,
+      "rawBytes": "AAcA"
+    },
+    {
+      "caveId": 16,
+      "caveType": "ItemShop",
+      "screenId": 5,
+      "contents": "Shop type 1",
+      "romOffset": 101568,
+      "rawBytes": "BQAB"
+    },
+    {
+      "caveId": 17,
+      "caveType": "DungeonEntrance",
+      "screenId": 0,
+      "contents": "Dungeon 8 entrance",
+      "romOffset": 101571,
+      "rawBytes": "AAcH"
+    },
+    {
+      "caveId": 18,
+      "caveType": "DungeonEntrance",
+      "screenId": 0,
+      "contents": "Dungeon 24 entrance",
+      "romOffset": 101574,
+      "rawBytes": "AAcX"
+    },
+    {
+      "caveId": 19,
+      "caveType": "DungeonEntrance",
+      "screenId": 0,
+      "contents": "Dungeon 1 entrance",
+      "romOffset": 101577,
+      "rawBytes": "AAcA"
+    },
+    {
+      "caveId": 20,
+      "caveType": "ItemShop",
+      "screenId": 55,
+      "contents": "Shop type 1",
+      "romOffset": 101580,
+      "rawBytes": "NwAB"
+    },
+    {
+      "caveId": 21,
+      "caveType": "DungeonEntrance",
+      "screenId": 7,
+      "contents": "Dungeon 1 entrance",
+      "romOffset": 101583,
+      "rawBytes": "BwcA"
+    },
+    {
+      "caveId": 22,
+      "caveType": "ItemShop",
+      "screenId": 3,
+      "contents": "Shop type 7",
+      "romOffset": 101586,
+      "rawBytes": "AwAH"
+    },
+    {
+      "caveId": 23,
+      "caveType": "ItemShop",
+      "screenId": 0,
+      "contents": "Shop type 16",
+      "romOffset": 101589,
+      "rawBytes": "AAAQ"
+    },
+    {
+      "caveId": 24,
+      "caveType": "ItemShop",
+      "screenId": 16,
+      "contents": "Shop type 0",
+      "romOffset": 101592,
+      "rawBytes": "EAEA"
+    },
+    {
+      "caveId": 25,
+      "caveType": "Other",
+      "screenId": 1,
+      "contents": "Unknown cave type, data: 0x01",
+      "romOffset": 101595,
+      "rawBytes": "AREB"
+    },
+    {
+      "caveId": 26,
+      "caveType": "ItemShop",
+      "screenId": 7,
+      "contents": "Shop type 1",
+      "romOffset": 101598,
+      "rawBytes": "BwAB"
+    },
+    {
+      "caveId": 27,
+      "caveType": "ItemShop",
+      "screenId": 1,
+      "contents": "Shop type 0",
+      "romOffset": 101601,
+      "rawBytes": "AQEA"
+    },
+    {
+      "caveId": 28,
+      "caveType": "ItemShop",
+      "screenId": 0,
+      "contents": "Shop type 7",
+      "romOffset": 101604,
+      "rawBytes": "AAAH"
+    },
+    {
+      "caveId": 29,
+      "caveType": "DungeonEntrance",
+      "screenId": 7,
+      "contents": "Dungeon 2 entrance",
+      "romOffset": 101607,
+      "rawBytes": "BwcB"
+    },
+    {
+      "caveId": 30,
+      "caveType": "ItemShop",
+      "screenId": 0,
+      "contents": "Shop type 7",
+      "romOffset": 101610,
+      "rawBytes": "AAAH"
+    },
+    {
+      "caveId": 31,
+      "caveType": "DungeonEntrance",
+      "screenId": 0,
+      "contents": "Dungeon 1 entrance",
+      "romOffset": 101613,
+      "rawBytes": "AAcA"
+    },
+    {
+      "caveId": 32,
+      "caveType": "Other",
+      "screenId": 0,
+      "contents": "Unknown cave type, data: 0x07",
+      "romOffset": 101616,
+      "rawBytes": "ABAH"
+    }
+  ]
+}

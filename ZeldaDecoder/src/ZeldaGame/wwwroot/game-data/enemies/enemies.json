@@ -1,0 +1,464 @@
+{
+  "types": [
+    {
+      "typeId": 1,
+      "name": "Octorok",
+      "health": 133,
+      "damage": 1,
+      "speed": 96,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77461,
+      "rawBytes": "hQFg"
+    },
+    {
+      "typeId": 2,
+      "name": "Octorok",
+      "health": 1,
+      "damage": 96,
+      "speed": 181,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77462,
+      "rawBytes": "AWC1"
+    },
+    {
+      "typeId": 3,
+      "name": "Moblin",
+      "health": 96,
+      "damage": 181,
+      "speed": 132,
+      "behaviorCategory": "Shooter",
+      "romOffset": 77463,
+      "rawBytes": "YLWE"
+    },
+    {
+      "typeId": 4,
+      "name": "Moblin",
+      "health": 181,
+      "damage": 132,
+      "speed": 24,
+      "behaviorCategory": "Shooter",
+      "romOffset": 77464,
+      "rawBytes": "tYQY"
+    },
+    {
+      "typeId": 5,
+      "name": "Darknut",
+      "health": 132,
+      "damage": 24,
+      "speed": 125,
+      "behaviorCategory": "Chaser",
+      "romOffset": 77465,
+      "rawBytes": "hBh9"
+    },
+    {
+      "typeId": 6,
+      "name": "Darknut",
+      "health": 24,
+      "damage": 125,
+      "speed": 120,
+      "behaviorCategory": "Chaser",
+      "romOffset": 77466,
+      "rawBytes": "GH14"
+    },
+    {
+      "typeId": 7,
+      "name": "Tektite",
+      "health": 125,
+      "damage": 120,
+      "speed": 4,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77467,
+      "rawBytes": "fXgE"
+    },
+    {
+      "typeId": 8,
+      "name": "Tektite",
+      "health": 120,
+      "damage": 4,
+      "speed": 133,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77468,
+      "rawBytes": "eASF"
+    },
+    {
+      "typeId": 9,
+      "name": "Leever",
+      "health": 4,
+      "damage": 133,
+      "speed": 1,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77469,
+      "rawBytes": "BIUB"
+    },
+    {
+      "typeId": 10,
+      "name": "Leever",
+      "health": 133,
+      "damage": 1,
+      "speed": 96,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77470,
+      "rawBytes": "hQFg"
+    },
+    {
+      "typeId": 11,
+      "name": "Zora",
+      "health": 1,
+      "damage": 96,
+      "speed": 6,
+      "behaviorCategory": "Shooter",
+      "romOffset": 77471,
+      "rawBytes": "AWAG"
+    },
+    {
+      "typeId": 12,
+      "name": "Peahat",
+      "health": 96,
+      "damage": 6,
+      "speed": 8,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77472,
+      "rawBytes": "YAYI"
+    },
+    {
+      "typeId": 13,
+      "name": "Ghini",
+      "health": 6,
+      "damage": 8,
+      "speed": 7,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77473,
+      "rawBytes": "BggH"
+    },
+    {
+      "typeId": 14,
+      "name": "Lynel",
+      "health": 8,
+      "damage": 7,
+      "speed": 9,
+      "behaviorCategory": "Chaser",
+      "romOffset": 77474,
+      "rawBytes": "CAcJ"
+    },
+    {
+      "typeId": 15,
+      "name": "Lynel",
+      "health": 7,
+      "damage": 9,
+      "speed": 3,
+      "behaviorCategory": "Chaser",
+      "romOffset": 77475,
+      "rawBytes": "BwkA"
+    },
+    {
+      "typeId": 16,
+      "name": "Armos",
+      "health": 9,
+      "damage": 2,
+      "speed": 1,
+      "behaviorCategory": "Stationary",
+      "romOffset": 77476,
+      "rawBytes": "CQAA"
+    },
+    {
+      "typeId": 17,
+      "name": "Rock",
+      "health": 0,
+      "damage": 0,
+      "speed": 1,
+      "behaviorCategory": "Stationary",
+      "romOffset": 77477,
+      "rawBytes": "AAAB"
+    },
+    {
+      "typeId": 18,
+      "name": "Gel",
+      "health": 1,
+      "damage": 1,
+      "speed": 1,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77478,
+      "rawBytes": "AAEB"
+    },
+    {
+      "typeId": 19,
+      "name": "Zol",
+      "health": 1,
+      "damage": 1,
+      "speed": 2,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77479,
+      "rawBytes": "AQEC"
+    },
+    {
+      "typeId": 20,
+      "name": "Rope",
+      "health": 1,
+      "damage": 2,
+      "speed": 2,
+      "behaviorCategory": "Chaser",
+      "romOffset": 77480,
+      "rawBytes": "AQIC"
+    },
+    {
+      "typeId": 21,
+      "name": "Goriya",
+      "health": 2,
+      "damage": 2,
+      "speed": 3,
+      "behaviorCategory": "Shooter",
+      "romOffset": 77481,
+      "rawBytes": "AgID"
+    },
+    {
+      "typeId": 22,
+      "name": "Goriya",
+      "health": 2,
+      "damage": 3,
+      "speed": 3,
+      "behaviorCategory": "Shooter",
+      "romOffset": 77482,
+      "rawBytes": "AgMD"
+    },
+    {
+      "typeId": 23,
+      "name": "Stalfos",
+      "health": 3,
+      "damage": 3,
+      "speed": 4,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77483,
+      "rawBytes": "AwME"
+    },
+    {
+      "typeId": 24,
+      "name": "Wallmaster",
+      "health": 3,
+      "damage": 4,
+      "speed": 1,
+      "behaviorCategory": "Chaser",
+      "romOffset": 77484,
+      "rawBytes": "AwQA"
+    },
+    {
+      "typeId": 25,
+      "name": "Keese",
+      "health": 4,
+      "damage": 1,
+      "speed": 5,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77485,
+      "rawBytes": "BAAF"
+    },
+    {
+      "typeId": 26,
+      "name": "Keese",
+      "health": 1,
+      "damage": 5,
+      "speed": 1,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77486,
+      "rawBytes": "AAUB"
+    },
+    {
+      "typeId": 27,
+      "name": "Wizzrobe",
+      "health": 5,
+      "damage": 1,
+      "speed": 4,
+      "behaviorCategory": "Shooter",
+      "romOffset": 77487,
+      "rawBytes": "BQEE"
+    },
+    {
+      "typeId": 28,
+      "name": "Wizzrobe",
+      "health": 1,
+      "damage": 4,
+      "speed": 4,
+      "behaviorCategory": "Shooter",
+      "romOffset": 77488,
+      "rawBytes": "AQQE"
+    },
+    {
+      "typeId": 29,
+      "name": "Like Like",
+      "health": 4,
+      "damage": 4,
+      "speed": 5,
+      "behaviorCategory": "Chaser",
+      "romOffset": 77489,
+      "rawBytes": "BAQF"
+    },
+    {
+      "typeId": 30,
+      "name": "Gibdo",
+      "health": 4,
+      "damage": 5,
+      "speed": 5,
+      "behaviorCategory": "Chaser",
+      "romOffset": 77490,
+      "rawBytes": "BAUF"
+    },
+    {
+      "typeId": 31,
+      "name": "Vire",
+      "health": 5,
+      "damage": 5,
+      "speed": 2,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77491,
+      "rawBytes": "BQUA"
+    },
+    {
+      "typeId": 32,
+      "name": "Pols Voice",
+      "health": 5,
+      "damage": 2,
+      "speed": 4,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77492,
+      "rawBytes": "BQAE"
+    },
+    {
+      "typeId": 33,
+      "name": "Bubble",
+      "health": 0,
+      "damage": 4,
+      "speed": 1,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77493,
+      "rawBytes": "AAQB"
+    },
+    {
+      "typeId": 34,
+      "name": "Lanmola",
+      "health": 4,
+      "damage": 1,
+      "speed": 5,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77494,
+      "rawBytes": "BAEF"
+    },
+    {
+      "typeId": 35,
+      "name": "Lanmola",
+      "health": 1,
+      "damage": 5,
+      "speed": 3,
+      "behaviorCategory": "Wanderer",
+      "romOffset": 77495,
+      "rawBytes": "AQUA"
+    },
+    {
+      "typeId": 36,
+      "name": "Aquamentus",
+      "health": 5,
+      "damage": 2,
+      "speed": 16,
+      "behaviorCategory": "Boss",
+      "romOffset": 77496,
+      "rawBytes": "BQAQ"
+    },
+    {
+      "typeId": 37,
+      "name": "Dodongo",
+      "health": 4,
+      "damage": 16,
+      "speed": 1,
+      "behaviorCategory": "Boss",
+      "romOffset": 77497,
+      "rawBytes": "ABAA"
+    },
+    {
+      "typeId": 38,
+      "name": "Manhandla",
+      "health": 16,
+      "damage": 2,
+      "speed": 16,
+      "behaviorCategory": "Boss",
+      "romOffset": 77498,
+      "rawBytes": "EAAQ"
+    },
+    {
+      "typeId": 39,
+      "name": "Gleeok",
+      "health": 10,
+      "damage": 16,
+      "speed": 1,
+      "behaviorCategory": "Boss",
+      "romOffset": 77499,
+      "rawBytes": "ABAA"
+    },
+    {
+      "typeId": 40,
+      "name": "Gleeok",
+      "health": 16,
+      "damage": 2,
+      "speed": 1,
+      "behaviorCategory": "Boss",
+      "romOffset": 77500,
+      "rawBytes": "EAAA"
+    },
+    {
+      "typeId": 41,
+      "name": "Gleeok",
+      "health": 14,
+      "damage": 2,
+      "speed": 16,
+      "behaviorCategory": "Boss",
+      "romOffset": 77501,
+      "rawBytes": "AAAQ"
+    },
+    {
+      "typeId": 42,
+      "name": "Digdogger",
+      "health": 8,
+      "damage": 16,
+      "speed": 16,
+      "behaviorCategory": "Boss",
+      "romOffset": 77502,
+      "rawBytes": "ABAQ"
+    },
+    {
+      "typeId": 43,
+      "name": "Gohma",
+      "health": 16,
+      "damage": 16,
+      "speed": 1,
+      "behaviorCategory": "Boss",
+      "romOffset": 77503,
+      "rawBytes": "EBAA"
+    },
+    {
+      "typeId": 44,
+      "name": "Gohma",
+      "health": 16,
+      "damage": 4,
+      "speed": 1,
+      "behaviorCategory": "Boss",
+      "romOffset": 77504,
+      "rawBytes": "EAAB"
+    },
+    {
+      "typeId": 45,
+      "name": "Ganon",
+      "health": 16,
+      "damage": 1,
+      "speed": 2,
+      "behaviorCategory": "Boss",
+      "romOffset": 77505,
+      "rawBytes": "AAEA"
+    },
+    {
+      "typeId": 46,
+      "name": "Patra",
+      "health": 1,
+      "damage": 2,
+      "speed": 1,
+      "behaviorCategory": "Boss",
+      "romOffset": 77506,
+      "rawBytes": "AQAB"
+    }
+  ]
+}

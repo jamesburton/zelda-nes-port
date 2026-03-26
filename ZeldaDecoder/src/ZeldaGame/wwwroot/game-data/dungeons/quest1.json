@@ -1,0 +1,1323 @@
+{
+  "dungeons": [
+    {
+      "dungeonNumber": 1,
+      "rooms": [
+        {
+          "position": 0,
+          "templateId": 232
+        },
+        {
+          "position": 252,
+          "templateId": 147
+        },
+        {
+          "position": 248,
+          "templateId": 148
+        },
+        {
+          "position": 244,
+          "templateId": 149
+        },
+        {
+          "position": 240,
+          "templateId": 150
+        },
+        {
+          "position": 236,
+          "templateId": 151
+        },
+        {
+          "position": 232,
+          "templateId": 152
+        },
+        {
+          "position": 228,
+          "templateId": 153
+        },
+        {
+          "position": 224,
+          "templateId": 154
+        },
+        {
+          "position": 220,
+          "templateId": 155
+        },
+        {
+          "position": 216,
+          "templateId": 156
+        },
+        {
+          "position": 165,
+          "templateId": 16,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88398,
+            "rawBytes": "412323173117252517171717172717271726172617271726172626172676277626181826762676277616161616161616161818634242424242424242426161616076767676171725761717183118181825182518"
+          }
+        },
+        {
+          "position": 32,
+          "templateId": 215
+        },
+        {
+          "position": 229,
+          "templateId": 71,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 93018,
+            "rawBytes": "A3C4A3A200BD45AB8502BD46AB8503E6134C1BAAA202D0EDA90085E9A204205AE82901F0E0A206D0DC20CEE60AB042B1002920F03C2007AC208A714A4AAABD00E48500BD01E485019838E9404A4A4AA8B100C9C4"
+          }
+        },
+        {
+          "position": 128,
+          "templateId": 133
+        },
+        {
+          "position": 16,
+          "templateId": 10,
+          "doorStates": {
+            "North": "Open",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87894,
+            "rawBytes": "000000A9B702B702B702073947474747917878787878B851979151515197915151979197585891519791971313131313131313000264F2F3646566E5D866020201121212121212124418181728172517171500A9"
+          }
+        },
+        {
+          "position": 170,
+          "templateId": 164
+        },
+        {
+          "position": 22,
+          "templateId": 185
+        },
+        {
+          "position": 45,
+          "templateId": 6,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Open",
+            "East": "Locked",
+            "West": "Locked"
+          },
+          "_rom": {
+            "offset": 87558,
+            "rawBytes": "020202026466E5D86566E5F364F2F30200130000E28207078807078207078207020202020782070782070788070782071515000002B7B7B767D7F570B7B7B702000000A902713234B5A80000A90202B502020202"
+          }
+        },
+        {
+          "position": 208,
+          "templateId": 12,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Locked"
+          },
+          "_rom": {
+            "offset": 88062,
+            "rawBytes": "D05286E11313131313130000D59308089308089308089308B5020202089308089308089308089308151500A902771077020718451313131313131300020267700267D770026770020013131313131313439252F7"
+          }
+        },
+        {
+          "position": 189,
+          "templateId": 20,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88734,
+            "rawBytes": "281717171717233030303030172329292929292914291916161616281726262617272717252525251717A3020210A2181818184513131313131300A7F1A90264F2F364F2F31002020202020202A5A4D2020202A5"
+          }
+        },
+        {
+          "position": 103,
+          "templateId": 128
+        },
+        {
+          "position": 1,
+          "templateId": 32,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89742,
+            "rawBytes": "05452E0E1A1BCA4A0A0E1ADB5B15454545DB4E4E4E0ECA4E4E4E0E1A1BDB4E2C0E2C4E1A1BCA4A4E0645459B354E0E134E0E1A1BF6760F4E1A1B5BDB4D4D4D4D0DCE4E0E30454505DBF7F7777737771A1BDB1B34"
+          }
+        },
+        {
+          "position": 164,
+          "templateId": 128
+        },
+        {
+          "position": 10,
+          "templateId": 170
+        }
+      ]
+    },
+    {
+      "dungeonNumber": 2,
+      "rooms": [
+        {
+          "position": 181,
+          "templateId": 128
+        },
+        {
+          "position": 32,
+          "templateId": 215
+        },
+        {
+          "position": 128,
+          "templateId": 169
+        },
+        {
+          "position": 0,
+          "templateId": 24,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89070,
+            "rawBytes": "0E1A5BDB4E4E4E0E1A1BDB4E321B344E1A1BDB5B1B4E4E4EDB0E325B1B4E1A1BDB5B1B4E4E1A1BDBCE4E4E4E0E1A1B9B0C4E4E4E0E1A1BCA4E0E4E4E4AC545050BC54505454545D92859D9595919D9594E0E59D9"
+          }
+        },
+        {
+          "position": 19,
+          "templateId": 96
+        },
+        {
+          "position": 17,
+          "templateId": 96
+        },
+        {
+          "position": 162,
+          "templateId": 0,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87054,
+            "rawBytes": "FFFFA409B9E3A5186507A8B9D5A5A8B1029D0203E8E607C604600000000000000050010181010101010101F1C8A0A1A00638A1D2A5A4A2A3F0A6010101500101810101A7A9C8C7A00606A1A5A4A8F0A601810101"
+          }
+        },
+        {
+          "position": 189,
+          "templateId": 40,
+          "doorStates": {
+            "North": "Locked",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 90414,
+            "rawBytes": "170000171607050572310002000000000200315300111111111111111111110000121212121212121212130000001312121212121213000000000000310000310000000000617341414141414174740000573454"
+          }
+        },
+        {
+          "position": 1,
+          "templateId": 133
+        },
+        {
+          "position": 198,
+          "templateId": 128
+        },
+        {
+          "position": 169,
+          "templateId": 104
+        },
+        {
+          "position": 133,
+          "templateId": 0,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87054,
+            "rawBytes": "FFFFA409B9E3A5186507A8B9D5A5A8B1029D0203E8E607C604600000000000000050010181010101010101F1C8A0A1A00638A1D2A5A4A2A3F0A6010101500101810101A7A9C8C7A00606A1A5A4A8F0A601810101"
+          }
+        },
+        {
+          "position": 96,
+          "templateId": 160
+        },
+        {
+          "position": 126,
+          "templateId": 133
+        },
+        {
+          "position": 2,
+          "templateId": 165
+        },
+        {
+          "position": 107,
+          "templateId": 133
+        },
+        {
+          "position": 3,
+          "templateId": 165
+        },
+        {
+          "position": 125,
+          "templateId": 133
+        },
+        {
+          "position": 4,
+          "templateId": 208
+        },
+        {
+          "position": 108,
+          "templateId": 133
+        },
+        {
+          "position": 5,
+          "templateId": 208
+        },
+        {
+          "position": 9,
+          "templateId": 165
+        },
+        {
+          "position": 165,
+          "templateId": 2,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Open"
+          },
+          "_rom": {
+            "offset": 87222,
+            "rawBytes": "F00000A9105354B155B25454545602B5A80000F1A9B702B7676870B702B7A5A4A800000000000050A7A91002A2A3F0F1A9020202A8F0F1A9A5A402D2C8C7A038E700808080808096808080801313131313131300"
+          }
+        },
+        {
+          "position": 24,
+          "templateId": 105
+        },
+        {
+          "position": 105,
+          "templateId": 1,
+          "doorStates": {
+            "North": "Open",
+            "South": "Open",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87138,
+            "rawBytes": "50000000000000E60606A1A0E7E6A1849002100202A8A9A8A90305E42402020305222402A8A6A7A6A7F1A9A8A9A2A3A8A6A7A6A7A601010101015001A7F1F0A68101A7A60101A7A9A8A9713233023402340234A8"
+          }
+        }
+      ]
+    },
+    {
+      "dungeonNumber": 3,
+      "rooms": [
+        {
+          "position": 165,
+          "templateId": 16,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88398,
+            "rawBytes": "412323173117252517171717172717271726172617271726172626172676277626181826762676277616161616161616161818634242424242424242426161616076767676171725761717183118181825182518"
+          }
+        },
+        {
+          "position": 105,
+          "templateId": 0,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87054,
+            "rawBytes": "FFFFA409B9E3A5186507A8B9D5A5A8B1029D0203E8E607C604600000000000000050010181010101010101F1C8A0A1A00638A1D2A5A4A2A3F0A6010101500101810101A7A9C8C7A00606A1A5A4A8F0A601810101"
+          }
+        },
+        {
+          "position": 133,
+          "templateId": 0,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87054,
+            "rawBytes": "FFFFA409B9E3A5186507A8B9D5A5A8B1029D0203E8E607C604600000000000000050010181010101010101F1C8A0A1A00638A1D2A5A4A2A3F0A6010101500101810101A7A9C8C7A00606A1A5A4A8F0A601810101"
+          }
+        },
+        {
+          "position": 76,
+          "templateId": 217
+        },
+        {
+          "position": 128,
+          "templateId": 164
+        },
+        {
+          "position": 22,
+          "templateId": 185
+        },
+        {
+          "position": 45,
+          "templateId": 6,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Open",
+            "East": "Locked",
+            "West": "Locked"
+          },
+          "_rom": {
+            "offset": 87558,
+            "rawBytes": "020202026466E5D86566E5F364F2F30200130000E28207078807078207078207020202020782070782070788070782071515000002B7B7B767D7F570B7B7B702000000A902713234B5A80000A90202B502020202"
+          }
+        },
+        {
+          "position": 240,
+          "templateId": 25,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89154,
+            "rawBytes": "4E4E4E0E598E4E4ECE4E4E0ED9590E4E4E4EDB0E5B5B4E1A1BDB0E335B1B4E1A1BCE4E4E4E0E59DB4E331B354E1A1BD94E190E194ED90E190E190E190ED94E0E190E4ED9194E4E0E19D90E595959D90E5959190E"
+          }
+        },
+        {
+          "position": 170,
+          "templateId": 10,
+          "doorStates": {
+            "North": "Open",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87894,
+            "rawBytes": "000000A9B702B702B702073947474747917878787878B851979151515197915151979197585891519791971313131313131313000264F2F3646566E5D866020201121212121212124418181728172517171500A9"
+          }
+        },
+        {
+          "position": 168,
+          "templateId": 185
+        },
+        {
+          "position": 162,
+          "templateId": 131
+        },
+        {
+          "position": 185,
+          "templateId": 103
+        },
+        {
+          "position": 131,
+          "templateId": 132
+        },
+        {
+          "position": 1,
+          "templateId": 188
+        },
+        {
+          "position": 181,
+          "templateId": 131
+        },
+        {
+          "position": 177,
+          "templateId": 0,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87054,
+            "rawBytes": "FFFFA409B9E3A5186507A8B9D5A5A8B1029D0203E8E607C604600000000000000050010181010101010101F1C8A0A1A00638A1D2A5A4A2A3F0A6010101500101810101A7A9C8C7A00606A1A5A4A8F0A601810101"
+          }
+        },
+        {
+          "position": 153,
+          "templateId": 167
+        },
+        {
+          "position": 107,
+          "templateId": 169
+        },
+        {
+          "position": 16,
+          "templateId": 248
+        },
+        {
+          "position": 96,
+          "templateId": 14,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Open",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88230,
+            "rawBytes": "151500F1A2A3A2A3A0830606A1A2A3A601A716232518252326232325232618312316162817171749171717174917171728150000E6A1A21818181845121312131313000004040404040404040404040483001528"
+          }
+        },
+        {
+          "position": 7,
+          "templateId": 190
+        },
+        {
+          "position": 95,
+          "templateId": 129
+        },
+        {
+          "position": 129,
+          "templateId": 157
+        },
+        {
+          "position": 254,
+          "templateId": 104
+        },
+        {
+          "position": 136,
+          "templateId": 16,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88398,
+            "rawBytes": "412323173117252517171717172717271726172617271726172626172676277626181826762676277616161616161616161818634242424242424242426161616076767676171725761717183118181825182518"
+          }
+        },
+        {
+          "position": 244,
+          "templateId": 169
+        },
+        {
+          "position": 123,
+          "templateId": 141
+        },
+        {
+          "position": 9,
+          "templateId": 106
+        },
+        {
+          "position": 169,
+          "templateId": 1,
+          "doorStates": {
+            "North": "Open",
+            "South": "Open",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87138,
+            "rawBytes": "50000000000000E60606A1A0E7E6A1849002100202A8A9A8A90305E42402020305222402A8A6A7A6A7F1A9A8A9A2A3A8A6A7A6A7A601010101015001A7F1F0A68101A7A60101A7A9A8A9713233023402340234A8"
+          }
+        },
+        {
+          "position": 141,
+          "templateId": 58,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Open",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 91926,
+            "rawBytes": "E6A204A315A326A33DA354A365A377A391A3B07494B47068F424205AE848A9DE8502A9A08503680A0A8500208272A500208272A500208272A98C8500A9658501A0008406A406B10229F04A4A4AAABD04A78504BD"
+          }
+        },
+        {
+          "position": 106,
+          "templateId": 169
+        },
+        {
+          "position": 90,
+          "templateId": 141
+        },
+        {
+          "position": 114,
+          "templateId": 107
+        },
+        {
+          "position": 104,
+          "templateId": 169
+        },
+        {
+          "position": 242,
+          "templateId": 104
+        },
+        {
+          "position": 0,
+          "templateId": 141
+        },
+        {
+          "position": 15,
+          "templateId": 11,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87978,
+            "rawBytes": "0277025354D1D15456027702A8000000C6C6C6C6C6C5C5C6C6C6C6C6C6F9F9C6C6C6C6C6C6C6C6C6C6C6C5C50000157626762676491818497626762576150000D508080808080835363636363636363636363652"
+          }
+        },
+        {
+          "position": 52,
+          "templateId": 60,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 92094,
+            "rawBytes": "90CAA91E207672E606A506C90CB0034C4AA760C970901BC9F3B017AA9100C8E88A910098186915A8E88A9100E88AC89100609100C891004898186915A86891004CDCA7A90085B785A3205AE8C921D00AA940857B"
+          }
+        },
+        {
+          "position": 69,
+          "templateId": 116
+        },
+        {
+          "position": 139,
+          "templateId": 123
+        },
+        {
+          "position": 18,
+          "templateId": 122
+        },
+        {
+          "position": 47,
+          "templateId": 201
+        },
+        {
+          "position": 172,
+          "templateId": 137
+        },
+        {
+          "position": 183,
+          "templateId": 0,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87054,
+            "rawBytes": "FFFFA409B9E3A5186507A8B9D5A5A8B1029D0203E8E607C604600000000000000050010181010101010101F1C8A0A1A00638A1D2A5A4A2A3F0A6010101500101810101A7A9C8C7A00606A1A5A4A8F0A601810101"
+          }
+        },
+        {
+          "position": 224,
+          "templateId": 119
+        }
+      ]
+    },
+    {
+      "dungeonNumber": 4,
+      "rooms": [
+        {
+          "position": 0,
+          "templateId": 15,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88314,
+            "rawBytes": "17251725172517317676161616161616171730575774745757575757303030301717767631181876277617762816161617767626172323465248485237373737525286131392D052365236523737373737484848"
+          }
+        },
+        {
+          "position": 1,
+          "templateId": 16,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88398,
+            "rawBytes": "412323173117252517171717172717271726172617271726172626172676277626181826762676277616161616161616161818634242424242424242426161616076767676171725761717183118181825182518"
+          }
+        },
+        {
+          "position": 2,
+          "templateId": 17,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88482,
+            "rawBytes": "2617182317303030303057292929292929297616161616161618161616161616161618161616F1A9020277A2A310A8F0F1A97702A800151523232323232323232323232328161616161616161616161618181616"
+          }
+        },
+        {
+          "position": 3,
+          "templateId": 18,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Locked",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88566,
+            "rawBytes": "16161616161616191876141919191919282828281726232331181818261827182816F0F1A90808A47710A50808A4A508A40202A508E318121208080833083208A4020202023333333310323232E80707A8F0F1A9"
+          }
+        },
+        {
+          "position": 4,
+          "templateId": 19,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88650,
+            "rawBytes": "0233023302D307A8A9023302A8F0F1A93118261827181826182718261816162825171726172323404848484848484848484848484123232323173117231717232523232325233123267618762816161616161914"
+          }
+        },
+        {
+          "position": 5,
+          "templateId": 20,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88734,
+            "rawBytes": "281717171717233030303030172329292929292914291916161616281726262617272717252525251717A3020210A2181818184513131313131300A7F1A90264F2F364F2F31002020202020202A5A4D2020202A5"
+          }
+        },
+        {
+          "position": 6,
+          "templateId": 21,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Open",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88818,
+            "rawBytes": "0808A4A8F0F11616F4F4F4F47474303030303030303030303030303030232323272317232816F1A90202B702B767F570B702B702A80000A910C0E31313A33302320233020202020234020234D202330232A50808"
+          }
+        },
+        {
+          "position": 7,
+          "templateId": 22,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88902,
+            "rawBytes": "F0A601A784901002A50808A0060606060101A7F12523312326232326232623262317A3C8C7A0E7E6A2A371323402A8A6010101A7A601A7F1A9394785475858584747474747474747854747474747474747474747"
+          }
+        },
+        {
+          "position": 8,
+          "templateId": 23,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Open",
+            "East": "Open",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88986,
+            "rawBytes": "91519791515151979151979197919791515197585858F6E013131313131300009595959595C2C2959595959500000000959595F895C2F89595F89595000000A96466025354D1545456026466A800DB5B5BDB5B1B"
+          }
+        }
+      ]
+    },
+    {
+      "dungeonNumber": 5,
+      "rooms": [
+        {
+          "position": 0,
+          "templateId": 0,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87054,
+            "rawBytes": "FFFFA409B9E3A5186507A8B9D5A5A8B1029D0203E8E607C604600000000000000050010181010101010101F1C8A0A1A00638A1D2A5A4A2A3F0A6010101500101810101A7A9C8C7A00606A1A5A4A8F0A601810101"
+          }
+        }
+      ]
+    },
+    {
+      "dungeonNumber": 6,
+      "rooms": [
+        {
+          "position": 0,
+          "templateId": 25,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89154,
+            "rawBytes": "4E4E4E0E598E4E4ECE4E4E0ED9590E4E4E4EDB0E5B5B4E1A1BDB0E335B1B4E1A1BCE4E4E4E0E59DB4E331B354E1A1BD94E190E194ED90E190E190E190ED94E0E190E4ED9194E4E0E19D90E595959D90E5959190E"
+          }
+        },
+        {
+          "position": 1,
+          "templateId": 26,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89238,
+            "rawBytes": "D94E190E284E59DB4E130E134E1A1BDB0E130E130E130E1A1BDB4E0E134E0E1A1BC848174E4E1A1BC545074E4E1A1BC545070E1ADB5B1B4E4E4ADB4E4E15C848174E4E59C949184E4ED9594E06C54545C949090B"
+          }
+        },
+        {
+          "position": 2,
+          "templateId": 27,
+          "doorStates": {
+            "North": "Locked",
+            "South": "Shutter",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89322,
+            "rawBytes": "494909C8480848C848174E4E4EDB4E4E06C545074E4ED94E2C4E4E59DB5B1B0E4A4A0ADB5B4E06C545074E4E4EDB0E1548174E1A1BDB0E0645074E1A1BDB0E0605454545DB0E1649184E1A1BD90E5959190ECE4E"
+          }
+        },
+        {
+          "position": 3,
+          "templateId": 28,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89406,
+            "rawBytes": "4E064545D94E4E164949D94E4E06C545074ED9594E154848DB0E1C1F4E4E1A1BDB0E1D0C4E4E1A1BDB0E1E204E4E1A1BDB0E21244E4E1A1BDB0E220C4E4E4ADB0E23254E4E1A1BDB4E0E264E0E1A1BDB5B074E1A"
+          }
+        },
+        {
+          "position": 4,
+          "templateId": 29,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89490,
+            "rawBytes": "1BDB5B074E4E1A1BCE0E5959190ED94E0E264E0ED94E4E4E4E0EDB4E190E194E1A1BDB5B5B45C5055B5BDB5B270E1A5BDB0E140E140E144E0ECA4A0A4E4E1A1BDB1B354E4E0E1A1B9B274E4E06C545052F4E4E0E"
+          }
+        },
+        {
+          "position": 5,
+          "templateId": 30,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Shutter"
+          },
+          "_rom": {
+            "offset": 89574,
+            "rawBytes": "DB0E220C4E4E4ADB0E140E290E144E0EDB354E4E4E1A1BDB1B344E06C545052E4E4E0ECE0E140E140E140E1A1BCE0E140E140E144E0EDB4D4D4D0D1A1BC5051B0C4E0E4A0ADB1B354E0645C54E4E4E0E45DB5B34"
+          }
+        },
+        {
+          "position": 6,
+          "templateId": 31,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89658,
+            "rawBytes": "4E4E1A1BDB5B354E4E1A1B9B354E4E4E0E331B9B344E4E4E0E321B9B344E4E4E0E1A1B9B354E4E4E0E1A1BDB5B340E32DB5B350E335BDB344E4E0E32DB354E4E0E33DB5B074E4E4EDB0E0605452F0E1A1BDB0E06"
+          }
+        },
+        {
+          "position": 7,
+          "templateId": 32,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89742,
+            "rawBytes": "05452E0E1A1BCA4A0A0E1ADB5B15454545DB4E4E4E0ECA4E4E4E0E1A1BDB4E2C0E2C4E1A1BCA4A4E0645459B354E0E134E0E1A1BF6760F4E1A1B5BDB4D4D4D4D0DCE4E0E30454505DBF7F7777737771A1BDB1B34"
+          }
+        },
+        {
+          "position": 8,
+          "templateId": 33,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89826,
+            "rawBytes": "4E4E0E1A1BDB340E4E4E0E1A1BC5450B4E4E4EDB0E0645074E4E9B274E4E4E0E1A1B9B274E4E4E4E0EDB1B27074E1A5B1BCE4E4E4E335BDB5B1B0E154848DB0E2D0C4E4E4ADB0E1C1F0E1E200E1A1BC84808C545"
+          }
+        },
+        {
+          "position": 9,
+          "templateId": 34,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89910,
+            "rawBytes": "45084848DB35CE4E4E4E0E331BDB0E335B274E1A1BDB4E4E1C1F0E1A1BDB5B1B354E33DB5B1B344E32DB4E4E4E0E339B5B344E0E32DB1B354E0E331BDB0E1E200E1C1F0E1A1BDB4E4E1E200E1A1BD959194E4E59"
+          }
+        },
+        {
+          "position": 10,
+          "templateId": 35,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89994,
+            "rawBytes": "DB0E2D0C4E4E1A1BCE4E0E3105C545074E285919DB4D4D124D1A1BDB777777371A1B1894D89BE0F5F5F5F5B8F5D4F5F5F5C4DEDEBCC8DEBCDEDEF5DCC4DEC8DEBCC8DEDEF5DCDC00C0D0DC00F5DCCC00F5DCDC00"
+          }
+        }
+      ]
+    },
+    {
+      "dungeonNumber": 7,
+      "rooms": [
+        {
+          "position": 0,
+          "templateId": 30,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Shutter"
+          },
+          "_rom": {
+            "offset": 89574,
+            "rawBytes": "DB0E220C4E4E4ADB0E140E290E144E0EDB354E4E4E1A1BDB1B344E06C545052E4E4E0ECE0E140E140E140E1A1BCE0E140E140E144E0EDB4D4D4D0D1A1BC5051B0C4E0E4A0ADB1B354E0645C54E4E4E0E45DB5B34"
+          }
+        },
+        {
+          "position": 1,
+          "templateId": 31,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89658,
+            "rawBytes": "4E4E1A1BDB5B354E4E1A1B9B354E4E4E0E331B9B344E4E4E0E321B9B344E4E4E0E1A1B9B354E4E4E0E1A1BDB5B340E32DB5B350E335BDB344E4E0E32DB354E4E0E33DB5B074E4E4EDB0E0605452F0E1A1BDB0E06"
+          }
+        },
+        {
+          "position": 2,
+          "templateId": 32,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89742,
+            "rawBytes": "05452E0E1A1BCA4A0A0E1ADB5B15454545DB4E4E4E0ECA4E4E4E0E1A1BDB4E2C0E2C4E1A1BCA4A4E0645459B354E0E134E0E1A1BF6760F4E1A1B5BDB4D4D4D4D0DCE4E0E30454505DBF7F7777737771A1BDB1B34"
+          }
+        },
+        {
+          "position": 3,
+          "templateId": 33,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89826,
+            "rawBytes": "4E4E0E1A1BDB340E4E4E0E1A1BC5450B4E4E4EDB0E0645074E4E9B274E4E4E0E1A1B9B274E4E4E4E0EDB1B27074E1A5B1BCE4E4E4E335BDB5B1B0E154848DB0E2D0C4E4E4ADB0E1C1F0E1E200E1A1BC84808C545"
+          }
+        },
+        {
+          "position": 4,
+          "templateId": 34,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89910,
+            "rawBytes": "45084848DB35CE4E4E4E0E331BDB0E335B274E1A1BDB4E4E1C1F0E1A1BDB5B1B354E33DB5B1B344E32DB4E4E4E0E339B5B344E0E32DB1B354E0E331BDB0E1E200E1C1F0E1A1BDB4E4E1E200E1A1BD959194E4E59"
+          }
+        },
+        {
+          "position": 5,
+          "templateId": 35,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89994,
+            "rawBytes": "DB0E2D0C4E4E1A1BCE4E0E3105C545074E285919DB4D4D124D1A1BDB777777371A1B1894D89BE0F5F5F5F5B8F5D4F5F5F5C4DEDEBCC8DEBCDEDEF5DCC4DEC8DEBCC8DEDEF5DCDC00C0D0DC00F5DCCC00F5DCDC00"
+          }
+        },
+        {
+          "position": 6,
+          "templateId": 36,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 90078,
+            "rawBytes": "F5CCD000F5DCDC00C0D0DC00F5DCCC00F5DCDC00D8CCD000F5DCDC00F5DCDC0088748A2487877589248B878788A48AA68787A589A78B878788AC8AAE8787AD89AF8B8787DFDFDFDFF5F5DFDFDFDFF5F5DF24DF92"
+          }
+        },
+        {
+          "position": 7,
+          "templateId": 37,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 90162,
+            "rawBytes": "F5F524DF93DFF5F5828283248576828224847786828283A085A28282A184A386828283AC85AE8282AD84AF86F5F5DEDEDEDEF5F5DEDEDEDEF5F5DE90DE24F5F591DE24DE7E7F7D76247D74247D80817D7E7F7D9C"
+          }
+        },
+        {
+          "position": 8,
+          "templateId": 38,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 90246,
+            "rawBytes": "9D7D9E9F7D80817D7E7F7DA8A97DAAAB7D80817DDDDDF5DDDDF5DDDDF5DDDDF5DDDDF5248EF5248FF5DDDDF578797A782477782475787B7C78797A789899789A9B787B7C78797A78A8A978AAAB787B7CF5DCDCF5"
+          }
+        },
+        {
+          "position": 9,
+          "templateId": 39,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Locked",
+            "East": "Open",
+            "West": "Open"
+          },
+          "_rom": {
+            "offset": 90330,
+            "rawBytes": "DCDCF5DCDCF5DCDCF5DCDCF58C24F58D24F5DCDC00000000000000000000000000312300000000000023310000002300000000000023000000001200000000000012000000000000000000010106040405050716"
+          }
+        },
+        {
+          "position": 10,
+          "templateId": 40,
+          "doorStates": {
+            "North": "Locked",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 90414,
+            "rawBytes": "170000171607050572310002000000000200315300111111111111111111110000121212121212121212130000001312121212121213000000000000310000310000000000617341414141414174740000573454"
+          }
+        },
+        {
+          "position": 11,
+          "templateId": 41,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 90498,
+            "rawBytes": "251300352513335500110011001111001100110000000000600000600000000023232323232323232323232300130013001313001300130020122131332502263130121700747475754141757574740000000000"
+          }
+        }
+      ]
+    },
+    {
+      "dungeonNumber": 8,
+      "rooms": [
+        {
+          "position": 32,
+          "templateId": 98
+        }
+      ]
+    },
+    {
+      "dungeonNumber": 9,
+      "rooms": [
+        {
+          "position": 163,
+          "templateId": 147
+        },
+        {
+          "position": 99,
+          "templateId": 11,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87978,
+            "rawBytes": "0277025354D1D15456027702A8000000C6C6C6C6C6C5C5C6C6C6C6C6C6F9F9C6C6C6C6C6C6C6C6C6C6C6C5C50000157626762676491818497626762576150000D508080808080835363636363636363636363652"
+          }
+        },
+        {
+          "position": 195,
+          "templateId": 99
+        },
+        {
+          "position": 179,
+          "templateId": 163
+        },
+        {
+          "position": 3,
+          "templateId": 163
+        },
+        {
+          "position": 43,
+          "templateId": 115
+        },
+        {
+          "position": 131,
+          "templateId": 35,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 89994,
+            "rawBytes": "DB0E2D0C4E4E1A1BCE4E0E3105C545074E285919DB4D4D124D1A1BDB777777371A1B1894D89BE0F5F5F5F5B8F5D4F5F5F5C4DEDEBCC8DEBCDEDEF5DCC4DEC8DEBCC8DEDEF5DCDC00C0D0DC00F5DCCC00F5DCDC00"
+          }
+        },
+        {
+          "position": 87,
+          "templateId": 135
+        },
+        {
+          "position": 147,
+          "templateId": 95
+        },
+        {
+          "position": 203,
+          "templateId": 75
+        },
+        {
+          "position": 107,
+          "templateId": 147
+        },
+        {
+          "position": 51,
+          "templateId": 39,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Locked",
+            "East": "Open",
+            "West": "Open"
+          },
+          "_rom": {
+            "offset": 90330,
+            "rawBytes": "DCDCF5DCDCF5DCDCF5DCDCF58C24F58D24F5DCDC00000000000000000000000000312300000000000023310000002300000000000023000000001200000000000012000000000000000000010106040405050716"
+          }
+        },
+        {
+          "position": 207,
+          "templateId": 103
+        },
+        {
+          "position": 80,
+          "templateId": 80
+        },
+        {
+          "position": 115,
+          "templateId": 67,
+          "doorStates": {
+            "North": "Open",
+            "South": "Wall",
+            "East": "Open",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 92682,
+            "rawBytes": "9D9F8503A9008506A6EBBDFE690A0A26060A26060A260665028502A50665038503ADAF6B8508ADB06B85092007ACA900850C8506A406B10229F04A4A4AAABD27688504BD28688505B102290FAAA0FFC8B10410FB"
+          }
+        },
+        {
+          "position": 59,
+          "templateId": 235
+        },
+        {
+          "position": 235,
+          "templateId": 179
+        },
+        {
+          "position": 15,
+          "templateId": 15,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 88314,
+            "rawBytes": "17251725172517317676161616161616171730575774745757575757303030301717767631181876277617762816161617767626172323465248485237373737525286131392D052365236523737373737484848"
+          }
+        },
+        {
+          "position": 112,
+          "templateId": 112
+        },
+        {
+          "position": 67,
+          "templateId": 11,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Wall",
+            "East": "Wall",
+            "West": "Wall"
+          },
+          "_rom": {
+            "offset": 87978,
+            "rawBytes": "0277025354D1D15456027702A8000000C6C6C6C6C6C5C5C6C6C6C6C6C6F9F9C6C6C6C6C6C6C6C6C6C6C6C5C50000157626762676491818497626762576150000D508080808080835363636363636363636363652"
+          }
+        },
+        {
+          "position": 11,
+          "templateId": 3,
+          "doorStates": {
+            "North": "Wall",
+            "South": "Open",
+            "East": "Wall",
+            "West": "Open"
+          },
+          "_rom": {
+            "offset": 87306,
+            "rawBytes": "020267700267D77002677002001300F1A902330232B634D20264F2F302646602E5D8660202B6710232023302A80000E6068306A18490D264F2F364F2F3646602D2C8C7A0060606068306A184900202A2A3B70202"
+          }
+        },
+        {
+          "position": 114,
+          "templateId": 146
+        }
+      ]
+    }
+  ]
+}

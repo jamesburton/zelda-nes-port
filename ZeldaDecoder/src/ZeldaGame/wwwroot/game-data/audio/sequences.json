@@ -1,0 +1,4071 @@
+{
+  "tracks": [
+    {
+      "trackId": 0,
+      "name": "Title",
+      "channels": {
+        "Triangle": [
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 116764
+          },
+          {
+            "pitch": 20,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 116765
+          }
+        ]
+      },
+      "romOffset": 116700,
+      "rawBytes": "/8P//wAA/P8/AAAAAID////wMwMg/P//DwADAAAA/////z8AAAAAAAAAa21d17ZtXdvW1ivw/78A/PgBHML/Aw=="
+    },
+    {
+      "trackId": 1,
+      "name": "Overworld",
+      "channels": {
+        "Triangle": [
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 116764
+          },
+          {
+            "pitch": 20,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 116765
+          }
+        ]
+      },
+      "romOffset": 116700,
+      "rawBytes": "/8P//wAA/P8/AAAAAID////wMwMg/P//DwADAAAA/////z8AAAAAAAAAa21d17ZtXdvW1ivw/78A/PgBHML/Aw=="
+    },
+    {
+      "trackId": 2,
+      "name": "Dungeon",
+      "channels": {
+        "Pulse2": [
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 116719
+          },
+          {
+            "pitch": 0,
+            "duration": 6,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 116720
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 116721
+          }
+        ],
+        "Triangle": [
+          {
+            "pitch": 24,
+            "duration": 28,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 116751
+          },
+          {
+            "pitch": 44,
+            "duration": 6,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 116752
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 116753
+          }
+        ]
+      },
+      "romOffset": 116687,
+      "rawBytes": "/z8AAP//AwAAAPDw///D//8AAPz/PwAAAACA////8DMDIPz//w8AAwAAAP////8/AAAAAAAAAGttXde2bV3b1g=="
+    },
+    {
+      "trackId": 3,
+      "name": "GameOver",
+      "channels": {
+        "Pulse2": [
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 116719
+          },
+          {
+            "pitch": 0,
+            "duration": 6,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 116720
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 116721
+          }
+        ],
+        "Triangle": [
+          {
+            "pitch": 24,
+            "duration": 28,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 116751
+          },
+          {
+            "pitch": 44,
+            "duration": 6,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 116752
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 116753
+          }
+        ]
+      },
+      "romOffset": 116687,
+      "rawBytes": "/z8AAP//AwAAAPDw///D//8AAPz/PwAAAACA////8DMDIPz//w8AAwAAAP////8/AAAAAAAAAGttXde2bV3b1g=="
+    },
+    {
+      "trackId": 4,
+      "name": "Triforce",
+      "channels": {
+        "Pulse1": [
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114985
+          },
+          {
+            "pitch": 44,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114986
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114987
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114988
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114989
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114990
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114991
+          },
+          {
+            "pitch": 12,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114992
+          },
+          {
+            "pitch": 12,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114993
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114994
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114995
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114996
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114997
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114998
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114999
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115000
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115002
+          },
+          {
+            "pitch": 48,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115003
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115004
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115005
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115006
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115007
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115008
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115009
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115010
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115011
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115012
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115013
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115014
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115015
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115016
+          }
+        ],
+        "Pulse2": [
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115017
+          },
+          {
+            "pitch": 8,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115018
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115019
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115020
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115021
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115022
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115023
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115024
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115025
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115026
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115027
+          },
+          {
+            "pitch": 48,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115028
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115029
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115030
+          },
+          {
+            "pitch": 44,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115031
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115032
+          },
+          {
+            "pitch": 8,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115033
+          },
+          {
+            "pitch": 0,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115034
+          },
+          {
+            "pitch": 48,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115035
+          },
+          {
+            "pitch": 60,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115036
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115037
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115038
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115039
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115040
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115041
+          },
+          {
+            "pitch": 12,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115042
+          },
+          {
+            "pitch": 0,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115043
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115044
+          },
+          {
+            "pitch": 48,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115045
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115046
+          },
+          {
+            "pitch": 60,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115047
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115048
+          }
+        ],
+        "Triangle": [
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115049
+          },
+          {
+            "pitch": 12,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115050
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115051
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115052
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115053
+          },
+          {
+            "pitch": 0,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115054
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115055
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115056
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115057
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115058
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115059
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115060
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115061
+          },
+          {
+            "pitch": 8,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115062
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115063
+          },
+          {
+            "pitch": 44,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115064
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115065
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115066
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115067
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115068
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115069
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115070
+          },
+          {
+            "pitch": 0,
+            "duration": 30,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115071
+          },
+          {
+            "pitch": 60,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115072
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115073
+          },
+          {
+            "pitch": 0,
+            "duration": 18,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115074
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115075
+          },
+          {
+            "pitch": 48,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115076
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115077
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115078
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115079
+          },
+          {
+            "pitch": 12,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115080
+          }
+        ]
+      },
+      "romOffset": 114985,
+      "rawBytes": "8As8Pw/8wPMzwAPDA/DD/AA/zA88wAM88MADDzw88PDw8vDw8PDw8PA8PAwPD8vD8jAMz8NwPA/D8zA8DA/Pww=="
+    },
+    {
+      "trackId": 5,
+      "name": "Ending",
+      "channels": {
+        "Pulse1": [
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114985
+          },
+          {
+            "pitch": 44,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114986
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114987
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114988
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114989
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114990
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114991
+          },
+          {
+            "pitch": 12,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114992
+          },
+          {
+            "pitch": 12,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114993
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114994
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114995
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114996
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114997
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114998
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 114999
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115000
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115002
+          },
+          {
+            "pitch": 48,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115003
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115004
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115005
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115006
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115007
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115008
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115009
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115010
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115011
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115012
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115013
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115014
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115015
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 115016
+          }
+        ],
+        "Pulse2": [
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115017
+          },
+          {
+            "pitch": 8,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115018
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115019
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115020
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115021
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115022
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115023
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115024
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115025
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115026
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115027
+          },
+          {
+            "pitch": 48,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115028
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115029
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115030
+          },
+          {
+            "pitch": 44,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115031
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115032
+          },
+          {
+            "pitch": 8,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115033
+          },
+          {
+            "pitch": 0,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115034
+          },
+          {
+            "pitch": 48,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115035
+          },
+          {
+            "pitch": 60,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115036
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115037
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115038
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115039
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115040
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115041
+          },
+          {
+            "pitch": 12,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115042
+          },
+          {
+            "pitch": 0,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115043
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115044
+          },
+          {
+            "pitch": 48,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115045
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115046
+          },
+          {
+            "pitch": 60,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115047
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 115048
+          }
+        ],
+        "Triangle": [
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115049
+          },
+          {
+            "pitch": 12,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115050
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115051
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115052
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115053
+          },
+          {
+            "pitch": 0,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115054
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115055
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115056
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115057
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115058
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115059
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115060
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115061
+          },
+          {
+            "pitch": 8,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115062
+          },
+          {
+            "pitch": 12,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115063
+          },
+          {
+            "pitch": 44,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115064
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115065
+          },
+          {
+            "pitch": 48,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115066
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115067
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115068
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115069
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115070
+          },
+          {
+            "pitch": 0,
+            "duration": 30,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115071
+          },
+          {
+            "pitch": 60,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115072
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115073
+          },
+          {
+            "pitch": 0,
+            "duration": 18,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115074
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115075
+          },
+          {
+            "pitch": 48,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115076
+          },
+          {
+            "pitch": 60,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115077
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115078
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115079
+          },
+          {
+            "pitch": 12,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 115080
+          }
+        ]
+      },
+      "romOffset": 114985,
+      "rawBytes": "8As8Pw/8wPMzwAPDA/DD/AA/zA88wAM88MADDzw88PDw8vDw8PDw8PA8PAwPD8vD8jAMz8NwPA/D8zA8DA/Pww=="
+    },
+    {
+      "trackId": 6,
+      "name": "Intro",
+      "channels": {
+        "Pulse1": [
+          {
+            "pitch": 32,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117775
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117776
+          },
+          {
+            "pitch": 0,
+            "duration": 22,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117777
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117778
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117779
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117780
+          },
+          {
+            "pitch": 28,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117781
+          },
+          {
+            "pitch": 56,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117782
+          },
+          {
+            "pitch": 48,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117783
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117785
+          }
+        ],
+        "Pulse2": [
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117807
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117808
+          },
+          {
+            "pitch": 4,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117809
+          },
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117810
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117812
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117813
+          },
+          {
+            "pitch": 28,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117814
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117815
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117816
+          },
+          {
+            "pitch": 28,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117817
+          },
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117818
+          },
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117819
+          },
+          {
+            "pitch": 8,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117820
+          },
+          {
+            "pitch": 60,
+            "duration": 18,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117821
+          },
+          {
+            "pitch": 12,
+            "duration": 30,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117822
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117823
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117824
+          },
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117825
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117827
+          },
+          {
+            "pitch": 28,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117829
+          },
+          {
+            "pitch": 60,
+            "duration": 18,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117830
+          }
+        ],
+        "Triangle": [
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117839
+          },
+          {
+            "pitch": 48,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117840
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117841
+          },
+          {
+            "pitch": 0,
+            "duration": 30,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117843
+          }
+        ]
+      },
+      "romOffset": 117775,
+      "rawBytes": "OHCgP/4DB34cAP7/xwH8B3Ac/4Fj/w8c/w/gwH4AB/4fwPEfAPD+B3D8xwEBwo/jP/AfAHAAx4//A/jhB37g/w=="
+    },
+    {
+      "trackId": 7,
+      "name": "CaveItem",
+      "channels": {
+        "Pulse1": [
+          {
+            "pitch": 32,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117775
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117776
+          },
+          {
+            "pitch": 0,
+            "duration": 22,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117777
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117778
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117779
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117780
+          },
+          {
+            "pitch": 28,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117781
+          },
+          {
+            "pitch": 56,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117782
+          },
+          {
+            "pitch": 48,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117783
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117785
+          }
+        ],
+        "Pulse2": [
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117807
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117808
+          },
+          {
+            "pitch": 4,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117809
+          },
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117810
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117812
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117813
+          },
+          {
+            "pitch": 28,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117814
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117815
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117816
+          },
+          {
+            "pitch": 28,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117817
+          },
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117818
+          },
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117819
+          },
+          {
+            "pitch": 8,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117820
+          },
+          {
+            "pitch": 60,
+            "duration": 18,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117821
+          },
+          {
+            "pitch": 12,
+            "duration": 30,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117822
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117823
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117824
+          },
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117825
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117827
+          },
+          {
+            "pitch": 28,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117829
+          },
+          {
+            "pitch": 60,
+            "duration": 18,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117830
+          }
+        ],
+        "Triangle": [
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117839
+          },
+          {
+            "pitch": 48,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117840
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117841
+          },
+          {
+            "pitch": 0,
+            "duration": 30,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117843
+          }
+        ]
+      },
+      "romOffset": 117775,
+      "rawBytes": "OHCgP/4DB34cAP7/xwH8B3Ac/4Fj/w8c/w/gwH4AB/4fwPEfAPD+B3D8xwEBwo/jP/AfAHAAx4//A/jhB37g/w=="
+    },
+    {
+      "trackId": 8,
+      "name": "GanonAppear",
+      "channels": {
+        "Pulse1": [
+          {
+            "pitch": 32,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117775
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117776
+          },
+          {
+            "pitch": 0,
+            "duration": 22,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117777
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117778
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117779
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117780
+          },
+          {
+            "pitch": 28,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117781
+          },
+          {
+            "pitch": 56,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117782
+          },
+          {
+            "pitch": 48,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117783
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117785
+          }
+        ],
+        "Pulse2": [
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117807
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117808
+          },
+          {
+            "pitch": 4,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117809
+          },
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117810
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117812
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117813
+          },
+          {
+            "pitch": 28,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117814
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117815
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117816
+          },
+          {
+            "pitch": 28,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117817
+          },
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117818
+          },
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117819
+          },
+          {
+            "pitch": 8,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117820
+          },
+          {
+            "pitch": 60,
+            "duration": 18,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117821
+          },
+          {
+            "pitch": 12,
+            "duration": 30,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117822
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117823
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117824
+          },
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117825
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117827
+          },
+          {
+            "pitch": 28,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117829
+          },
+          {
+            "pitch": 60,
+            "duration": 18,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117830
+          }
+        ],
+        "Triangle": [
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117839
+          },
+          {
+            "pitch": 48,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117840
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117841
+          },
+          {
+            "pitch": 0,
+            "duration": 30,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117843
+          }
+        ]
+      },
+      "romOffset": 117775,
+      "rawBytes": "OHCgP/4DB34cAP7/xwH8B3Ac/4Fj/w8c/w/gwH4AB/4fwPEfAPD+B3D8xwEBwo/jP/AfAHAAx4//A/jhB37g/w=="
+    },
+    {
+      "trackId": 9,
+      "name": "ZeldaRescue",
+      "channels": {
+        "Pulse1": [
+          {
+            "pitch": 32,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117775
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117776
+          },
+          {
+            "pitch": 0,
+            "duration": 22,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117777
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117778
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117779
+          },
+          {
+            "pitch": 12,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117780
+          },
+          {
+            "pitch": 28,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117781
+          },
+          {
+            "pitch": 56,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117782
+          },
+          {
+            "pitch": 48,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117783
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse1",
+            "romOffset": 117785
+          }
+        ],
+        "Pulse2": [
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117807
+          },
+          {
+            "pitch": 0,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117808
+          },
+          {
+            "pitch": 4,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117809
+          },
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117810
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117812
+          },
+          {
+            "pitch": 56,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117813
+          },
+          {
+            "pitch": 28,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117814
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117815
+          },
+          {
+            "pitch": 48,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117816
+          },
+          {
+            "pitch": 28,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117817
+          },
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117818
+          },
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117819
+          },
+          {
+            "pitch": 8,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117820
+          },
+          {
+            "pitch": 60,
+            "duration": 18,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117821
+          },
+          {
+            "pitch": 12,
+            "duration": 30,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117822
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117823
+          },
+          {
+            "pitch": 0,
+            "duration": 32,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117824
+          },
+          {
+            "pitch": 60,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117825
+          },
+          {
+            "pitch": 0,
+            "duration": 16,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117827
+          },
+          {
+            "pitch": 28,
+            "duration": 26,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117829
+          },
+          {
+            "pitch": 60,
+            "duration": 18,
+            "volume": 8,
+            "channel": "Pulse2",
+            "romOffset": 117830
+          }
+        ],
+        "Triangle": [
+          {
+            "pitch": 4,
+            "duration": 2,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117839
+          },
+          {
+            "pitch": 48,
+            "duration": 4,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117840
+          },
+          {
+            "pitch": 60,
+            "duration": 8,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117841
+          },
+          {
+            "pitch": 0,
+            "duration": 30,
+            "volume": 8,
+            "channel": "Triangle",
+            "romOffset": 117843
+          }
+        ]
+      },
+      "romOffset": 117775,
+      "rawBytes": "OHCgP/4DB34cAP7/xwH8B3Ac/4Fj/w8c/w/gwH4AB/4fwPEfAPD+B3D8xwEBwo/jP/AfAHAAx4//A/jhB37g/w=="
+    }
+  ],
+  "soundEffects": [
+    {
+      "effectId": 0,
+      "name": "SwordSlash",
+      "events": [
+        {
+          "pitch": 0,
+          "duration": 1,
+          "volume": 0,
+          "channel": "Pulse1",
+          "romOffset": 116700
+        }
+      ],
+      "romOffset": 116700,
+      "rawBytes": "/8P//wAA/P8/AAAAAID//w=="
+    },
+    {
+      "effectId": 1,
+      "name": "SwordBeam",
+      "events": [
+        {
+          "pitch": 0,
+          "duration": 1,
+          "volume": 0,
+          "channel": "Pulse1",
+          "romOffset": 116700
+        }
+      ],
+      "romOffset": 116700,
+      "rawBytes": "/8P//wAA/P8/AAAAAID//w=="
+    },
+    {
+      "effectId": 2,
+      "name": "BombPlace",
+      "events": [
+        {
+          "pitch": 0,
+          "duration": 1,
+          "volume": 0,
+          "channel": "Pulse1",
+          "romOffset": 116687
+        }
+      ],
+      "romOffset": 116687,
+      "rawBytes": "/z8AAP//AwAAAPDw///D/w=="
+    },
+    {
+      "effectId": 3,
+      "name": "BombExplode",
+      "events": [
+        {
+          "pitch": 0,
+          "duration": 1,
+          "volume": 0,
+          "channel": "Pulse1",
+          "romOffset": 116687
+        }
+      ],
+      "romOffset": 116687,
+      "rawBytes": "/z8AAP//AwAAAPDw///D/w=="
+    },
+    {
+      "effectId": 4,
+      "name": "ArrowShoot",
+      "events": [
+        {
+          "pitch": 0,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114985
+        },
+        {
+          "pitch": 44,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114986
+        },
+        {
+          "pitch": 48,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114987
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114988
+        },
+        {
+          "pitch": 60,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114989
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114990
+        },
+        {
+          "pitch": 0,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114991
+        },
+        {
+          "pitch": 12,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114992
+        },
+        {
+          "pitch": 12,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114993
+        },
+        {
+          "pitch": 0,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114994
+        },
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114995
+        },
+        {
+          "pitch": 12,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114996
+        },
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114997
+        },
+        {
+          "pitch": 0,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114998
+        },
+        {
+          "pitch": 12,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114999
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 115000
+        }
+      ],
+      "romOffset": 114985,
+      "rawBytes": "8As8Pw/8wPMzwAPDA/DD/A=="
+    },
+    {
+      "effectId": 5,
+      "name": "Boomerang",
+      "events": [
+        {
+          "pitch": 0,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114985
+        },
+        {
+          "pitch": 44,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114986
+        },
+        {
+          "pitch": 48,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114987
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114988
+        },
+        {
+          "pitch": 60,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114989
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114990
+        },
+        {
+          "pitch": 0,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114991
+        },
+        {
+          "pitch": 12,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114992
+        },
+        {
+          "pitch": 12,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114993
+        },
+        {
+          "pitch": 0,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114994
+        },
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114995
+        },
+        {
+          "pitch": 12,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114996
+        },
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114997
+        },
+        {
+          "pitch": 0,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114998
+        },
+        {
+          "pitch": 12,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 114999
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 115000
+        }
+      ],
+      "romOffset": 114985,
+      "rawBytes": "8As8Pw/8wPMzwAPDA/DD/A=="
+    },
+    {
+      "effectId": 6,
+      "name": "RecorderPlay",
+      "events": [
+        {
+          "pitch": 32,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117775
+        },
+        {
+          "pitch": 0,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117776
+        },
+        {
+          "pitch": 0,
+          "duration": 11,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117777
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117778
+        },
+        {
+          "pitch": 56,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117779
+        },
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117780
+        },
+        {
+          "pitch": 28,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117781
+        },
+        {
+          "pitch": 56,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117782
+        },
+        {
+          "pitch": 48,
+          "duration": 2,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117783
+        },
+        {
+          "pitch": 56,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117785
+        }
+      ],
+      "romOffset": 117775,
+      "rawBytes": "OHCgP/4DB34cAP7/xwH8Bw=="
+    },
+    {
+      "effectId": 7,
+      "name": "CandleFire",
+      "events": [
+        {
+          "pitch": 32,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117775
+        },
+        {
+          "pitch": 0,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117776
+        },
+        {
+          "pitch": 0,
+          "duration": 11,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117777
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117778
+        },
+        {
+          "pitch": 56,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117779
+        },
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117780
+        },
+        {
+          "pitch": 28,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117781
+        },
+        {
+          "pitch": 56,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117782
+        },
+        {
+          "pitch": 48,
+          "duration": 2,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117783
+        },
+        {
+          "pitch": 56,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117785
+        }
+      ],
+      "romOffset": 117775,
+      "rawBytes": "OHCgP/4DB34cAP7/xwH8Bw=="
+    },
+    {
+      "effectId": 8,
+      "name": "EnemyHit",
+      "events": [
+        {
+          "pitch": 32,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117775
+        },
+        {
+          "pitch": 0,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117776
+        },
+        {
+          "pitch": 0,
+          "duration": 11,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117777
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117778
+        },
+        {
+          "pitch": 56,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117779
+        },
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117780
+        },
+        {
+          "pitch": 28,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117781
+        },
+        {
+          "pitch": 56,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117782
+        },
+        {
+          "pitch": 48,
+          "duration": 2,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117783
+        },
+        {
+          "pitch": 56,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117785
+        }
+      ],
+      "romOffset": 117775,
+      "rawBytes": "OHCgP/4DB34cAP7/xwH8Bw=="
+    },
+    {
+      "effectId": 9,
+      "name": "EnemyDie",
+      "events": [
+        {
+          "pitch": 32,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117775
+        },
+        {
+          "pitch": 0,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117776
+        },
+        {
+          "pitch": 0,
+          "duration": 11,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117777
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117778
+        },
+        {
+          "pitch": 56,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117779
+        },
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117780
+        },
+        {
+          "pitch": 28,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117781
+        },
+        {
+          "pitch": 56,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117782
+        },
+        {
+          "pitch": 48,
+          "duration": 2,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117783
+        },
+        {
+          "pitch": 56,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117785
+        }
+      ],
+      "romOffset": 117775,
+      "rawBytes": "OHCgP/4DB34cAP7/xwH8Bw=="
+    },
+    {
+      "effectId": 10,
+      "name": "LinkHurt",
+      "events": [
+        {
+          "pitch": 8,
+          "duration": 9,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121691
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121692
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121694
+        },
+        {
+          "pitch": 28,
+          "duration": 3,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121695
+        },
+        {
+          "pitch": 24,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121696
+        },
+        {
+          "pitch": 8,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121697
+        },
+        {
+          "pitch": 20,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121698
+        },
+        {
+          "pitch": 0,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121699
+        },
+        {
+          "pitch": 60,
+          "duration": 6,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121700
+        },
+        {
+          "pitch": 0,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121701
+        },
+        {
+          "pitch": 60,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121702
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121704
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121705
+        }
+      ],
+      "romOffset": 121691,
+      "rawBytes": "gj8A/Cc28gXwX8B/APw/AA=="
+    },
+    {
+      "effectId": 11,
+      "name": "LinkDie",
+      "events": [
+        {
+          "pitch": 8,
+          "duration": 9,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121691
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121692
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121694
+        },
+        {
+          "pitch": 28,
+          "duration": 3,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121695
+        },
+        {
+          "pitch": 24,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121696
+        },
+        {
+          "pitch": 8,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121697
+        },
+        {
+          "pitch": 20,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121698
+        },
+        {
+          "pitch": 0,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121699
+        },
+        {
+          "pitch": 60,
+          "duration": 6,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121700
+        },
+        {
+          "pitch": 0,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121701
+        },
+        {
+          "pitch": 60,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121702
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121704
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121705
+        }
+      ],
+      "romOffset": 121691,
+      "rawBytes": "gj8A/Cc28gXwX8B/APw/AA=="
+    },
+    {
+      "effectId": 12,
+      "name": "LowHealth",
+      "events": [
+        {
+          "pitch": 12,
+          "duration": 15,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117000
+        },
+        {
+          "pitch": 0,
+          "duration": 9,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117002
+        },
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117003
+        },
+        {
+          "pitch": 32,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117004
+        },
+        {
+          "pitch": 60,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117005
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117006
+        },
+        {
+          "pitch": 28,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117007
+        },
+        {
+          "pitch": 60,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117008
+        },
+        {
+          "pitch": 0,
+          "duration": 15,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117009
+        }
+      ],
+      "romOffset": 117000,
+      "rawBytes": "4wCAAzgP/McP4P9xAPgPHA=="
+    },
+    {
+      "effectId": 13,
+      "name": "ItemGet",
+      "events": [
+        {
+          "pitch": 12,
+          "duration": 15,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117000
+        },
+        {
+          "pitch": 0,
+          "duration": 9,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117002
+        },
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117003
+        },
+        {
+          "pitch": 32,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117004
+        },
+        {
+          "pitch": 60,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117005
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117006
+        },
+        {
+          "pitch": 28,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117007
+        },
+        {
+          "pitch": 60,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117008
+        },
+        {
+          "pitch": 0,
+          "duration": 15,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117009
+        }
+      ],
+      "romOffset": 117000,
+      "rawBytes": "4wCAAzgP/McP4P9xAPgPHA=="
+    },
+    {
+      "effectId": 14,
+      "name": "HeartGet",
+      "events": [
+        {
+          "pitch": 60,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117365
+        },
+        {
+          "pitch": 48,
+          "duration": 2,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117366
+        },
+        {
+          "pitch": 32,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117367
+        },
+        {
+          "pitch": 56,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117368
+        },
+        {
+          "pitch": 0,
+          "duration": 15,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117369
+        },
+        {
+          "pitch": 32,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117370
+        }
+      ],
+      "romOffset": 117365,
+      "rawBytes": "Dxw4DuD4/wM4cADH/x//8Q=="
+    },
+    {
+      "effectId": 15,
+      "name": "KeyGet",
+      "events": [
+        {
+          "pitch": 0,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117529
+        },
+        {
+          "pitch": 60,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117530
+        },
+        {
+          "pitch": 48,
+          "duration": 2,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117531
+        },
+        {
+          "pitch": 0,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 117532
+        }
+      ],
+      "romOffset": 117529,
+      "rawBytes": "wH8cwP8DOA78APD/wIHvxw=="
+    },
+    {
+      "effectId": 16,
+      "name": "RupeeGet",
+      "events": [
+        {
+          "pitch": 0,
+          "duration": 1,
+          "volume": 0,
+          "channel": "Pulse1",
+          "romOffset": 116648
+        }
+      ],
+      "romOffset": 116648,
+      "rawBytes": "AP//AwAAwMP///P/AwDw/w=="
+    },
+    {
+      "effectId": 17,
+      "name": "DoorOpen",
+      "events": [
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122215
+        },
+        {
+          "pitch": 52,
+          "duration": 14,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122217
+        },
+        {
+          "pitch": 56,
+          "duration": 6,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122218
+        },
+        {
+          "pitch": 4,
+          "duration": 10,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122219
+        },
+        {
+          "pitch": 20,
+          "duration": 10,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122220
+        },
+        {
+          "pitch": 40,
+          "duration": 14,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122221
+        },
+        {
+          "pitch": 40,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122222
+        },
+        {
+          "pitch": 52,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122223
+        },
+        {
+          "pitch": 0,
+          "duration": 3,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122224
+        },
+        {
+          "pitch": 52,
+          "duration": 12,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122225
+        },
+        {
+          "pitch": 32,
+          "duration": 7,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122226
+        },
+        {
+          "pitch": 44,
+          "duration": 12,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122227
+        },
+        {
+          "pitch": 8,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122228
+        },
+        {
+          "pitch": 32,
+          "duration": 14,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122229
+        },
+        {
+          "pitch": 60,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122230
+        }
+      ],
+      "romOffset": 122215,
+      "rawBytes": "PwDdXpGV2gr9IL1ouwLYfw=="
+    },
+    {
+      "effectId": 18,
+      "name": "StairsClimb",
+      "events": [
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 115931
+        },
+        {
+          "pitch": 60,
+          "duration": 12,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 115932
+        },
+        {
+          "pitch": 0,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 115933
+        },
+        {
+          "pitch": 12,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 115934
+        }
+      ],
+      "romOffset": 115931,
+      "rawBytes": "A7/wAwD///wAP8AP8A/APw=="
+    },
+    {
+      "effectId": 19,
+      "name": "TextDisplay",
+      "events": [
+        {
+          "pitch": 8,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 116088
+        },
+        {
+          "pitch": 0,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 116089
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 116090
+        }
+      ],
+      "romOffset": 116088,
+      "rawBytes": "AvA/AP8DwL9A/wPA/wD/Bw=="
+    },
+    {
+      "effectId": 20,
+      "name": "BossScream",
+      "events": [
+        {
+          "pitch": 8,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 116088
+        },
+        {
+          "pitch": 0,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 116089
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 116090
+        }
+      ],
+      "romOffset": 116088,
+      "rawBytes": "AvA/AP8DwL9A/wPA/wD/Bw=="
+    },
+    {
+      "effectId": 21,
+      "name": "SecretFound",
+      "events": [
+        {
+          "pitch": 4,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121778
+        },
+        {
+          "pitch": 44,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121779
+        },
+        {
+          "pitch": 4,
+          "duration": 13,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121780
+        },
+        {
+          "pitch": 44,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121781
+        },
+        {
+          "pitch": 32,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121782
+        },
+        {
+          "pitch": 60,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121783
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121784
+        },
+        {
+          "pitch": 56,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121786
+        },
+        {
+          "pitch": 60,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121787
+        },
+        {
+          "pitch": 0,
+          "duration": 7,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121788
+        },
+        {
+          "pitch": 28,
+          "duration": 6,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121789
+        },
+        {
+          "pitch": 32,
+          "duration": 15,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121790
+        },
+        {
+          "pitch": 28,
+          "duration": 3,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121791
+        },
+        {
+          "pitch": 32,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121792
+        },
+        {
+          "pitch": 12,
+          "duration": 9,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 121793
+        }
+      ],
+      "romOffset": 121778,
+      "rawBytes": "AfvBC/gP/AD+D2BX6Cf4gw=="
+    },
+    {
+      "effectId": 22,
+      "name": "ShieldBlock",
+      "events": [
+        {
+          "pitch": 60,
+          "duration": 12,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122073
+        },
+        {
+          "pitch": 16,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122074
+        },
+        {
+          "pitch": 48,
+          "duration": 15,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122075
+        },
+        {
+          "pitch": 60,
+          "duration": 2,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122076
+        },
+        {
+          "pitch": 0,
+          "duration": 14,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122077
+        },
+        {
+          "pitch": 56,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122078
+        },
+        {
+          "pitch": 56,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122080
+        },
+        {
+          "pitch": 4,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122081
+        },
+        {
+          "pitch": 48,
+          "duration": 16,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122082
+        },
+        {
+          "pitch": 60,
+          "duration": 1,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122083
+        },
+        {
+          "pitch": 56,
+          "duration": 12,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122084
+        },
+        {
+          "pitch": 0,
+          "duration": 9,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122085
+        },
+        {
+          "pitch": 56,
+          "duration": 8,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122086
+        },
+        {
+          "pitch": 32,
+          "duration": 15,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122087
+        },
+        {
+          "pitch": 60,
+          "duration": 3,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 122088
+        }
+      ],
+      "romOffset": 122073,
+      "rawBytes": "vwTsH9D+AH4B/A++gH7oLw=="
+    },
+    {
+      "effectId": 23,
+      "name": "MagicRodFire",
+      "events": [
+        {
+          "pitch": 0,
+          "duration": 15,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 120320
+        },
+        {
+          "pitch": 60,
+          "duration": 4,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 120321
+        },
+        {
+          "pitch": 0,
+          "duration": 9,
+          "volume": 10,
+          "channel": "Pulse1",
+          "romOffset": 120322
+        }
+      ],
+      "romOffset": 120320,
+      "rawBytes": "4D+A/wCA/weA//8JAH//Aw=="
+    }
+  ]
+}

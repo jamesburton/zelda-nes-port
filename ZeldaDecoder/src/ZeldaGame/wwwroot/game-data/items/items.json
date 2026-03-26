@@ -1,0 +1,171 @@
+{
+  "shops": [
+    {
+      "shopId": 0,
+      "items": [
+        {
+          "itemId": 3,
+          "price": 30
+        },
+        {
+          "itemId": 3,
+          "price": 30
+        },
+        {
+          "itemId": 3,
+          "price": 250
+        }
+      ],
+      "romOffset": 102965,
+      "rawBytes": "AwMDAwMZ"
+    },
+    {
+      "shopId": 1,
+      "items": [
+        {
+          "itemId": 16,
+          "price": 250
+        },
+        {
+          "itemId": 11,
+          "price": 30
+        },
+        {
+          "itemId": 27,
+          "price": 30
+        }
+      ],
+      "romOffset": 102971,
+      "rawBytes": "EAsbGQMD"
+    },
+    {
+      "shopId": 2,
+      "items": [
+        {
+          "itemId": 3,
+          "price": 30
+        },
+        {
+          "itemId": 25,
+          "price": 30
+        },
+        {
+          "itemId": 3,
+          "price": 30
+        }
+      ],
+      "romOffset": 102977,
+      "rawBytes": "AxkDAwMD"
+    },
+    {
+      "shopId": 3,
+      "items": [
+        {
+          "itemId": 3,
+          "price": 30
+        },
+        {
+          "itemId": 3,
+          "price": 30
+        },
+        {
+          "itemId": 23,
+          "price": 150
+        }
+      ],
+      "romOffset": 102983,
+      "rawBytes": "AwMXAwMP"
+    },
+    {
+      "shopId": 4,
+      "items": [
+        {
+          "itemId": 26,
+          "price": 30
+        },
+        {
+          "itemId": 3,
+          "price": 30
+        },
+        {
+          "itemId": 3,
+          "price": 220
+        }
+      ],
+      "romOffset": 102989,
+      "rawBytes": "GgMDAwMW"
+    }
+  ],
+  "dungeonItems": [
+    {
+      "dungeonNumber": 1,
+      "roomId": 5,
+      "itemId": 22,
+      "romOffset": 98330,
+      "rawBytes": "AIc="
+    },
+    {
+      "dungeonNumber": 1,
+      "roomId": 2,
+      "itemId": 10,
+      "romOffset": 98324,
+      "rawBytes": "AIc="
+    },
+    {
+      "dungeonNumber": 2,
+      "roomId": 3,
+      "itemId": 23,
+      "romOffset": 98346,
+      "rawBytes": "9JU="
+    },
+    {
+      "dungeonNumber": 3,
+      "roomId": 7,
+      "itemId": 12,
+      "romOffset": 98374,
+      "rawBytes": "AI0="
+    },
+    {
+      "dungeonNumber": 4,
+      "roomId": 5,
+      "itemId": 13,
+      "romOffset": 98390,
+      "rawBytes": "gKU="
+    },
+    {
+      "dungeonNumber": 5,
+      "roomId": 3,
+      "itemId": 5,
+      "romOffset": 98406,
+      "rawBytes": "AOg="
+    },
+    {
+      "dungeonNumber": 6,
+      "roomId": 2,
+      "itemId": 29,
+      "romOffset": 98424,
+      "rawBytes": "ASA="
+    },
+    {
+      "dungeonNumber": 7,
+      "roomId": 5,
+      "itemId": 7,
+      "romOffset": 98450,
+      "rawBytes": "INc="
+    },
+    {
+      "dungeonNumber": 8,
+      "roomId": 3,
+      "itemId": 11,
+      "romOffset": 98466,
+      "rawBytes": "AOg="
+    },
+    {
+      "dungeonNumber": 9,
+      "roomId": 7,
+      "itemId": 9,
+      "romOffset": 98494,
+      "rawBytes": "hQQ="
+    }
+  ]
+}
