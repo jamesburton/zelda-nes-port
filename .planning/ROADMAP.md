@@ -50,10 +50,10 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md — Blazor WASM project foundation: pixel buffer, game loop, JS interop, input system
-- [ ] 02-02-PLAN.md — Data loading pipeline, overworld rendering, HUD, and collision maps
-- [ ] 02-03-PLAN.md — Player movement with NES-faithful grid alignment and collision detection
-- [ ] 02-04-PLAN.md — Screen transitions, dungeon rendering, and cave/dungeon entry
-- [ ] 02-05-PLAN.md — Sword combat system and enemy contact damage with knockback
+- [x] 02-02-PLAN.md — Data loading pipeline, overworld rendering, HUD, and collision maps
+- [x] 02-03-PLAN.md — Player movement with NES-faithful grid alignment and collision detection
+- [x] 02-04-PLAN.md — Screen transitions, dungeon rendering, and cave/dungeon entry
+- [x] 02-05-PLAN.md — Sword combat system and enemy contact damage with knockback
 
 ### Phase 3: Complete Game Content
 **Goal**: The full Legend of Zelda game is playable from start to finish, including all enemies, bosses, weapons, items, dungeons, progression gates, and Second Quest
@@ -65,12 +65,15 @@ Plans:
   3. All 9 dungeon bosses are defeatable with their correct vulnerabilities and attack patterns
   4. A player can complete the game from start to finish, collecting all 8 triforce pieces and defeating Ganon
   5. Second Quest is accessible after completion with different dungeon layouts and enemy placements
-**Plans**: TBD
+**Plans**: 6 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
-- [ ] 03-03: TBD
+- [ ] 03-01-PLAN.md — Weapon/item system: all 6 weapon projectiles, inventory tracking, B-button integration
+- [ ] 03-02-PLAN.md — Enemy base system, overworld enemy AI (9 types), stats tables, drop counter
+- [ ] 03-03-PLAN.md — Dungeon enemy AI (15 types): Darknuts, Wizzrobes, splitting enemies, segmented worms
+- [ ] 03-04-PLAN.md — All 9 dungeon bosses with unique mechanics and vulnerabilities
+- [ ] 03-05-PLAN.md — Inventory/pause screen and game over/continue system
+- [ ] 03-06-PLAN.md — Dungeon progression, item gates, Second Quest, caves/shops
 
 ### Phase 4: Audio, Save, and Polish
 **Goal**: The game has music, sound effects, persistent save state, and a complete title/file-select flow, making it a finished product
@@ -96,5 +99,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. ROM Decoder | 3/3 | Complete    | 2026-03-25 |
 | 2. Rendering Engine and Core Gameplay | 5/5 | Complete    | 2026-03-25 |
-| 3. Complete Game Content | 0/3 | Not started | - |
+| 3. Complete Game Content | 0/6 | Not started | - |
 | 4. Audio, Save, and Polish | 0/2 | Not started | - |
