@@ -57,4 +57,18 @@ public sealed class PlayerState
     // --- Inventory ---
     /// <summary>Player's inventory tracking all collected items and equipped B-weapon.</summary>
     public Inventory Inventory { get; set; } = new();
+
+    // --- Status effects ---
+    /// <summary>Frames remaining of sword disabled (from Bubble contact). 0 = sword usable.</summary>
+    public int SwordDisabledTimer { get; set; }
+
+    // --- Death/Continue ---
+    /// <summary>Number of times player has continued after death.</summary>
+    public int RetryCount { get; set; }
+
+    /// <summary>True if the player died while in a dungeon.</summary>
+    public bool DiedInDungeon { get; set; }
+
+    /// <summary>The dungeon number where the player died (1-9).</summary>
+    public int CurrentDungeonNumber { get; set; }
 }

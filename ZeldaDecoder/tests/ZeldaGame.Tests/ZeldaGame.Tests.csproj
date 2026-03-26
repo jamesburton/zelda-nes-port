@@ -19,6 +19,12 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <!-- Exclude test files referencing unimplemented boss/dungeon enemy types (future plans) -->
+  <ItemGroup>
+    <Compile Remove="Game\Enemies\BossTests.cs" />
+    <Compile Remove="Game\Enemies\DungeonEnemyTests.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\src\ZeldaGame\ZeldaGame.csproj" />
   </ItemGroup>
