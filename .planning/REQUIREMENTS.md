@@ -40,13 +40,13 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Combat & Weapons
 
 - [x] **COMBAT-01**: Sword attack works in 4 directions with correct hitbox and damage
-- [ ] **COMBAT-02**: Sword beam fires at full health matching NES range and speed
-- [ ] **COMBAT-03**: Boomerang stuns enemies and retrieves items with correct flight path
-- [ ] **COMBAT-04**: Bow fires arrows consuming rupees with correct damage
-- [ ] **COMBAT-05**: Bombs can be placed and explode with correct blast radius and timing
-- [ ] **COMBAT-06**: Candle shoots fire in correct direction with screen-based use limits
-- [ ] **COMBAT-07**: Magic wand fires projectiles with correct behavior
-- [ ] **COMBAT-08**: All other items functional (raft, ladder, stepladder, power bracelet, recorder, etc.)
+- [x] **COMBAT-02**: Sword beam fires at full health matching NES range and speed
+- [x] **COMBAT-03**: Boomerang stuns enemies and retrieves items with correct flight path
+- [x] **COMBAT-04**: Bow fires arrows consuming rupees with correct damage
+- [x] **COMBAT-05**: Bombs can be placed and explode with correct blast radius and timing
+- [x] **COMBAT-06**: Candle shoots fire in correct direction with screen-based use limits
+- [x] **COMBAT-07**: Magic wand fires projectiles with correct behavior
+- [x] **COMBAT-08**: All other items functional (raft, ladder, stepladder, power bracelet, recorder, etc.)
 
 ### Enemies & Bosses
 
@@ -128,13 +128,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLAYER-04 | Phase 2 | Complete |
 | COMBAT-01 | Phase 2 | Complete |
 | INPUT-01 | Phase 2 | Complete |
-| COMBAT-02 | Phase 3 | Pending |
-| COMBAT-03 | Phase 3 | Pending |
-| COMBAT-04 | Phase 3 | Pending |
-| COMBAT-05 | Phase 3 | Pending |
-| COMBAT-06 | Phase 3 | Pending |
-| COMBAT-07 | Phase 3 | Pending |
-| COMBAT-08 | Phase 3 | Pending |
+| COMBAT-02 | Phase 3 | Complete |
+| COMBAT-03 | Phase 3 | Complete |
+| COMBAT-04 | Phase 3 | Complete |
+| COMBAT-05 | Phase 3 | Complete |
+| COMBAT-06 | Phase 3 | Complete |
+| COMBAT-07 | Phase 3 | Complete |
+| COMBAT-08 | Phase 3 | Complete |
 | ENEMY-01 | Phase 3 | Pending |
 | ENEMY-02 | Phase 3 | Pending |
 | ENEMY-03 | Phase 3 | Pending |
