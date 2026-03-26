@@ -117,6 +117,9 @@ public sealed class GameState
     /// <summary>True when game data has finished loading (can transition from title to gameplay).</summary>
     public bool DataLoaded { get; set; }
 
+    /// <summary>Palette index offset where sprite palettes begin (from GameDataLoader).</summary>
+    public int SpritePaletteOffset { get; set; }
+
     /// <summary>Active save slot index (1-3) for save triggers.</summary>
     public int ActiveSaveSlot { get; set; }
 
@@ -547,20 +550,26 @@ public sealed class GameState
         // 1. Clear buffer
         buffer.Clear(0x00, 0x00, 0x00, 0xFF);
 
-        // 2. Render overworld screen tiles (below HUD)
-        if (CurrentScreen != null && Metatiles != null && TileLookup != null)
-        {
+        // 2. Render scene (overworld, dungeon, or cave) tiles below HUD
+        if (SceneManager != null && Metatiles != null && TileLookup != null)
+            SceneManager.RenderCurrentScene(buffer, Metatiles, TileLookup);
+        else if (CurrentScreen != null && Metatiles != null && TileLookup != null)
             ScreenRenderer.RenderScreen(buffer, CurrentScreen, Metatiles, TileLookup);
-        }
 
         // 3. Render enemies between background and player
         EnemyRenderer.Render(buffer, EnemyManager.Enemies);
 
-        // 4. Render player sprite on top of enemies
-        PlayerRenderer.Render(buffer, Player);
+        // 4. Render player sprite on top of enemies (use TileLookup when available)
+        if (TileLookup != null)
+            PlayerRenderer.RenderWithTileLookup(buffer, Player, TileLookup, SpritePaletteOffset);
+        else
+            PlayerRenderer.Render(buffer, Player);
 
         // 5. Render HUD in top 56 pixels (overwrites any screen content there)
-        HudRenderer.Render(buffer, Player);
+        int screenRow = SceneManager?.Overworld?.CurrentRow ?? OverworldMap?.CurrentRow ?? 7;
+        int screenCol = SceneManager?.Overworld?.CurrentCol ?? OverworldMap?.CurrentCol ?? 7;
+        int currentDungeon = SceneManager?.ActiveDungeon != null ? SceneManager.ActiveDungeon.DungeonNumber : 0;
+        HudRenderer.Render(buffer, Player, screenRow, screenCol, currentDungeon);
     }
 
     private void RenderScrollTransition(PixelBuffer buffer)
@@ -573,7 +582,12 @@ public sealed class GameState
         }
 
         // HUD stays on top during scroll
-        HudRenderer.Render(buffer, Player);
+        {
+            int sRow = SceneManager?.Overworld?.CurrentRow ?? OverworldMap?.CurrentRow ?? 7;
+            int sCol = SceneManager?.Overworld?.CurrentCol ?? OverworldMap?.CurrentCol ?? 7;
+            int sDungeon = SceneManager?.ActiveDungeon != null ? SceneManager.ActiveDungeon.DungeonNumber : 0;
+            HudRenderer.Render(buffer, Player, sRow, sCol, sDungeon);
+        }
     }
 
     private void RenderCascadeWipe(PixelBuffer buffer)
@@ -590,7 +604,12 @@ public sealed class GameState
         ActiveCascadeWipe?.Render(buffer);
 
         // HUD stays on top
-        HudRenderer.Render(buffer, Player);
+        {
+            int wRow = SceneManager?.Overworld?.CurrentRow ?? OverworldMap?.CurrentRow ?? 7;
+            int wCol = SceneManager?.Overworld?.CurrentCol ?? OverworldMap?.CurrentCol ?? 7;
+            int wDungeon = SceneManager?.ActiveDungeon != null ? SceneManager.ActiveDungeon.DungeonNumber : 0;
+            HudRenderer.Render(buffer, Player, wRow, wCol, wDungeon);
+        }
     }
 
     private void RenderPaused(PixelBuffer buffer)

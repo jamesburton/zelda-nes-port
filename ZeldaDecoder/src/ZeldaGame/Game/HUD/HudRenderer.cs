@@ -1,4 +1,5 @@
 using ZeldaGame.Engine;
+using ZeldaGame.Game.Items;
 using ZeldaGame.Game.Player;
 
 namespace ZeldaGame.Game.HUD;
@@ -40,22 +41,24 @@ public sealed class HudRenderer
     /// Renders the full HUD to the pixel buffer.
     /// Only writes to Y coordinates 0 through 55 (HudHeight - 1).
     /// </summary>
-    public void Render(PixelBuffer buffer, PlayerState player)
+    public void Render(PixelBuffer buffer, PlayerState player, int screenRow, int screenCol, int currentDungeon)
     {
         // 1. Fill HUD background (black)
         FillRect(buffer, 0, 0, PixelBuffer.Width, HudHeight, HudBg.R, HudBg.G, HudBg.B);
 
-        // 2. Render minimap
-        RenderMinimap(buffer, 7, 7); // Default: screen (7,7) -- Link's starting position
+        // 2. Render minimap with actual screen position
+        RenderMinimap(buffer, screenRow, screenCol);
 
         // 3. Render hearts
         RenderHearts(buffer, player.HP, player.MaxHP);
 
-        // 4. Render item display (placeholder)
-        RenderItemDisplay(buffer);
+        // 4. Render item display
+        RenderItemDisplay(buffer, player);
 
-        // 5. Render counters (rupees, keys, bombs)
-        RenderCounters(buffer, 0, 0, 0); // Placeholder values for Phase 2
+        // 5. Render counters with actual inventory data
+        RenderCounters(buffer, player.Inventory.RupeeCount,
+                       player.Inventory.GetKeyCount(currentDungeon),
+                       player.Inventory.BombCount);
 
         // 6. HUD border line
         DrawHLine(buffer, 0, HudHeight - 1, PixelBuffer.Width, BorderColor.R, BorderColor.G, BorderColor.B);
@@ -179,12 +182,20 @@ public sealed class HudRenderer
     /// <summary>
     /// Renders item B and item A display placeholders in the center of the HUD.
     /// </summary>
-    private void RenderItemDisplay(PixelBuffer buffer)
+    private void RenderItemDisplay(PixelBuffer buffer, PlayerState player)
     {
         // "B" box
         DrawRect(buffer, ItemDisplayX - 20, ItemDisplayY, 16, 16, BorderColor.R, BorderColor.G, BorderColor.B);
         // "A" box
         DrawRect(buffer, ItemDisplayX + 4, ItemDisplayY, 16, 16, BorderColor.R, BorderColor.G, BorderColor.B);
+
+        // Show equipped B-item indicator (colored square representing item type)
+        if (player.Inventory.EquippedBItem != ItemId.None)
+        {
+            // Simple colored indicator -- full item sprite rendering is Phase 7
+            byte ir = 0x00, ig = 0x80, ib = 0xFF; // Blue default
+            FillRect(buffer, ItemDisplayX - 16, ItemDisplayY + 4, 8, 8, ir, ig, ib);
+        }
     }
 
     /// <summary>
