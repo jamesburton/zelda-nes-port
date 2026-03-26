@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-05-PLAN.md
-last_updated: "2026-03-26T01:35:09.759Z"
+stopped_at: Completed 03-04-PLAN.md
+last_updated: "2026-03-26T01:39:29.907Z"
 last_activity: 2026-03-26 — Plan 03-05 complete (Inventory screen and game over system)
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 14
-  completed_plans: 12
+  completed_plans: 13
   percent: 86
 ---
 
@@ -53,6 +53,7 @@ Progress: [████████░░] 86%
 
 *Updated after each plan completion*
 | Phase 03 P03 | 16 | 2 tasks | 18 files |
+| Phase 03 P04 | 18 | 2 tasks | 13 files |
 | Phase 03 P05 | 14 | 2 tasks | 8 files |
 
 ## Accumulated Context
@@ -115,6 +116,11 @@ Recent decisions affecting current work:
 - [Phase 03]: Position history queue for segmented worm body following (4-frame delay per segment)
 - [Phase 03]: SwordDisabledTimer on PlayerState for Bubble sword disable effect
 - [Phase 03]: Arrow instant-kill via weapon-type-aware TakeDamage on PolsVoiceAI
+- [Phase 03]: BossBase extends EnemyBase with IsBoss, HeartContainer drop, and defeat persistence
+- [Phase 03]: Dodongo bomb-eating uses hitbox overlap with active fuse state (not explosion)
+- [Phase 03]: Gohma eye state machine with ForceEyeState test helper for deterministic testing
+- [Phase 03]: Ganon cumulative sword damage tracking with configurable threshold for final phase
+- [Phase 03]: BossRoomState as separate class for clean persistence across room transitions
 
 ### Pending Todos
 
@@ -126,6 +132,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T01:35:09.751Z
-Stopped at: Completed 03-05-PLAN.md
+Last session: 2026-03-26T01:39:29.894Z
+Stopped at: Completed 03-04-PLAN.md
 Resume file: None
