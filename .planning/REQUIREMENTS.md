@@ -66,9 +66,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Audio
 
-- [ ] **AUDIO-01**: Overworld, dungeon, and title screen music plays from extracted sequence data
-- [ ] **AUDIO-02**: Sound effects play for sword, damage, item pickup, menu, and other game events
-- [ ] **AUDIO-03**: Audio synthesis matches NES APU characteristics (2 pulse + triangle + noise channels)
+- [x] **AUDIO-01**: Overworld, dungeon, and title screen music plays from extracted sequence data
+- [x] **AUDIO-02**: Sound effects play for sword, damage, item pickup, menu, and other game events
+- [x] **AUDIO-03**: Audio synthesis matches NES APU characteristics (2 pulse + triangle + noise channels)
 
 ### Input & UI
 
@@ -146,9 +146,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PROG-04 | Phase 3 | Complete |
 | PROG-05 | Phase 3 | Complete |
 | INPUT-02 | Phase 3 | Complete |
-| AUDIO-01 | Phase 4 | Pending |
-| AUDIO-02 | Phase 4 | Pending |
-| AUDIO-03 | Phase 4 | Pending |
+| AUDIO-01 | Phase 4 | Complete |
+| AUDIO-02 | Phase 4 | Complete |
+| AUDIO-03 | Phase 4 | Complete |
 | INPUT-03 | Phase 4 | Pending |
 | INPUT-04 | Phase 4 | Pending |
 

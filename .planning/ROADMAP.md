@@ -101,4 +101,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. ROM Decoder | 3/3 | Complete    | 2026-03-25 |
 | 2. Rendering Engine and Core Gameplay | 5/5 | Complete    | 2026-03-25 |
 | 3. Complete Game Content | 5/6 | Complete    | 2026-03-26 |
-| 4. Audio, Save, and Polish | 0/3 | Not started | - |
+| 4. Audio, Save, and Polish | 1/3 | In Progress|  |
