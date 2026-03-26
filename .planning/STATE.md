@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-03-26T09:45:20Z"
-last_activity: 2026-03-26 — Plan 04-01 complete (NES APU audio synthesis engine)
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-03-26T09:46:55Z"
+last_activity: 2026-03-26 — Plan 04-02 complete (Save system and title screen flow)
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 17
-  completed_plans: 15
-  percent: 88
+  completed_plans: 16
+  percent: 94
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-25)
 
 **Core value:** Pixel-perfect faithful recreation of the complete original Legend of Zelda, playable in a browser via Blazor
-**Current focus:** Phase 4: Audio, Save, and Polish (1 of 3 plans done)
+**Current focus:** Phase 4: Audio, Save, and Polish (2 of 3 plans done)
 
 ## Current Position
 
 Phase: 4 of 4 (Audio, Save, and Polish)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In Progress
-Last activity: 2026-03-26 — Plan 04-01 complete (NES APU audio synthesis engine)
+Last activity: 2026-03-26 — Plan 04-02 complete (Save system and title screen flow)
 
-Progress: [████████░░] 88%
+Progress: [█████████░] 94%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 15
+- Total plans completed: 16
 - Average duration: 15 min
-- Total execution time: 3.8 hours
+- Total execution time: 4.0 hours
 
 **By Phase:**
 
@@ -46,7 +46,7 @@ Progress: [████████░░] 88%
 | 1. ROM Decoder | 3/3 | 81 min | 27 min |
 | 2. Rendering Engine | 5/5 | 61 min | 12 min |
 | 3. Game Content | 6/6 | 80 min | 13 min |
-| 4. Audio/Save/Polish | 1/3 | 10 min | 10 min |
+| 4. Audio/Save/Polish | 2/3 | 21 min | 11 min |
 
 **Recent Trend:**
 - Last 5 plans: 02-04 (10 min), 02-05 (16 min), 03-01 (7 min), 03-02 (16 min), 03-05 (14 min)
@@ -58,6 +58,7 @@ Progress: [████████░░] 88%
 | Phase 03 P05 | 14 | 2 tasks | 8 files |
 | Phase 03 P06 | 7 | 2 tasks | 13 files |
 | Phase 04 P01 | 10 | 2 tasks | 17 files |
+| Phase 04 P02 | 11 | 2 tasks | 13 files |
 
 ## Accumulated Context
 
@@ -131,6 +132,10 @@ Recent decisions affecting current work:
 - [Phase 04]: PeriodicWave Fourier coefficients (64 harmonics) for NES-accurate pulse duty cycles
 - [Phase 04]: SFX ticks before music in AudioManager.Tick() to prevent channel state conflicts
 - [Phase 04]: setTargetAtTime with 3ms smoothing to avoid audio clicks
+- [Phase 04]: Injectable storage delegates (Func/Action) for SaveManager testability without browser context
+- [Phase 04]: Shared pixel font glyph system (TitleScreen.GetGlyph) reused across all title screens
+- [Phase 04]: Game boots to TitleScreen mode (not Loading) for NES-faithful boot flow
+- [Phase 04]: SaveData version field (int=1) for future migration support
 
 ### Pending Todos
 
@@ -142,6 +147,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T09:45:20Z
-Stopped at: Completed 04-01-PLAN.md
-Resume file: .planning/phases/04-audio-save-and-polish/04-01-SUMMARY.md
+Last session: 2026-03-26T09:46:55Z
+Stopped at: Completed 04-02-PLAN.md
+Resume file: .planning/phases/04-audio-save-and-polish/04-02-SUMMARY.md

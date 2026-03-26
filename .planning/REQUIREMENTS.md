@@ -74,8 +74,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **INPUT-01**: Keyboard controls mapped to NES controller (arrows + two action buttons + start + select)
 - [x] **INPUT-02**: Inventory/pause screen accessible and functional for item selection
-- [ ] **INPUT-03**: Title screen and file select screen functional
-- [ ] **INPUT-04**: Save/continue persists game state to browser storage (localStorage or IndexedDB)
+- [x] **INPUT-03**: Title screen and file select screen functional
+- [x] **INPUT-04**: Save/continue persists game state to browser storage (localStorage or IndexedDB)
 
 ## v2 Requirements
 
@@ -149,8 +149,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUDIO-01 | Phase 4 | Complete |
 | AUDIO-02 | Phase 4 | Complete |
 | AUDIO-03 | Phase 4 | Complete |
-| INPUT-03 | Phase 4 | Pending |
-| INPUT-04 | Phase 4 | Pending |
+| INPUT-03 | Phase 4 | Complete |
+| INPUT-04 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 46 total
