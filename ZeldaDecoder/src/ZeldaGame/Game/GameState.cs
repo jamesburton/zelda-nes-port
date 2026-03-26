@@ -5,6 +5,8 @@ using ZeldaGame.Game.Enemies;
 using ZeldaGame.Game.HUD;
 using ZeldaGame.Game.Items;
 using ZeldaGame.Game.Player;
+using ZeldaGame.Game.Save;
+using ZeldaGame.Game.Title;
 using ZeldaGame.Game.Transitions;
 using ZeldaGame.Game.World;
 
@@ -31,7 +33,7 @@ public enum GameMode
 /// </summary>
 public sealed class GameState
 {
-    public GameMode Mode { get; set; } = GameMode.Loading;
+    public GameMode Mode { get; set; } = GameMode.TitleScreen;
 
     /// <summary>Player state (position, health, direction, animation).</summary>
     public PlayerState Player { get; set; } = new();
@@ -102,6 +104,18 @@ public sealed class GameState
     /// <summary>Player name (for "ZELDA" Second Quest trigger).</summary>
     public string PlayerName { get; set; } = "";
 
+    /// <summary>Title screen handler.</summary>
+    public TitleScreen TitleScreenHandler { get; set; } = new();
+
+    /// <summary>File select screen handler.</summary>
+    public FileSelectScreen? FileSelectScreenHandler { get; set; }
+
+    /// <summary>Name entry screen handler.</summary>
+    public NameEntryScreen? NameEntryScreenHandler { get; set; }
+
+    /// <summary>True when game data has finished loading (can transition from title to gameplay).</summary>
+    public bool DataLoaded { get; set; }
+
     /// <summary>Death animation frame counter.</summary>
     private int _deathAnimationFrame;
 
@@ -116,6 +130,15 @@ public sealed class GameState
     {
         switch (Mode)
         {
+            case GameMode.TitleScreen:
+                UpdateTitleScreen(input);
+                break;
+            case GameMode.FileSelect:
+                UpdateFileSelect(input);
+                break;
+            case GameMode.NameEntry:
+                UpdateNameEntry(input);
+                break;
             case GameMode.Loading:
                 UpdateLoading(input, deltaMs);
                 break;
@@ -153,6 +176,15 @@ public sealed class GameState
     {
         switch (Mode)
         {
+            case GameMode.TitleScreen:
+                TitleScreenHandler.Render(buffer);
+                break;
+            case GameMode.FileSelect:
+                FileSelectScreenHandler?.Render(buffer);
+                break;
+            case GameMode.NameEntry:
+                NameEntryScreenHandler?.Render(buffer);
+                break;
             case GameMode.Loading:
                 RenderLoading(buffer);
                 break;
@@ -184,6 +216,95 @@ public sealed class GameState
     }
 
     // --- Mode-specific update methods ---
+
+    private void UpdateTitleScreen(InputState input)
+    {
+        var result = TitleScreenHandler.Update(input);
+        if (result == GameMode.FileSelect)
+        {
+            // Initialize file select with SaveManager
+            if (SaveManager.Instance != null)
+            {
+                FileSelectScreenHandler = new FileSelectScreen(SaveManager.Instance);
+                FileSelectScreenHandler.Enter();
+            }
+            Mode = GameMode.FileSelect;
+        }
+    }
+
+    private void UpdateFileSelect(InputState input)
+    {
+        if (FileSelectScreenHandler == null) return;
+
+        var result = FileSelectScreenHandler.Update(input);
+
+        switch (result)
+        {
+            case GameMode.Playing:
+                // Start game with selected save data
+                var saveData = FileSelectScreenHandler.SelectedSaveData;
+                if (saveData != null)
+                {
+                    PlayerName = saveData.PlayerName;
+                    Player.MaxHP = saveData.MaxHP;
+                    Player.HP = saveData.MaxHP;
+                    Player.RetryCount = saveData.DeathCount;
+                    SaveManager.ApplyToInventory(saveData, Player.Inventory);
+                    if (SecondQuest.CheckNameTrigger(saveData.PlayerName))
+                    {
+                        SecondQuest.QuestNumber = saveData.QuestNumber;
+                    }
+                }
+                // Transition through Loading if data not yet loaded
+                Mode = DataLoaded ? GameMode.Playing : GameMode.Loading;
+                break;
+
+            case GameMode.NameEntry:
+                NameEntryScreenHandler = new NameEntryScreen(FileSelectScreenHandler.SelectedSlotForEntry);
+                Mode = GameMode.NameEntry;
+                break;
+
+            case GameMode.TitleScreen:
+                TitleScreenHandler = new TitleScreen();
+                Mode = GameMode.TitleScreen;
+                break;
+        }
+    }
+
+    private void UpdateNameEntry(InputState input)
+    {
+        if (NameEntryScreenHandler == null) return;
+
+        var result = NameEntryScreenHandler.Update(input);
+
+        if (result == GameMode.Playing)
+        {
+            // Create new save data with entered name
+            var name = NameEntryScreenHandler.CurrentName;
+            PlayerName = name;
+
+            var newSave = new SaveData
+            {
+                PlayerName = name,
+                QuestNumber = NameEntryScreenHandler.IsSecondQuestTriggered ? 2 : 1
+            };
+
+            // Save to the selected slot
+            SaveManager.Instance?.SaveSlot(NameEntryScreenHandler.SelectedSaveSlot, newSave);
+
+            // Check for Second Quest trigger
+            if (NameEntryScreenHandler.IsSecondQuestTriggered)
+            {
+                SecondQuest.TriggerSecondQuest();
+            }
+
+            // Reset player state for new game
+            Player = new PlayerState();
+
+            // Transition through Loading if data not yet loaded
+            Mode = DataLoaded ? GameMode.Playing : GameMode.Loading;
+        }
+    }
 
     private void UpdateLoading(InputState input, double deltaMs)
     {
