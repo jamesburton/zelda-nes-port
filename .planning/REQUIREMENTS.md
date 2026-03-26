@@ -51,7 +51,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Enemies & Bosses
 
 - [x] **ENEMY-01**: All overworld enemy types implemented with NES-faithful AI and movement patterns
-- [ ] **ENEMY-02**: All dungeon enemy types implemented with NES-faithful AI and movement patterns
+- [x] **ENEMY-02**: All dungeon enemy types implemented with NES-faithful AI and movement patterns
 - [ ] **ENEMY-03**: All 9 dungeon bosses implemented with correct attack patterns and vulnerabilities
 - [x] **ENEMY-04**: Enemy damage values and health match original NES data tables
 - [x] **ENEMY-05**: Enemy drop system matches NES deterministic drop counter
@@ -136,7 +136,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COMBAT-07 | Phase 3 | Complete |
 | COMBAT-08 | Phase 3 | Complete |
 | ENEMY-01 | Phase 3 | Complete |
-| ENEMY-02 | Phase 3 | Pending |
+| ENEMY-02 | Phase 3 | Complete |
 | ENEMY-03 | Phase 3 | Pending |
 | ENEMY-04 | Phase 3 | Complete |
 | ENEMY-05 | Phase 3 | Complete |

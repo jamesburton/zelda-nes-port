@@ -69,10 +69,10 @@ Plans:
 
 Plans:
 - [x] 03-01-PLAN.md — Weapon/item system: all 6 weapon projectiles, inventory tracking, B-button integration
-- [ ] 03-02-PLAN.md — Enemy base system, overworld enemy AI (9 types), stats tables, drop counter
-- [ ] 03-03-PLAN.md — Dungeon enemy AI (15 types): Darknuts, Wizzrobes, splitting enemies, segmented worms
+- [x] 03-02-PLAN.md — Enemy base system, overworld enemy AI (9 types), stats tables, drop counter
+- [x] 03-03-PLAN.md — Dungeon enemy AI (15 types): Darknuts, Wizzrobes, splitting enemies, segmented worms
 - [ ] 03-04-PLAN.md — All 9 dungeon bosses with unique mechanics and vulnerabilities
-- [ ] 03-05-PLAN.md — Inventory/pause screen and game over/continue system
+- [x] 03-05-PLAN.md — Inventory/pause screen and game over/continue system
 - [ ] 03-06-PLAN.md — Dungeon progression, item gates, Second Quest, caves/shops
 
 ### Phase 4: Audio, Save, and Polish
@@ -99,5 +99,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. ROM Decoder | 3/3 | Complete    | 2026-03-25 |
 | 2. Rendering Engine and Core Gameplay | 5/5 | Complete    | 2026-03-25 |
-| 3. Complete Game Content | 3/6 | In Progress|  |
+| 3. Complete Game Content | 4/6 | In Progress|  |
 | 4. Audio, Save, and Polish | 0/2 | Not started | - |
