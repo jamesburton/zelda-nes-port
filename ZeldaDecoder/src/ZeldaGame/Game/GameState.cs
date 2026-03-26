@@ -15,7 +15,10 @@ public enum GameMode
     ScrollTransition,
     CascadeWipe,
     Paused,
-    Dead
+    Dead,
+    Inventory,
+    InventoryTransition,
+    GameOver
 }
 
 /// <summary>
@@ -64,6 +67,18 @@ public sealed class GameState
     /// <summary>Screen data before scroll transition (for rendering during scroll).</summary>
     public ScreenEntry? OldScreen { get; set; }
 
+    /// <summary>Active inventory scroll transition.</summary>
+    public InventoryTransition? ActiveInventoryTransition { get; set; }
+
+    /// <summary>Inventory screen handler.</summary>
+    public InventoryScreen InventoryScreen { get; set; } = new();
+
+    /// <summary>Game over screen handler.</summary>
+    public GameOverScreen? GameOverScreen { get; set; }
+
+    /// <summary>Death animation frame counter.</summary>
+    private int _deathAnimationFrame;
+
     // Screen edge detection constants (game area: 256x176)
     private const int GameAreaWidth = 256;
     private const int GameAreaHeight = 176;
@@ -93,6 +108,15 @@ public sealed class GameState
             case GameMode.Dead:
                 UpdateDead(input, deltaMs);
                 break;
+            case GameMode.Inventory:
+                UpdateInventory(input);
+                break;
+            case GameMode.InventoryTransition:
+                UpdateInventoryTransition(input, deltaMs);
+                break;
+            case GameMode.GameOver:
+                UpdateGameOver(input);
+                break;
         }
     }
 
@@ -121,6 +145,15 @@ public sealed class GameState
             case GameMode.Dead:
                 RenderDead(buffer);
                 break;
+            case GameMode.Inventory:
+                RenderInventory(buffer);
+                break;
+            case GameMode.InventoryTransition:
+                RenderInventoryTransition(buffer);
+                break;
+            case GameMode.GameOver:
+                RenderGameOver(buffer);
+                break;
         }
     }
 
@@ -133,6 +166,14 @@ public sealed class GameState
 
     private void UpdatePlaying(InputState input, double deltaMs)
     {
+        // Check Start button for inventory
+        if (input.IsButtonDown(NesButton.Start))
+        {
+            ActiveInventoryTransition = new InventoryTransition(InventoryTransitionDirection.Opening);
+            Mode = GameMode.InventoryTransition;
+            return;
+        }
+
         // Update player movement and collision
         PlayerController.Update(Player, input, CollisionMap);
 
@@ -149,6 +190,7 @@ public sealed class GameState
         if (Player.HP <= 0)
         {
             Mode = GameMode.Dead;
+            _deathAnimationFrame = 0;
             return;
         }
 
@@ -224,7 +266,58 @@ public sealed class GameState
 
     private void UpdateDead(InputState input, double deltaMs)
     {
-        // Placeholder: death animation
+        _deathAnimationFrame++;
+
+        // Death animation: ~60 frames of spinning, then transition to GameOver
+        if (_deathAnimationFrame >= 60)
+        {
+            GameOverScreen = new GameOverScreen();
+            Mode = GameMode.GameOver;
+        }
+    }
+
+    private void UpdateInventory(InputState input)
+    {
+        // Start button closes inventory
+        if (input.IsButtonDown(NesButton.Start))
+        {
+            ActiveInventoryTransition = new InventoryTransition(InventoryTransitionDirection.Closing);
+            Mode = GameMode.InventoryTransition;
+            return;
+        }
+
+        InventoryScreen.Update(input, Player);
+    }
+
+    private void UpdateInventoryTransition(InputState input, double deltaMs)
+    {
+        if (ActiveInventoryTransition == null) return;
+
+        ActiveInventoryTransition.Update();
+
+        if (ActiveInventoryTransition.IsComplete)
+        {
+            if (ActiveInventoryTransition.Direction == InventoryTransitionDirection.Opening)
+            {
+                Mode = GameMode.Inventory;
+            }
+            else
+            {
+                Mode = GameMode.Playing;
+            }
+            ActiveInventoryTransition = null;
+        }
+    }
+
+    private void UpdateGameOver(InputState input)
+    {
+        if (GameOverScreen == null) return;
+        GameOverScreen.Update(input);
+
+        if (GameOverScreen.ContinueSelected)
+        {
+            HandleContinue();
+        }
     }
 
     // --- Mode-specific render methods ---
@@ -294,8 +387,76 @@ public sealed class GameState
 
     private void RenderDead(PixelBuffer buffer)
     {
-        // Placeholder: red tint
-        buffer.Clear(0x40, 0x00, 0x00, 0xFF);
+        // Death animation: flash red, spin player sprite
+        byte redIntensity = (byte)(0x40 + Math.Min(0xBF, _deathAnimationFrame * 3));
+        buffer.Clear(redIntensity, 0x00, 0x00, 0xFF);
+    }
+
+    private void RenderInventory(PixelBuffer buffer)
+    {
+        InventoryScreen.Render(buffer, Player);
+    }
+
+    private void RenderInventoryTransition(PixelBuffer buffer)
+    {
+        buffer.Clear(0x00, 0x00, 0x00, 0xFF);
+        // During transition, both game and inventory are partially visible
+        // based on scroll offset. Full rendering would composite both;
+        // for now render inventory when opening or game when closing.
+        if (ActiveInventoryTransition != null)
+        {
+            if (ActiveInventoryTransition.Direction == InventoryTransitionDirection.Opening)
+            {
+                InventoryScreen.Render(buffer, Player);
+            }
+            else
+            {
+                RenderPlaying(buffer);
+            }
+        }
+    }
+
+    private void RenderGameOver(PixelBuffer buffer)
+    {
+        GameOverScreen?.Render(buffer);
+    }
+
+    /// <summary>
+    /// Handles the Continue selection from game over screen.
+    /// Resets HP to 6 (3 hearts), preserves inventory, respawns at correct location.
+    /// </summary>
+    private void HandleContinue()
+    {
+        // 1. Reset HP to 3 hearts (6 half-hearts) -- locked decision, NOT MaxHP
+        Player.HP = 6;
+
+        // 2. MaxHP preserved (heart containers kept)
+        // 3. Inventory preserved (all items, rupees, keys kept)
+
+        // 4. Increment retry count
+        Player.RetryCount++;
+
+        // 5-6. Respawn location
+        if (Player.DiedInDungeon && SceneManager != null)
+        {
+            // Respawn at dungeon entrance room
+            SceneManager.EnterDungeon(Player.CurrentDungeonNumber);
+        }
+        else
+        {
+            // Respawn at starting screen (row 7, col 7 = screen 119)
+            Player.X = 120; // Center
+            Player.Y = 136;
+            if (SceneManager != null)
+            {
+                SceneManager.ExitToOverworld(7, 7);
+            }
+        }
+
+        // 7. Return to playing
+        _deathAnimationFrame = 0;
+        GameOverScreen = null;
+        Mode = GameMode.Playing;
     }
 
     /// <summary>
