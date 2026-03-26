@@ -1,5 +1,6 @@
 using System.Drawing;
 using ZeldaGame.Data;
+using ZeldaGame.Game.Enemies.Overworld;
 using ZeldaGame.Game.Player;
 using ZeldaGame.Game.World;
 
@@ -137,11 +138,27 @@ public sealed class EnemyManager
 
     /// <summary>
     /// Assigns the appropriate AI controller based on enemy type.
-    /// Override this method or extend for dungeon/boss AI types.
+    /// Supports all overworld enemy types. Dungeon/boss AI added in later plans.
     /// </summary>
     private static void AssignAI(EnemyInstance enemy)
     {
-        // AI assignment will be done in Task 2 when overworld AI classes are created.
-        // For now, leave AI null (enemies will be static).
+        enemy.AI = enemy.TypeId switch
+        {
+            "RedOctorok" => new OctorokAI(enemy, isBlue: false),
+            "BlueOctorok" => new OctorokAI(enemy, isBlue: true),
+            "RedMoblin" => new MoblinAI(enemy, isBlue: false),
+            "BlueMoblin" => new MoblinAI(enemy, isBlue: true),
+            "RedTektite" => new TektiteAI(enemy, isBlue: false),
+            "BlueTektite" => new TektiteAI(enemy, isBlue: true),
+            "RedLeever" => new LeeverAI(enemy, isBlue: false),
+            "BlueLeever" => new LeeverAI(enemy, isBlue: true),
+            "Zora" => new ZoraAI(enemy),
+            "RedLynel" => new LynelAI(enemy, isBlue: false),
+            "BlueLynel" => new LynelAI(enemy, isBlue: true),
+            "Peahat" => new PeahatAI(enemy),
+            "Armos" => new ArmosAI(enemy),
+            "Ghini" => new GhiniAI(enemy, isLeader: true),
+            _ => null // Unknown types stay static (dungeon/boss AI added later)
+        };
     }
 }
