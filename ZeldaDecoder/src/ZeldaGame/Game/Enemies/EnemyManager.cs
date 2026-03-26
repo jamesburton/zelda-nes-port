@@ -175,6 +175,12 @@ public sealed class EnemyManager
             "Zol" => new GelZolAI(enemy, isZol: true),
             "Rope" => new RopeAI(enemy),
             "Vire" => new VireAI(enemy),
+            "PolsVoice" => new PolsVoiceAI(enemy),
+            "Wallmaster" => new WallmasterAI(enemy),
+            "Bubble" => new BubbleAI(enemy, isBlue: false),
+            "BlueBubble" => new BubbleAI(enemy, isBlue: true),
+            "Lanmola" => new LanmolaAI(enemy),
+            "Moldorm" => new MoldormAI(enemy),
             _ => null // Boss/special AI added in later plans
         };
     }

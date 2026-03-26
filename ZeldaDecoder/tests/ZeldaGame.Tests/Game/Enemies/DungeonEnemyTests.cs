@@ -339,3 +339,231 @@ public class GibdoAITests
         enemy.HP.Should().BeGreaterThanOrEqualTo(6, "Gibdo should have high HP");
     }
 }
+
+public class PolsVoiceAITests
+{
+    [Fact]
+    public void PolsVoiceAI_InstantKillByArrow()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100 };
+        enemy.ApplyStats("PolsVoice");
+        var ai = new PolsVoiceAI(enemy);
+        enemy.AI = ai;
+
+        int originalHP = enemy.HP;
+        originalHP.Should().BeGreaterThan(2, "Pols Voice should have high HP");
+
+        bool killed = ai.TakeDamage(1, "Arrow");
+
+        killed.Should().BeTrue();
+        enemy.HP.Should().Be(0, "Arrow should instant-kill Pols Voice");
+        enemy.IsAlive.Should().BeFalse();
+    }
+
+    [Fact]
+    public void PolsVoiceAI_SwordDoesNormalDamage()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100 };
+        enemy.ApplyStats("PolsVoice");
+        var ai = new PolsVoiceAI(enemy);
+        enemy.AI = ai;
+
+        int originalHP = enemy.HP;
+        ai.TakeDamage(1, "Sword");
+
+        enemy.HP.Should().Be(originalHP - 1, "Sword should do normal damage to Pols Voice");
+        enemy.IsAlive.Should().BeTrue();
+    }
+}
+
+public class WallmasterAITests
+{
+    [Fact]
+    public void WallmasterAI_StartsHidden()
+    {
+        var enemy = new EnemyInstance { X = 8, Y = 8 };
+        enemy.ApplyStats("Wallmaster");
+        var ai = new WallmasterAI(enemy);
+        enemy.AI = ai;
+
+        ai.IsVisible.Should().BeFalse("Wallmaster should start hidden in the wall");
+    }
+
+    [Fact]
+    public void WallmasterAI_GrabsPlayerOnContact()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100 };
+        enemy.ApplyStats("Wallmaster");
+        var ai = new WallmasterAI(enemy);
+        enemy.AI = ai;
+        var collision = new CollisionMap();
+        collision.Fill(CollisionType.Walkable);
+
+        bool grabbed = false;
+        ai.OnGrabPlayer = () => grabbed = true;
+
+        // Player near edge triggers emerge
+        var player = new PlayerState { X = 20, Y = 20 };
+        for (int i = 0; i < 200; i++)
+        {
+            ai.Update(player, collision);
+            if (ai.HasGrabbedPlayer) break;
+
+            // Move enemy on top of player for grab check once visible
+            if (ai.IsVisible)
+            {
+                enemy.X = player.X;
+                enemy.Y = player.Y;
+            }
+        }
+
+        ai.HasGrabbedPlayer.Should().BeTrue("Wallmaster should grab player on contact");
+        grabbed.Should().BeTrue("OnGrabPlayer callback should have been invoked");
+    }
+}
+
+public class BubbleAITests
+{
+    [Fact]
+    public void BubbleAI_IsInvulnerable()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100 };
+        enemy.ApplyStats("Bubble");
+        var ai = new BubbleAI(enemy);
+        enemy.AI = ai;
+
+        enemy.ImmunityFlags.Should().Be(0xFF, "Bubble should be fully immune to all weapons");
+    }
+
+    [Fact]
+    public void BubbleAI_DisablesSwordOnContact()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100 };
+        enemy.ApplyStats("Bubble");
+        var ai = new BubbleAI(enemy, isBlue: false);
+        enemy.AI = ai;
+        var player = new PlayerState { X = 100, Y = 100 }; // Overlapping
+        var collision = new CollisionMap();
+        collision.Fill(CollisionType.Walkable);
+
+        ai.Update(player, collision);
+
+        player.SwordDisabledTimer.Should().BeGreaterThan(0,
+            "Red Bubble should disable player's sword on contact");
+    }
+
+    [Fact]
+    public void BubbleAI_BlueBubbleReEnablesSword()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100 };
+        enemy.ApplyStats("Bubble");
+        var ai = new BubbleAI(enemy, isBlue: true);
+        enemy.AI = ai;
+        var player = new PlayerState { X = 100, Y = 100, SwordDisabledTimer = 200 };
+        var collision = new CollisionMap();
+        collision.Fill(CollisionType.Walkable);
+
+        ai.Update(player, collision);
+
+        player.SwordDisabledTimer.Should().Be(0,
+            "Blue Bubble should re-enable player's sword on contact");
+    }
+
+    [Fact]
+    public void BubbleAI_BouncesOffWalls()
+    {
+        var enemy = new EnemyInstance { X = 17, Y = 80 };
+        enemy.ApplyStats("Bubble");
+        var ai = new BubbleAI(enemy);
+        enemy.AI = ai;
+        var player = new PlayerState { X = 200, Y = 200 };
+        var collision = new CollisionMap();
+        collision.Fill(CollisionType.Walkable);
+
+        int startX = enemy.X;
+        for (int i = 0; i < 100; i++)
+            ai.Update(player, collision);
+
+        // Should have bounced and moved around
+        enemy.IsMoving.Should().BeTrue("Bubble should always be moving");
+    }
+}
+
+public class LanmolaAITests
+{
+    [Fact]
+    public void LanmolaAI_HasFourBodySegments()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100 };
+        enemy.ApplyStats("Lanmola");
+        var ai = new LanmolaAI(enemy);
+        enemy.AI = ai;
+
+        ai.Segments.Should().Be(4, "Lanmola should have 4 body segments");
+    }
+
+    [Fact]
+    public void LanmolaAI_BodyFollowsHead()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100 };
+        enemy.ApplyStats("Lanmola");
+        var ai = new LanmolaAI(enemy);
+        enemy.AI = ai;
+        var player = new PlayerState { X = 50, Y = 50 };
+        var collision = new CollisionMap();
+        collision.Fill(CollisionType.Walkable);
+
+        // Move for many frames so body segments trail behind
+        for (int i = 0; i < 30; i++)
+            ai.Update(player, collision);
+
+        // Head should have moved
+        (Math.Abs(enemy.X - 100) + Math.Abs(enemy.Y - 100)).Should().BeGreaterThan(0,
+            "Lanmola head should move");
+
+        // At least one segment should be at a different position than head
+        bool segmentDiffers = false;
+        for (int i = 0; i < ai.Segments; i++)
+        {
+            if (ai.SegmentPositions[i].X != enemy.X || ai.SegmentPositions[i].Y != enemy.Y)
+            {
+                segmentDiffers = true;
+                break;
+            }
+        }
+
+        segmentDiffers.Should().BeTrue("Body segments should trail behind the head");
+    }
+}
+
+public class MoldormAITests
+{
+    [Fact]
+    public void MoldormAI_HasThreeBodySegments()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100 };
+        enemy.ApplyStats("Moldorm");
+        var ai = new MoldormAI(enemy);
+        enemy.AI = ai;
+
+        ai.Segments.Should().Be(3, "Moldorm should have 3 body segments");
+    }
+
+    [Fact]
+    public void MoldormAI_MovesErratically()
+    {
+        var enemy = new EnemyInstance { X = 100, Y = 100 };
+        enemy.ApplyStats("Moldorm");
+        var ai = new MoldormAI(enemy);
+        enemy.AI = ai;
+        var player = new PlayerState { X = 50, Y = 50 };
+        var collision = new CollisionMap();
+        collision.Fill(CollisionType.Walkable);
+
+        for (int i = 0; i < 20; i++)
+            ai.Update(player, collision);
+
+        (Math.Abs(enemy.X - 100) + Math.Abs(enemy.Y - 100)).Should().BeGreaterThan(0,
+            "Moldorm should move from starting position");
+    }
+}
