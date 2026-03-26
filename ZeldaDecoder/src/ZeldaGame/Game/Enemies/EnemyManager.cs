@@ -22,6 +22,12 @@ public sealed class EnemyManager
     /// <summary>Drop counter for deterministic NES-faithful item drops.</summary>
     public DropCounter DropCounter { get; } = new();
 
+    /// <summary>Initial enemy count when room was loaded (for shutter door tracking).</summary>
+    public int InitialEnemyCount { get; private set; }
+
+    /// <summary>Callback invoked when an enemy is killed. Parameters: (EnemyInstance killed, int aliveCount).</summary>
+    public Action<EnemyInstance, int>? OnEnemyKilled { get; set; }
+
     /// <summary>Decoder enemy placement data (loaded by GameDataLoader).</summary>
     public EnemiesFile? EnemyData { get; set; }
 
@@ -40,6 +46,7 @@ public sealed class EnemyManager
             AssignAI(enemy);
             Enemies.Add(enemy);
         }
+        InitialEnemyCount = Enemies.Count;
     }
 
     /// <summary>
@@ -106,12 +113,26 @@ public sealed class EnemyManager
     }
 
     /// <summary>
-    /// Removes dead enemies from the list.
+    /// Removes dead enemies from the list and fires OnEnemyKilled for newly dead enemies.
     /// </summary>
     public void CleanupDead()
     {
-        Enemies.RemoveAll(e => !e.IsAlive);
+        for (int i = Enemies.Count - 1; i >= 0; i--)
+        {
+            if (!Enemies[i].IsAlive)
+            {
+                var dead = Enemies[i];
+                Enemies.RemoveAt(i);
+                int aliveCount = Enemies.Count(e => e.IsAlive);
+                OnEnemyKilled?.Invoke(dead, aliveCount);
+            }
+        }
     }
+
+    /// <summary>
+    /// Returns the count of currently alive enemies.
+    /// </summary>
+    public int AliveEnemyCount => Enemies.Count(e => e.IsAlive);
 
     /// <summary>
     /// Checks enemy projectile hits against the player.
