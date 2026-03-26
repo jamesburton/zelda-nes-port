@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: verifying
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-03-26T19:32:00.802Z"
+stopped_at: Completed 05-02-PLAN.md
+last_updated: "2026-03-26T19:39:55.943Z"
 last_activity: 2026-03-26 — Status revised after playability assessment
 progress:
   total_phases: 8
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 19
-  completed_plans: 18
+  completed_plans: 19
   percent: 18
 ---
 
@@ -61,6 +61,7 @@ Progress: [█░░░░░░░░░] ~18% (decoder done, game needs major 
 | Phase 04 P02 | 11 | 2 tasks | 13 files |
 | Phase 04 P03 | 10 | 2 tasks | 14 files |
 | Phase 05 P01 | 3 | 2 tasks | 3 files |
+| Phase 05 P02 | 5 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -144,6 +145,9 @@ Recent decisions affecting current work:
 - [Phase 04]: Save-quit from inventory via Select button (NES pause menu pattern)
 - [Phase 05]: Column-major flattening for metatile grids (col*7+row indexing)
 - [Phase 05]: Sprite palette offset defaults to 4 when context data unavailable
+- [Phase 05]: SceneManager-first with ScreenRenderer fallback for backwards compatibility
+- [Phase 05]: SpritePaletteOffset as property on GameState set from GameDataLoader
+- [Phase 05]: Simple colored square for equipped B-item indicator (full sprites Phase 7)
 
 ### Pending Todos
 
@@ -155,6 +159,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T19:32:00.793Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-03-26T19:39:55.937Z
+Stopped at: Completed 05-02-PLAN.md
 Resume file: None

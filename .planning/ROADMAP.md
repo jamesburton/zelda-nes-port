@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [~] **Phase 2: Rendering Engine and Core Gameplay** - Code written but graphics broken, Link is placeholder, dungeons render wrong *(needs rework in Phase 5)*
 - [~] **Phase 3: Complete Game Content** - AI classes exist but enemy spawning unwired, weapons/bosses unverified *(needs rework in Phases 6-7)*
 - [~] **Phase 4: Audio, Save, and Polish** - Infrastructure exists but unverified end-to-end *(needs verification in Phase 8)*
-- [ ] **Phase 5: Graphics and Rendering Fix-up** - Fix all visual rendering: Link sprite, overworld tiles, dungeon rooms, HUD, transitions
+- [x] **Phase 5: Graphics and Rendering Fix-up** - Fix all visual rendering: Link sprite, overworld tiles, dungeon rooms, HUD, transitions (completed 2026-03-26)
 - [ ] **Phase 6: Playable Overworld and Dungeons** - Player movement, collision, enemy spawning, screen transitions, cave/dungeon entry all working
 - [ ] **Phase 7: Combat, Weapons, and Bosses** - All weapons functional, all enemy/boss encounters working, inventory screen
 - [ ] **Phase 8: Progression, Audio, Save, and End-to-End** - Full game completable start to finish with audio, save, Second Quest
@@ -147,7 +147,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 | 2. Rendering Engine (initial) | 5/5 | Code written, unverified | 2026-03-25 |
 | 3. Game Content (initial) | 4/6 | Code written, unverified | 2026-03-26 |
 | 4. Audio/Save (initial) | 3/3 | Code written, unverified | 2026-03-26 |
-| 5. Graphics Fix-up | 0/2 | Planned | — |
+| 5. Graphics Fix-up | 2/2 | Complete   | 2026-03-26 |
 | 6. Playable Overworld/Dungeons | 0/? | Not started | — |
 | 7. Combat/Weapons/Bosses | 0/? | Not started | — |
 | 8. Progression/Audio/Save/E2E | 0/? | Not started | — |

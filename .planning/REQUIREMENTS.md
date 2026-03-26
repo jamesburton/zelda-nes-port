@@ -25,14 +25,14 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **RENDER-01**: Game renders at NES-native 256x240 resolution with pixel-perfect tile accuracy
 - [x] **RENDER-02**: Game loop runs at stable 60fps using requestAnimationFrame driving C# game loop
 - [x] **RENDER-03**: Rendering uses pixel buffer pattern (full frame composited in C#, single putImageData per frame)
-- [ ] **RENDER-04**: Overworld renders all 128 screens from decoded JSON data with correct tilesets
+- [x] **RENDER-04**: Overworld renders all 128 screens from decoded JSON data with correct tilesets
 - [x] **RENDER-05**: Dungeons render with correct room layouts, tilesets, and door states
-- [ ] **RENDER-06**: HUD renders correctly as fixed top section (hearts, rupees, keys, current item, minimap)
-- [ ] **RENDER-07**: Screen scroll transitions match NES timing (~32 frames) for overworld movement
+- [x] **RENDER-06**: HUD renders correctly as fixed top section (hearts, rupees, keys, current item, minimap)
+- [x] **RENDER-07**: Screen scroll transitions match NES timing (~32 frames) for overworld movement
 
 ### Player & Movement
 
-- [ ] **PLAYER-01**: Player moves in 4 directions with NES-accurate speed and grid alignment
+- [x] **PLAYER-01**: Player moves in 4 directions with NES-accurate speed and grid alignment
 - [ ] **PLAYER-02**: Tile-based collision detection prevents movement through walls and obstacles
 - [ ] **PLAYER-03**: Player can enter caves, dungeons, and staircases via correct trigger tiles
 - [ ] **PLAYER-04**: Player takes damage from enemies with correct knockback distance and invincibility frames
@@ -72,7 +72,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Input & UI
 
-- [ ] **INPUT-01**: Keyboard controls mapped to NES controller (arrows + two action buttons + start + select)
+- [x] **INPUT-01**: Keyboard controls mapped to NES controller (arrows + two action buttons + start + select)
 - [ ] **INPUT-02**: Inventory/pause screen accessible and functional for item selection
 - [ ] **INPUT-03**: Title screen and file select screen functional
 - [ ] **INPUT-04**: Save/continue persists game state to browser storage (localStorage or IndexedDB)
