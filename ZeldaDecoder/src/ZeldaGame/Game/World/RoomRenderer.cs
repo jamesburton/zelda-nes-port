@@ -99,8 +99,8 @@ public static class RoomRenderer
                 int baseX = startX + col * MetatileSize;
                 int baseY = startY + row * MetatileSize;
 
-                // Use room template to determine metatile
-                int metatileId = room.TemplateId % metatiles.Count;
+                // Use per-cell metatile data (falls back to TemplateId when no Metatiles array)
+                int metatileId = room.GetMetatile(col, row);
                 var def = metatiles.GetDefinition(metatileId);
                 if (def == null) continue;
 

@@ -18,7 +18,7 @@ public class HudRendererTests
         var player = new PlayerState();
         var renderer = new HudRenderer();
 
-        renderer.Render(buffer, player);
+        renderer.Render(buffer, player, 7, 7, 0);
 
         // Below HUD (Y >= 56) should still be original color
         var raw = buffer.RawBuffer;
@@ -36,7 +36,7 @@ public class HudRendererTests
         var player = new PlayerState();
         var renderer = new HudRenderer();
 
-        renderer.Render(buffer, player);
+        renderer.Render(buffer, player, 7, 7, 0);
 
         // HUD area should have been modified (not all white anymore)
         var raw = buffer.RawBuffer;
@@ -55,7 +55,7 @@ public class HudRendererTests
         var player = new PlayerState { HP = 6, MaxHP = 6 }; // 3 full hearts
         var renderer = new HudRenderer();
 
-        renderer.Render(buffer, player);
+        renderer.Render(buffer, player, 7, 7, 0);
 
         // Hearts should appear in the right portion of HUD (X > 176)
         // Check a pixel inside the heart shape (col=1, row=0 of heart glyph)
@@ -76,7 +76,7 @@ public class HudRendererTests
         var player = new PlayerState { HP = 5, MaxHP = 6 }; // 2.5 hearts
         var renderer = new HudRenderer();
 
-        renderer.Render(buffer, player);
+        renderer.Render(buffer, player, 7, 7, 0);
 
         // Should not crash, should render something in HUD area
         // Check inside heart glyph (col=1 of first heart)
@@ -97,7 +97,7 @@ public class HudRendererTests
         var player = new PlayerState();
         var renderer = new HudRenderer();
 
-        renderer.Render(buffer, player);
+        renderer.Render(buffer, player, 7, 7, 0);
 
         // Minimap area should be in top-left (X < 64, Y < 32)
         var raw = buffer.RawBuffer;
