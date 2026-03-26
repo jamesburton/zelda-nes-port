@@ -28,14 +28,35 @@ public sealed class DungeonEntry
 /// </summary>
 public sealed class RoomEntry
 {
+    private const int RoomRows = 7;
+    private const int RoomCols = 12;
+
     [JsonPropertyName("position")]
     public int Position { get; set; }
 
     [JsonPropertyName("templateId")]
     public int TemplateId { get; set; }
 
+    /// <summary>
+    /// Flat column-major metatile grid (12 cols x 7 rows = 84 entries).
+    /// Null if the room template was not found during export.
+    /// </summary>
+    [JsonPropertyName("metatiles")]
+    public int[]? Metatiles { get; set; }
+
     [JsonPropertyName("doorStates")]
     public DoorStates? DoorStates { get; set; }
+
+    /// <summary>
+    /// Returns the metatile ID at the given column and row.
+    /// Falls back to TemplateId % 256 if metatile data is not available.
+    /// </summary>
+    public int GetMetatile(int col, int row)
+    {
+        if (Metatiles == null)
+            return TemplateId % 256;
+        return Metatiles[col * RoomRows + row];
+    }
 }
 
 /// <summary>

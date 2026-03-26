@@ -51,12 +51,8 @@ public static class DungeonExporter
                 {
                     position,
                     templateId,
-                    doorStates = room?.DoorStates,
-                    _rom = room != null ? new
-                    {
-                        offset = room.RomOffset,
-                        rawBytes = Convert.ToHexString(room.RawBytes)
-                    } : null
+                    metatiles = room != null ? FlattenMetatiles(room.Metatiles) : null,
+                    doorStates = room?.DoorStates
                 });
             }
 
@@ -69,6 +65,22 @@ public static class DungeonExporter
 
         var output = new { dungeons = dungeonList };
         File.WriteAllText(filePath, JsonSerializer.Serialize(output, options));
+    }
+
+    /// <summary>
+    /// Flattens a 2D metatile grid (12 cols x 7 rows) into a column-major int array of 84 elements.
+    /// </summary>
+    private static int[] FlattenMetatiles(int[,] grid)
+    {
+        var flat = new int[RoomColumns * RoomRows];
+        for (int c = 0; c < RoomColumns; c++)
+        {
+            for (int r = 0; r < RoomRows; r++)
+            {
+                flat[c * RoomRows + r] = grid[c, r];
+            }
+        }
+        return flat;
     }
 
     public static void ExportRoomPreviews(DungeonData data, List<PatternTable> tables,
