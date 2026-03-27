@@ -99,13 +99,17 @@ public sealed class GameDataLoader
             }
 
             // 3. Load raw tile data from JSON (no PNG extraction needed)
-            // Load both background (Bank 0 Table 0) and sprite (Bank 0 Table 1) tiles
+            // Load background (table 0) and sprite (table 1) tiles from best available bank
             var tilesFile = await tilesTask;
             if (tilesFile?.Tables != null && tilesFile.Tables.Length > 0)
             {
-                var bgTable = tilesFile.Tables.FirstOrDefault(t => t.BankIndex == 0 && t.TableIndex == 0)
+                // Find background table (tableIndex 0) and sprite table (tableIndex 1)
+                // Prefer bank 0 for back-compat, fall back to first available
+                var bgTable = tilesFile.Tables.FirstOrDefault(t => t.TableIndex == 0)
                               ?? tilesFile.Tables[0];
-                var spriteTable = tilesFile.Tables.FirstOrDefault(t => t.BankIndex == 0 && t.TableIndex == 1);
+                var spriteTable = tilesFile.Tables.FirstOrDefault(t => t.TableIndex == 1
+                                    && t.BankIndex == bgTable.BankIndex)
+                              ?? tilesFile.Tables.FirstOrDefault(t => t.TableIndex == 1);
 
                 // Decode base64-encoded tile data and flatten
                 var allIndices = new List<byte>();
@@ -144,7 +148,7 @@ public sealed class GameDataLoader
                     BottomLeft = m.Bl,
                     BottomRight = m.Br,
                     PaletteIndex = m.Palette,
-                    Collision = Enum.TryParse<CollisionType>(m.Collision, out var ct) ? ct : CollisionType.Walkable
+                    Collision = MetatileData.GetDefaultCollision(m.Id)
                 }).ToArray();
                 MetatilesFromJson = new MetatileData(defs);
                 Metatiles = MetatilesFromJson;
