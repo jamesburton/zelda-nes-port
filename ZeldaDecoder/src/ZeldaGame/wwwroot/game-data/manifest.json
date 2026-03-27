@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "romFile": "zelda.nes",
-  "generatedAt": "2026-03-27T11:48:56.6838579Z",
+  "generatedAt": "2026-03-27T12:26:24.1838389Z",
   "files": [
     {
       "path": "audio/sequences.json",
@@ -692,7 +692,7 @@
       "path": "enemies/enemies.json",
       "type": "json",
       "domain": "enemies",
-      "size": 9768,
+      "size": 17836618,
       "metadata": {
         "enemyTypeCount": 46,
         "placementCount": 123127
@@ -702,7 +702,7 @@
       "path": "enemies/placements.json",
       "type": "json",
       "domain": "enemies",
-      "size": 22000483,
+      "size": 22057442,
       "metadata": {
         "enemyTypeCount": 46,
         "placementCount": 123127
@@ -822,7 +822,7 @@
       "path": "overworld/overworld-map.png",
       "type": "png",
       "domain": "overworld",
-      "size": 58792,
+      "size": 31101,
       "metadata": {
         "screenCount": 128
       }
@@ -831,7 +831,7 @@
       "path": "overworld/screens.json",
       "type": "json",
       "domain": "overworld",
-      "size": 433815,
+      "size": 443786,
       "metadata": {
         "screenCount": 128
       }
