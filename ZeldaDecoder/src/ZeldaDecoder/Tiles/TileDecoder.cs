@@ -50,38 +50,120 @@ public static class TileDecoder
     }
 
     /// <summary>
-    /// Extracts all pattern tables from the ROM using known tile data locations
-    /// and entropy-based heuristic scanning.
+    /// Extracts all pattern tables from the ROM using known Zelda tile data locations
+    /// and entropy-based heuristic scanning. NES Zelda uses CHR-RAM, so tile graphics
+    /// are embedded in PRG ROM and copied to PPU pattern tables at runtime.
     /// </summary>
     public static List<PatternTable> ExtractAllTables(RomData rom)
     {
         var tables = new List<PatternTable>();
 
-        // Primary known locations: Bank 0 has tile data
-        // Table 0 at offset 0x0000 (background tiles)
-        tables.Add(DecodePatternTable(rom.PrgBanks[0].Data, 0, bankIndex: 0, tableIndex: 0));
-        // Table 1 at offset 0x1000 (sprite tiles)
-        tables.Add(DecodePatternTable(rom.PrgBanks[0].Data, 0x1000, bankIndex: 0, tableIndex: 1));
-
-        // Scan Banks 1-3 for additional tile data using entropy heuristic
-        for (int bankIdx = 1; bankIdx <= 3 && bankIdx < rom.PrgBanks.Length; bankIdx++)
+        // Known Zelda PRG ROM tile data locations (CHR-RAM game):
+        // Bank 7 (last bank, fixed): background pattern table data
+        // Bank 5: sprite pattern table data
+        // Bank 4: additional sprite/tile data
+        // Bank 6: additional background tile data
+        var knownLocations = new (int bankIdx, int offset, int tableIdx)[]
         {
-            var bankData = rom.PrgBanks[bankIdx].Data;
-            int tableIdx = 0;
+            (7, 0x0000, 0), // Background tiles table 0 (bank 7, first 4KB)
+            (7, 0x1000, 1), // Background tiles table 1 (bank 7, second 4KB)
+            (5, 0x0000, 0), // Sprite tiles table 0 (bank 5)
+            (5, 0x1000, 1), // Sprite tiles table 1 (bank 5)
+            (4, 0x0000, 0), // Additional sprite data (bank 4)
+            (4, 0x1000, 1), // Additional sprite data (bank 4)
+            (6, 0x0000, 0), // Additional background data (bank 6)
+            (6, 0x1000, 1), // Additional background data (bank 6)
+        };
 
-            // Check each 4KB block
-            for (int offset = 0; offset + BytesPerTable <= bankData.Length; offset += BytesPerTable)
+        var usedBankOffsets = new HashSet<(int, int)>();
+
+        // Try known locations first, validate with tile diversity check
+        foreach (var (bankIdx, offset, tableIdx) in knownLocations)
+        {
+            if (bankIdx >= rom.PrgBanks.Length) continue;
+            if (offset + BytesPerTable > rom.PrgBanks[bankIdx].Data.Length) continue;
+
+            var table = DecodePatternTable(rom.PrgBanks[bankIdx].Data, offset, bankIdx, tableIdx);
+            int uniformCount = CountUniformTiles(table);
+
+            // Accept if fewer than 50% of tiles are uniform (solid single color)
+            if (uniformCount < TilesPerTable / 2)
             {
-                double entropy = CalculateShannonEntropy(bankData, offset, BytesPerTable);
-                if (entropy < 5.5)
-                {
-                    tables.Add(DecodePatternTable(bankData, offset, bankIndex: bankIdx, tableIndex: tableIdx));
-                }
-                tableIdx++;
+                tables.Add(table);
+                usedBankOffsets.Add((bankIdx, offset));
             }
         }
 
+        // If we didn't find enough good tables from known locations, scan all banks
+        if (tables.Count < 2)
+        {
+            var candidates = new List<(PatternTable table, int uniformCount, double entropy)>();
+
+            for (int bankIdx = 0; bankIdx < rom.PrgBanks.Length; bankIdx++)
+            {
+                var bankData = rom.PrgBanks[bankIdx].Data;
+
+                for (int offset = 0; offset + BytesPerTable <= bankData.Length; offset += BytesPerTable)
+                {
+                    if (usedBankOffsets.Contains((bankIdx, offset))) continue;
+
+                    double entropy = CalculateShannonEntropy(bankData, offset, BytesPerTable);
+
+                    // Tile data typically has entropy between 2.0 and 5.5
+                    // Code/random data is higher; all-zero is 0
+                    if (entropy >= 1.5 && entropy <= 5.5)
+                    {
+                        int tableIdx = offset / BytesPerTable;
+                        var table = DecodePatternTable(bankData, offset, bankIdx, tableIdx);
+                        int uniformCount = CountUniformTiles(table);
+
+                        if (uniformCount < TilesPerTable / 2)
+                        {
+                            candidates.Add((table, uniformCount, entropy));
+                        }
+                    }
+                }
+            }
+
+            // Sort by fewest uniform tiles (most diverse = most likely real tile data)
+            foreach (var (table, _, _) in candidates.OrderBy(c => c.uniformCount))
+            {
+                tables.Add(table);
+            }
+        }
+
+        // Ensure we always return at least 2 tables (background + sprite)
+        // even if the data looks bad, fall back to the best available
+        if (tables.Count == 0)
+        {
+            // Last resort: bank 7 (fixed bank in MMC1) offsets 0x0000 and 0x1000
+            int lastBank = rom.PrgBanks.Length - 1;
+            tables.Add(DecodePatternTable(rom.PrgBanks[lastBank].Data, 0, lastBank, 0));
+            tables.Add(DecodePatternTable(rom.PrgBanks[lastBank].Data, 0x1000, lastBank, 1));
+        }
+
         return tables;
+    }
+
+    /// <summary>
+    /// Counts how many tiles in a pattern table are uniform (all pixels the same color).
+    /// Real tile data has relatively few uniform tiles; program code decoded as tiles
+    /// tends to produce many solid-color tiles.
+    /// </summary>
+    private static int CountUniformTiles(PatternTable table)
+    {
+        int uniformCount = 0;
+        for (int i = 0; i < table.TileCount; i++)
+        {
+            var tile = table.GetTile(i);
+            byte first = tile[0, 0];
+            bool allSame = true;
+            for (int r = 0; r < 8 && allSame; r++)
+                for (int c = 0; c < 8 && allSame; c++)
+                    if (tile[r, c] != first) allSame = false;
+            if (allSame) uniformCount++;
+        }
+        return uniformCount;
     }
 
     /// <summary>

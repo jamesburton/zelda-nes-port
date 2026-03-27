@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "romFile": "zelda.nes",
-  "generatedAt": "2026-03-26T11:56:31.7327676Z",
+  "generatedAt": "2026-03-27T11:48:56.6838579Z",
   "files": [
     {
       "path": "audio/sequences.json",
@@ -17,7 +17,7 @@
       "path": "dungeons/quest1.json",
       "type": "json",
       "domain": "dungeons",
-      "size": 40611,
+      "size": 122283,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -26,7 +26,7 @@
       "path": "dungeons/quest2.json",
       "type": "json",
       "domain": "dungeons",
-      "size": 70636,
+      "size": 225642,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -789,7 +789,7 @@
       "path": "graphics/title-screen.png",
       "type": "png",
       "domain": "graphics",
-      "size": 873,
+      "size": 6161,
       "metadata": {
         "tileCount": 2048,
         "patternTableCount": 8,
