@@ -77,13 +77,13 @@ public class EnemySpawnIntegrationTests
         var state = CreateTestGameState();
         var map = new OverworldMap();
         state.OverworldMap = map;
-        // Default position is 0,0 - screen ID should be 0
+        // Default position is row=7, col=7
 
         // Act
         var screenId = state.CalculateCurrentScreenId();
 
-        // Assert
-        screenId.Should().Be(0, "row=0, col=0 -> 0*16+0 = 0");
+        // Assert: 7*16+7 = 119
+        screenId.Should().Be(119, "row=7, col=7 -> 7*16+7 = 119");
     }
 
     [Fact]
@@ -98,8 +98,8 @@ public class EnemySpawnIntegrationTests
         // Act
         var screenId = state.CalculateCurrentScreenId();
 
-        // Assert
-        screenId.Should().Be(0);
+        // Assert: 7*16+7 = 119
+        screenId.Should().Be(119);
     }
 
     [Fact]
