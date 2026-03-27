@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "romFile": "zelda.nes",
-  "generatedAt": "2026-03-27T18:07:49.5463033Z",
+  "generatedAt": "2026-03-27T18:35:31.5842524Z",
   "files": [
     {
       "path": "audio/sequences.json",
@@ -767,7 +767,7 @@
       "path": "graphics/sprites.png",
       "type": "png",
       "domain": "graphics",
-      "size": 7652,
+      "size": 7595,
       "metadata": {
         "tileCount": 512,
         "patternTableCount": 2,
@@ -789,7 +789,7 @@
       "path": "graphics/title-screen.png",
       "type": "png",
       "domain": "graphics",
-      "size": 7669,
+      "size": 7612,
       "metadata": {
         "tileCount": 512,
         "patternTableCount": 2,

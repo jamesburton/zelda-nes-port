@@ -71,12 +71,15 @@ public static class TileDecoder
         // Sprite pattern table = PPU PT0 ($0000-$0FFF), selected by PPUCTRL bit 3 = 0.
         // Used by sprite rendering for Link, enemies, items, text characters.
         // Assembled from 3 PRG ROM sources:
-        //   $0000-$06FF (tiles $00-$6F): CommonSpritePatterns, Bank 2 offset 0x006F, 1792 bytes
-        //   $0700-$08DF (tiles $70-$8D): DemoSpritePatterns (retained from title), Bank 1 offset 0x0DA4, 480 bytes
+        //   $0000-$06FF (tiles $00-$6F): CommonSpritePatterns, Bank 2 offset 0x007F, 1792 bytes
+        //     Note: disassembly label at 0x006F includes 16 bytes of transfer subroutine;
+        //     actual tile data begins at 0x007F (after RTS at 0x007E).
+        //   $0700-$08DF (tiles $70-$8D): DemoSpritePatterns (retained from title), Bank 1 offset 0x0DB4, 480 bytes
+        //     Same +16 offset for subroutine prefix.
         //   $08E0-$0FFF (tiles $8E-$FF): PatternBlockOWSP, Bank 3 offset 0x114B, 1824 bytes
         var spriteTiles = new byte[TilesPerTable][,];
-        ReadTileRange(rom.PrgBanks[2].Data, 0x006F, spriteTiles, 0x00, 112);  // $00-$6F
-        ReadTileRange(rom.PrgBanks[1].Data, 0x0DA4, spriteTiles, 0x70, 30);   // $70-$8D
+        ReadTileRange(rom.PrgBanks[2].Data, 0x007F, spriteTiles, 0x00, 112);  // $00-$6F
+        ReadTileRange(rom.PrgBanks[1].Data, 0x0DB4, spriteTiles, 0x70, 30);   // $70-$8D
         ReadTileRange(rom.PrgBanks[3].Data, 0x114B, spriteTiles, 0x8E, 114);  // $8E-$FF
 
         return new List<PatternTable>
