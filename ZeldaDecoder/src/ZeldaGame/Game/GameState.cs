@@ -399,8 +399,11 @@ public sealed class GameState
             }
         }
 
-        // Detect screen edge transitions
-        DetectScreenEdge();
+        // Detect screen edge transitions (overworld or dungeon room)
+        if (SceneManager?.CurrentScene == SceneType.Dungeon)
+            DetectDungeonRoomEdge();
+        else
+            DetectScreenEdge();
 
         // Detect cave/dungeon entry via collision type
         DetectCaveEntry();
@@ -414,37 +417,49 @@ public sealed class GameState
 
         if (ActiveScrollTransition.IsComplete)
         {
-            // Update position to new screen
-            int newRow = ActiveScrollTransition.NewRow;
-            int newCol = ActiveScrollTransition.NewCol;
-
-            if (SceneManager != null)
+            if (SceneManager?.CurrentScene == SceneType.Dungeon && SceneManager.ActiveDungeon != null)
             {
-                // Use SceneManager if available
-                if (SceneManager.CurrentScene == SceneType.Overworld && SceneManager.Overworld != null)
+                // Dungeon room-to-room transition completion
+                SceneManager.ActiveDungeon.MoveToRoom(ActiveScrollTransition.Direction);
+                var newRoom = SceneManager.ActiveDungeon.GetCurrentRoom();
+                if (newRoom != null && Metatiles != null)
                 {
-                    SceneManager.Overworld.MoveToScreen(newRow, newCol);
-                    CurrentScreen = SceneManager.Overworld.GetCurrentScreen();
+                    CollisionMap = CollisionMapBuilder.BuildFromRoom(newRoom, Metatiles);
+                }
+            }
+            else
+            {
+                // Overworld screen transition completion
+                int newRow = ActiveScrollTransition.NewRow;
+                int newCol = ActiveScrollTransition.NewCol;
+
+                if (SceneManager != null)
+                {
+                    if (SceneManager.CurrentScene == SceneType.Overworld && SceneManager.Overworld != null)
+                    {
+                        SceneManager.Overworld.MoveToScreen(newRow, newCol);
+                        CurrentScreen = SceneManager.Overworld.GetCurrentScreen();
+                        if (CurrentScreen != null && Metatiles != null)
+                        {
+                            CollisionMap = CollisionMapBuilder.BuildFromScreen(CurrentScreen, Metatiles);
+                        }
+                    }
+                }
+                else if (OverworldMap != null)
+                {
+                    OverworldMap.MoveToScreen(newRow, newCol);
+                    CurrentScreen = OverworldMap.GetCurrentScreen();
                     if (CurrentScreen != null && Metatiles != null)
                     {
                         CollisionMap = CollisionMapBuilder.BuildFromScreen(CurrentScreen, Metatiles);
                     }
                 }
             }
-            else if (OverworldMap != null)
-            {
-                OverworldMap.MoveToScreen(newRow, newCol);
-                CurrentScreen = OverworldMap.GetCurrentScreen();
-                if (CurrentScreen != null && Metatiles != null)
-                {
-                    CollisionMap = CollisionMapBuilder.BuildFromScreen(CurrentScreen, Metatiles);
-                }
-            }
 
             // Reposition player to opposite edge
             RepositionPlayerAfterScroll(ActiveScrollTransition.Direction);
 
-            // Spawn enemies for the new screen
+            // Spawn enemies for the new screen/room
             EnemyManager.LoadForScreen(CalculateCurrentScreenId());
 
             // Clean up transition
@@ -462,6 +477,16 @@ public sealed class GameState
 
         if (ActiveCascadeWipe.IsComplete)
         {
+            // Rebuild collision map for the new scene
+            if (SceneManager?.CurrentScene == SceneType.Dungeon && SceneManager.ActiveDungeon != null && Metatiles != null)
+            {
+                var room = SceneManager.ActiveDungeon.GetCurrentRoom();
+                if (room != null)
+                {
+                    CollisionMap = CollisionMapBuilder.BuildFromRoom(room, Metatiles);
+                }
+            }
+
             // Spawn enemies for the new screen/room
             EnemyManager.LoadForScreen(CalculateCurrentScreenId());
 
@@ -772,6 +797,61 @@ public sealed class GameState
         Mode = GameMode.ScrollTransition;
 
         // Freeze player during transition
+        Player.IsMoving = false;
+    }
+
+    /// <summary>
+    /// Test helper: invokes DetectDungeonRoomEdge for unit testing.
+    /// </summary>
+    public void InvokeDetectDungeonRoomEdge() => DetectDungeonRoomEdge();
+
+    /// <summary>
+    /// Detects if the player has reached a dungeon room edge, triggering a scroll transition
+    /// to the adjacent room. Dungeon rooms have 32px borders; player must pass through
+    /// door openings in the border to reach the actual screen edge.
+    /// </summary>
+    private void DetectDungeonRoomEdge()
+    {
+        if (SceneManager?.ActiveDungeon == null) return;
+
+        TransitionDirection? direction = null;
+
+        if (Player.X <= 0 && Player.Facing == Direction.Left)
+            direction = TransitionDirection.Left;
+        else if (Player.X >= GameAreaWidth - 16 && Player.Facing == Direction.Right)
+            direction = TransitionDirection.Right;
+        else if (Player.Y <= 0 && Player.Facing == Direction.Up)
+            direction = TransitionDirection.Up;
+        else if (Player.Y >= GameAreaHeight - 16 && Player.Facing == Direction.Down)
+            direction = TransitionDirection.Down;
+
+        if (direction == null) return;
+
+        // Check if adjacent room exists (door state checked by DungeonMap.GetAdjacentRoom)
+        var adjacent = SceneManager.ActiveDungeon.GetAdjacentRoom(direction.Value);
+        if (adjacent == null) return;
+
+        // Check door state -- locked/shutter doors block transition
+        var currentRoom = SceneManager.ActiveDungeon.GetCurrentRoom();
+        if (currentRoom?.DoorStates != null)
+        {
+            string doorState = direction.Value switch
+            {
+                TransitionDirection.Up => currentRoom.DoorStates.North,
+                TransitionDirection.Down => currentRoom.DoorStates.South,
+                TransitionDirection.Left => currentRoom.DoorStates.West,
+                TransitionDirection.Right => currentRoom.DoorStates.East,
+                _ => "Wall"
+            };
+
+            // Only Open and Bombed doors allow passage
+            if (doorState != "Open" && doorState != "Bombed") return;
+        }
+
+        // Start scroll transition for dungeon room-to-room movement
+        // Row/Col not used for dungeon transitions but needed by ScrollTransition constructor
+        ActiveScrollTransition = new ScrollTransition(direction.Value, 0, 0, 0, 0);
+        Mode = GameMode.ScrollTransition;
         Player.IsMoving = false;
     }
 

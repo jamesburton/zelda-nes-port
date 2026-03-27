@@ -125,8 +125,12 @@ public sealed class SceneManager
                 break;
 
             case SceneType.Dungeon:
-                // Dungeon rooms use their own collision layout
-                // For now, return a basic map (enhanced in Task 2)
+                if (ActiveDungeon != null)
+                {
+                    var room = ActiveDungeon.GetCurrentRoom();
+                    if (room != null)
+                        return CollisionMapBuilder.BuildFromRoom(room, metatiles);
+                }
                 break;
         }
 
