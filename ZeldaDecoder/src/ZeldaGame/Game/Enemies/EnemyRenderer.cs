@@ -117,7 +117,7 @@ public static class EnemyRenderer
     /// Animation alternates between base frame and base+4 frame.
     /// </summary>
     public static void RenderWithTileLookup(PixelBuffer buffer, List<EnemyInstance> enemies,
-        Data.TileLookup tileLookup, int spritePaletteOffset)
+        Data.TileLookup tileLookup, int spritePaletteOffset, int spriteTileOffset)
     {
         for (int i = 0; i < enemies.Count; i++)
         {
@@ -155,11 +155,11 @@ public static class EnemyRenderer
             if (enemy.HitFlashTimer > 0)
                 paletteId = 0;
 
-            // Blit 2x2 tile grid (TL, TR, BL, BR)
-            tileLookup.BlitTile(buffer, tileBase, paletteId, screenX, screenY);
-            tileLookup.BlitTile(buffer, tileBase + 1, paletteId, screenX + TileSize, screenY);
-            tileLookup.BlitTile(buffer, tileBase + 2, paletteId, screenX, screenY + TileSize);
-            tileLookup.BlitTile(buffer, tileBase + 3, paletteId, screenX + TileSize, screenY + TileSize);
+            // Blit 2x2 tile grid (TL, TR, BL, BR) — offset by spriteTileOffset since sprite tiles start after background tiles
+            tileLookup.BlitTile(buffer, tileBase + spriteTileOffset, paletteId, screenX, screenY);
+            tileLookup.BlitTile(buffer, tileBase + 1 + spriteTileOffset, paletteId, screenX + TileSize, screenY);
+            tileLookup.BlitTile(buffer, tileBase + 2 + spriteTileOffset, paletteId, screenX, screenY + TileSize);
+            tileLookup.BlitTile(buffer, tileBase + 3 + spriteTileOffset, paletteId, screenX + TileSize, screenY + TileSize);
         }
     }
 

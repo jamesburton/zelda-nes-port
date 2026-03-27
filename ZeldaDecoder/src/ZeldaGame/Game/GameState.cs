@@ -120,6 +120,9 @@ public sealed class GameState
     /// <summary>Palette index offset where sprite palettes begin (from GameDataLoader).</summary>
     public int SpritePaletteOffset { get; set; }
 
+    /// <summary>Tile index offset where sprite tiles begin (background tiles occupy 0 to SpriteTileOffset-1).</summary>
+    public int SpriteTileOffset { get; set; }
+
     /// <summary>Active save slot index (1-3) for save triggers.</summary>
     public int ActiveSaveSlot { get; set; }
 
@@ -598,13 +601,13 @@ public sealed class GameState
 
         // 3. Render enemies between background and player (use TileLookup when available)
         if (TileLookup != null)
-            EnemyRenderer.RenderWithTileLookup(buffer, EnemyManager.Enemies, TileLookup, SpritePaletteOffset);
+            EnemyRenderer.RenderWithTileLookup(buffer, EnemyManager.Enemies, TileLookup, SpritePaletteOffset, SpriteTileOffset);
         else
             EnemyRenderer.Render(buffer, EnemyManager.Enemies);
 
         // 4. Render player sprite on top of enemies (use TileLookup when available)
         if (TileLookup != null)
-            PlayerRenderer.RenderWithTileLookup(buffer, Player, TileLookup, SpritePaletteOffset);
+            PlayerRenderer.RenderWithTileLookup(buffer, Player, TileLookup, SpritePaletteOffset, SpriteTileOffset);
         else
             PlayerRenderer.Render(buffer, Player);
 

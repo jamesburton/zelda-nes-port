@@ -127,7 +127,7 @@ public sealed class PlayerRenderer
     /// Renders the player sprite using TileLookup for production rendering.
     /// Called from the main game render pipeline.
     /// </summary>
-    public void RenderWithTileLookup(PixelBuffer buffer, PlayerState player, Data.TileLookup tileLookup, int paletteId)
+    public void RenderWithTileLookup(PixelBuffer buffer, PlayerState player, Data.TileLookup tileLookup, int paletteId, int spriteTileOffset)
     {
         if (player.InvincibilityTimer > 0 && (player.InvincibilityTimer % 2) != 0)
             return;
@@ -141,10 +141,10 @@ public sealed class PlayerRenderer
         if (frame.FlipH)
         {
             // Flipped: swap left/right tiles and use flipped blit
-            var tlPixels = tileLookup.GetTilePixels(frame.TR, paletteId);
-            var trPixels = tileLookup.GetTilePixels(frame.TL, paletteId);
-            var blPixels = tileLookup.GetTilePixels(frame.BR, paletteId);
-            var brPixels = tileLookup.GetTilePixels(frame.BL, paletteId);
+            var tlPixels = tileLookup.GetTilePixels(frame.TR + spriteTileOffset, paletteId);
+            var trPixels = tileLookup.GetTilePixels(frame.TL + spriteTileOffset, paletteId);
+            var blPixels = tileLookup.GetTilePixels(frame.BR + spriteTileOffset, paletteId);
+            var brPixels = tileLookup.GetTilePixels(frame.BL + spriteTileOffset, paletteId);
 
             SpriteRenderer.BlitTileFlippedH(buffer, tlPixels, screenX, screenY);
             SpriteRenderer.BlitTileFlippedH(buffer, trPixels, screenX + TileSize, screenY);
@@ -153,10 +153,10 @@ public sealed class PlayerRenderer
         }
         else
         {
-            var tlPixels = tileLookup.GetTilePixels(frame.TL, paletteId);
-            var trPixels = tileLookup.GetTilePixels(frame.TR, paletteId);
-            var blPixels = tileLookup.GetTilePixels(frame.BL, paletteId);
-            var brPixels = tileLookup.GetTilePixels(frame.BR, paletteId);
+            var tlPixels = tileLookup.GetTilePixels(frame.TL + spriteTileOffset, paletteId);
+            var trPixels = tileLookup.GetTilePixels(frame.TR + spriteTileOffset, paletteId);
+            var blPixels = tileLookup.GetTilePixels(frame.BL + spriteTileOffset, paletteId);
+            var brPixels = tileLookup.GetTilePixels(frame.BR + spriteTileOffset, paletteId);
 
             SpriteRenderer.BlitTile(buffer, tlPixels, screenX, screenY);
             SpriteRenderer.BlitTile(buffer, trPixels, screenX + TileSize, screenY);
@@ -167,11 +167,11 @@ public sealed class PlayerRenderer
         // Render sword during attack
         if (player.IsAttacking)
         {
-            RenderSword(buffer, player, tileLookup, paletteId, screenX, screenY);
+            RenderSword(buffer, player, tileLookup, paletteId, spriteTileOffset, screenX, screenY);
         }
     }
 
-    private void RenderSword(PixelBuffer buffer, PlayerState player, Data.TileLookup tileLookup, int paletteId, int screenX, int screenY)
+    private void RenderSword(PixelBuffer buffer, PlayerState player, Data.TileLookup tileLookup, int paletteId, int spriteTileOffset, int screenX, int screenY)
     {
         // Sword extends one tile (16px) in the facing direction
         int swordX = screenX, swordY = screenY;
@@ -186,10 +186,10 @@ public sealed class PlayerRenderer
         // Sword tile IDs (placeholder -- actual IDs depend on sprite sheet layout)
         // Use tile IDs 36-39 for sword sprites (TL, TR, BL, BR)
         const int swordTileBase = 36;
-        var stl = tileLookup.GetTilePixels(swordTileBase, paletteId);
-        var str = tileLookup.GetTilePixels(swordTileBase + 1, paletteId);
-        var sbl = tileLookup.GetTilePixels(swordTileBase + 2, paletteId);
-        var sbr = tileLookup.GetTilePixels(swordTileBase + 3, paletteId);
+        var stl = tileLookup.GetTilePixels(swordTileBase + spriteTileOffset, paletteId);
+        var str = tileLookup.GetTilePixels(swordTileBase + 1 + spriteTileOffset, paletteId);
+        var sbl = tileLookup.GetTilePixels(swordTileBase + 2 + spriteTileOffset, paletteId);
+        var sbr = tileLookup.GetTilePixels(swordTileBase + 3 + spriteTileOffset, paletteId);
 
         SpriteRenderer.BlitTile(buffer, stl, swordX, swordY);
         SpriteRenderer.BlitTile(buffer, str, swordX + TileSize, swordY);
