@@ -138,6 +138,9 @@ public sealed class GameState
     /// <summary>Death animation frame counter.</summary>
     private int _deathAnimationFrame;
 
+    /// <summary>Screen-to-cave lookup built from decoded cave data.</summary>
+    private Dictionary<int, CaveFileEntry>? _cavesByScreen;
+
     // Screen edge detection constants (game area: 256x176)
     private const int GameAreaWidth = 256;
     private const int GameAreaHeight = 176;
@@ -369,6 +372,12 @@ public sealed class GameState
         // Check enemy contact damage
         EnemyContactDamage.CheckContactDamage(Player, EnemyManager.Enemies, CollisionMap);
 
+        // Update enemy AI and movement
+        EnemyManager.UpdateAll(Player, CollisionMap);
+
+        // Remove dead enemies and trigger drops
+        EnemyManager.CleanupDead();
+
         // Update enemy visual timers
         EnemyRenderer.UpdateTimers(EnemyManager.Enemies);
 
@@ -435,6 +444,9 @@ public sealed class GameState
             // Reposition player to opposite edge
             RepositionPlayerAfterScroll(ActiveScrollTransition.Direction);
 
+            // Spawn enemies for the new screen
+            EnemyManager.LoadForScreen(CalculateCurrentScreenId());
+
             // Clean up transition
             OldScreen = null;
             ActiveScrollTransition = null;
@@ -450,6 +462,9 @@ public sealed class GameState
 
         if (ActiveCascadeWipe.IsComplete)
         {
+            // Spawn enemies for the new screen/room
+            EnemyManager.LoadForScreen(CalculateCurrentScreenId());
+
             ActiveCascadeWipe = null;
             Mode = GameMode.Playing;
         }
@@ -758,8 +773,39 @@ public sealed class GameState
     }
 
     /// <summary>
+    /// Sets cave data from decoded caves.json, building screen-to-cave lookup.
+    /// </summary>
+    public void SetCaveData(CaveFileEntry[] caves)
+    {
+        _cavesByScreen = new Dictionary<int, CaveFileEntry>();
+        foreach (var cave in caves)
+        {
+            // Use first cave entry per screen (avoid duplicates)
+            _cavesByScreen.TryAdd(cave.ScreenId, cave);
+        }
+    }
+
+    /// <summary>
+    /// Looks up cave data for a given overworld screen ID.
+    /// Returns null if no cave is mapped to this screen.
+    /// </summary>
+    public CaveFileEntry? LookupCaveForScreen(int screenId)
+    {
+        if (_cavesByScreen == null)
+            return null;
+        _cavesByScreen.TryGetValue(screenId, out var entry);
+        return entry;
+    }
+
+    /// <summary>
+    /// Test helper: invokes DetectCaveEntry for unit testing.
+    /// </summary>
+    public void InvokeDetectCaveEntry() => DetectCaveEntry();
+
+    /// <summary>
     /// Detects if the player is standing on a cave/stairs collision tile.
     /// Triggers cascade wipe for cave/dungeon entry.
+    /// Uses data-driven cave lookup instead of hardcoded IDs.
     /// </summary>
     private void DetectCaveEntry()
     {
@@ -776,6 +822,18 @@ public sealed class GameState
 
         if ((tileType == CollisionType.Cave || tileType == CollisionType.Stairs) && Player.Facing == Direction.Up)
         {
+            // Look up cave data for the current screen
+            var map = SceneManager?.Overworld ?? OverworldMap;
+            int screenId = (map?.CurrentRow ?? 0) * 16 + (map?.CurrentCol ?? 0);
+            var caveEntry = LookupCaveForScreen(screenId);
+
+            if (caveEntry == null)
+            {
+                // No cave data for this screen -- skip (defensive)
+                System.Console.Error.WriteLine($"DetectCaveEntry: No cave data for screen {screenId}");
+                return;
+            }
+
             // SFX: stairs/cave entry
             AudioManager.Instance?.PlaySfx(SfxId.Stairs);
 
@@ -786,13 +844,14 @@ public sealed class GameState
                 // Load target scene when wipe out completes
                 if (SceneManager != null)
                 {
-                    if (tileType == CollisionType.Stairs)
+                    if (caveEntry.CaveType == "DungeonEntrance")
                     {
-                        SceneManager.EnterDungeon(1); // Dungeon number determined by cave data
+                        int dungeonNum = caveEntry.GetDungeonNumber();
+                        SceneManager.EnterDungeon(dungeonNum > 0 ? dungeonNum : 1);
                     }
                     else
                     {
-                        SceneManager.EnterCave(0); // Cave ID determined by cave data
+                        SceneManager.EnterCave(caveEntry.CaveId);
                     }
                 }
             };
@@ -931,8 +990,13 @@ public sealed class GameState
     /// </summary>
     public int CalculateCurrentScreenId()
     {
-        // Stub - to be implemented
-        return -1;
+        if (SceneManager?.CurrentScene == SceneType.Dungeon && SceneManager.ActiveDungeon != null)
+        {
+            var room = SceneManager.ActiveDungeon.GetCurrentRoom();
+            return room?.Position ?? 0;
+        }
+        var map = SceneManager?.Overworld ?? OverworldMap;
+        return (map?.CurrentRow ?? 0) * 16 + (map?.CurrentCol ?? 0);
     }
 
     /// <summary>
