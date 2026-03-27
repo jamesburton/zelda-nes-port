@@ -45,6 +45,8 @@ public static class OverworldMapExporter
                 col = screen.Col,
                 columnIds = screen.ColumnIds,
                 metatiles = metatileGrid,
+                outerPalette = screen.OuterPalette,
+                innerPalette = screen.InnerPalette,
                 _rom = new
                 {
                     offset = screen.RomOffset,

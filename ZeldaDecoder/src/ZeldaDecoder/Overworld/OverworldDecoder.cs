@@ -41,6 +41,12 @@ public static class OverworldDecoder
     private const int RoomLayoutOffset = 0x1408;       // Bank 5, CPU $9408
     private const int ColumnDirectoryOffset = 0x1D0F;  // Bank 6, 16 × 2-byte LE pointers
 
+    // LevelBlockOW attribute tables: Bank 6, 6 × 128 bytes
+    // AttrsA bits 0-1 = outer (border) palette selector
+    // AttrsB bits 0-1 = inner (walkable) palette selector
+    private const int LevelBlockAttrsOffset = 0x03F0;  // Bank 6, AttrsA starts here
+    private const int AttrsASize = 128;                 // AttrsB follows at +128
+
     public static OverworldMap DecodeOverworld(RomData rom)
     {
         var bank5 = rom.PrgBanks[5].Data;
@@ -113,13 +119,19 @@ public static class OverworldDecoder
                 }
             }
 
+            // Read per-room palette selectors from LevelBlockAttrs
+            int outerPal = bank6[LevelBlockAttrsOffset + screenId] & 0x03;
+            int innerPal = bank6[LevelBlockAttrsOffset + AttrsASize + screenId] & 0x03;
+
             screens[screenId] = new ScreenLayout
             {
                 ScreenId = screenId,
                 ColumnIds = columnIds,
                 ResolvedMetatiles = metatiles,
                 RomOffset = rom.PrgBanks[5].RomOffset + screenDataOffset,
-                RawBytes = rawBytes
+                RawBytes = rawBytes,
+                OuterPalette = outerPal,
+                InnerPalette = innerPal
             };
         }
 

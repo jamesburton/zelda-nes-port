@@ -232,6 +232,8 @@
           9
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87064,
         "rawBytes": "A8B9D5A5A8B1029D0203E8E607C60460"
@@ -469,6 +471,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87080,
         "rawBytes": "00000000000000500101810101010101"
@@ -706,6 +710,8 @@
           50
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87096,
         "rawBytes": "01F1C8A0A1A00638A1D2A5A4A2A3F0A6"
@@ -943,6 +949,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87112,
         "rawBytes": "010101500101810101A7A9C8C7A00606"
@@ -1180,6 +1188,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 87128,
         "rawBytes": "A1A5A4A8F0A601810101500000000000"
@@ -1417,6 +1427,8 @@
           50
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 87144,
         "rawBytes": "00E60606A1A0E7E6A1849002100202A8"
@@ -1654,6 +1666,8 @@
           50
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 87160,
         "rawBytes": "A9A8A90305E42402020305222402A8A6"
@@ -1891,6 +1905,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 87176,
         "rawBytes": "A7A6A7F1A9A8A9A2A3A8A6A7A6A7A601"
@@ -2128,6 +2144,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 87192,
         "rawBytes": "010101015001A7F1F0A68101A7A60101"
@@ -2365,6 +2383,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87208,
         "rawBytes": "A7A9A8A9713233023402340234A8F000"
@@ -2602,6 +2622,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87224,
         "rawBytes": "00A9105354B155B25454545602B5A800"
@@ -2839,6 +2861,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87240,
         "rawBytes": "00F1A9B702B7676870B702B7A5A4A800"
@@ -3076,6 +3100,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87256,
         "rawBytes": "000000000050A7A91002A2A3F0F1A902"
@@ -3313,6 +3339,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87272,
         "rawBytes": "0202A8F0F1A9A5A402D2C8C7A038E700"
@@ -3550,6 +3578,8 @@
           5
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87288,
         "rawBytes": "80808080809680808080131313131313"
@@ -3787,6 +3817,8 @@
           5
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87304,
         "rawBytes": "1300020267700267D770026770020013"
@@ -4024,6 +4056,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87320,
         "rawBytes": "00F1A902330232B634D20264F2F30264"
@@ -4261,6 +4295,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87336,
         "rawBytes": "6602E5D8660202B6710232023302A800"
@@ -4498,6 +4534,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87352,
         "rawBytes": "00E6068306A18490D264F2F364F2F364"
@@ -4735,6 +4773,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87368,
         "rawBytes": "6602D2C8C7A0060606068306A1849002"
@@ -4972,6 +5012,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87384,
         "rawBytes": "02A2A3B70202B70202B7B502D2B7C8A0"
@@ -5209,6 +5251,8 @@
           51
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87400,
         "rawBytes": "06E7E63806E7E6A1A2A3A8A9D2B5A8A9"
@@ -5446,6 +5490,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87416,
         "rawBytes": "A8A9A2A3A8A9D202A006A1A6A7F1A902"
@@ -5683,6 +5729,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87432,
         "rawBytes": "A5A4C8A08306B4B0B0B0B07373737373"
@@ -5920,6 +5968,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87448,
         "rawBytes": "737373737373737372727272D4727272"
@@ -6157,6 +6207,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87464,
         "rawBytes": "72727272D47272727272727272727272"
@@ -6394,6 +6446,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87480,
         "rawBytes": "727272727272C1060606060606830601"
@@ -6631,6 +6685,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87496,
         "rawBytes": "01A7A932023302113202320271A8A601"
@@ -6868,6 +6924,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87512,
         "rawBytes": "A7A902B502B602B702B702B702B70202"
@@ -7105,6 +7163,8 @@
           6
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87528,
         "rawBytes": "0202B571A800E60404D6979151B85151"
@@ -7342,6 +7402,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87544,
         "rawBytes": "5151515151B8510101900202D2020202"
@@ -7579,6 +7641,8 @@
           5
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87560,
         "rawBytes": "02026466E5D86566E5F364F2F3020013"
@@ -7816,6 +7880,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87576,
         "rawBytes": "0000E282070788070782070782070202"
@@ -8053,6 +8119,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87592,
         "rawBytes": "02020782070782070788070782071515"
@@ -8290,6 +8358,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87608,
         "rawBytes": "000002B7B7B767D7F570B7B7B7020000"
@@ -8527,6 +8597,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87624,
         "rawBytes": "00A902713234B5A80000A90202B50202"
@@ -8764,6 +8836,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87640,
         "rawBytes": "0202B7A8A9B7A2A3B702B6B7A2A3B702"
@@ -9001,6 +9075,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87656,
         "rawBytes": "0202B7B6B5B7A2A3B70210B702B6A800"
@@ -9238,6 +9314,8 @@
           5
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87672,
         "rawBytes": "00A907D302A8F0F1A939915197915197"
@@ -9475,6 +9553,8 @@
           6
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87688,
         "rawBytes": "91519791519713C35858589151978547"
@@ -9712,6 +9792,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87704,
         "rawBytes": "61616161616160767617172617312817"
@@ -9949,6 +10031,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87720,
         "rawBytes": "F9F9F9F9F9F9F9F9F9F9F9F9F9F9F9F9"
@@ -10186,6 +10270,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87736,
         "rawBytes": "F9F9C4C4C4C4C4C4C4C4C4C4C4C4C4F9"
@@ -10423,6 +10509,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87752,
         "rawBytes": "F9C4C4C4C4C4C4C4C4C4C4C4C4C4F9F9"
@@ -10660,6 +10748,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87768,
         "rawBytes": "020202B60203052121E42402A0060606"
@@ -10897,6 +10987,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87784,
         "rawBytes": "060683A102D2A2181835363636363636"
@@ -11134,6 +11226,8 @@
           5
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87800,
         "rawBytes": "363652525252525286E1131313131313"
@@ -11371,6 +11465,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 87816,
         "rawBytes": "00026770026787700267700202000000"
@@ -11608,6 +11704,8 @@
           27
         ]
       ],
+      "outerPalette": 0,
+      "innerPalette": 0,
       "_rom": {
         "offset": 87832,
         "rawBytes": "0000189418189418189418189418A302"
@@ -11845,6 +11943,8 @@
           25
         ]
       ],
+      "outerPalette": 0,
+      "innerPalette": 0,
       "_rom": {
         "offset": 87848,
         "rawBytes": "02A21894181894181894181894181616"
@@ -12082,6 +12182,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 0,
       "_rom": {
         "offset": 87864,
         "rawBytes": "F0F1A9C8C7A00683A1A5A4C8C7A60101"
@@ -12319,6 +12421,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87880,
         "rawBytes": "01A702B702B7B6B702B7D2B702B60000"
@@ -12556,6 +12660,8 @@
           5
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87896,
         "rawBytes": "00A9B702B702B7020739474747479178"
@@ -12793,6 +12899,8 @@
           5
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87912,
         "rawBytes": "78787878B85197915151519791515197"
@@ -13030,6 +13138,8 @@
           5
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87928,
         "rawBytes": "91975858915197919713131313131313"
@@ -13267,6 +13377,8 @@
           11
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87944,
         "rawBytes": "13000264F2F3646566E5D86602020112"
@@ -13504,6 +13616,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 87960,
         "rawBytes": "12121212121244181817281725171715"
@@ -13741,6 +13855,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87976,
         "rawBytes": "00A90277025354D1D15456027702A800"
@@ -13978,6 +14094,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 87992,
         "rawBytes": "0000C6C6C6C6C6C5C5C6C6C6C6C6C6F9"
@@ -14215,6 +14333,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88008,
         "rawBytes": "F9C6C6C6C6C6C6C6C6C6C6C6C5C50000"
@@ -14452,6 +14572,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88024,
         "rawBytes": "15762676267649181849762676257615"
@@ -14689,6 +14811,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88040,
         "rawBytes": "0000D508080808080835363636363636"
@@ -14926,6 +15050,8 @@
           5
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88056,
         "rawBytes": "363636363652D05286E1131313131313"
@@ -15163,6 +15289,8 @@
           27
         ]
       ],
+      "outerPalette": 0,
+      "innerPalette": 0,
       "_rom": {
         "offset": 88072,
         "rawBytes": "0000D59308089308089308089308B502"
@@ -15400,6 +15528,8 @@
           25
         ]
       ],
+      "outerPalette": 0,
+      "innerPalette": 0,
       "_rom": {
         "offset": 88088,
         "rawBytes": "02020893080893080893080893081515"
@@ -15637,6 +15767,8 @@
           5
         ]
       ],
+      "outerPalette": 0,
+      "innerPalette": 0,
       "_rom": {
         "offset": 88104,
         "rawBytes": "00A90277107702071845131313131313"
@@ -15874,6 +16006,8 @@
           5
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88120,
         "rawBytes": "1300020267700267D770026770020013"
@@ -16111,6 +16245,8 @@
           14
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 0,
       "_rom": {
         "offset": 88136,
         "rawBytes": "131313131313439252F7626262626262"
@@ -16348,6 +16484,8 @@
           14
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88152,
         "rawBytes": "6262626262626262626262F762626262"
@@ -16585,6 +16723,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88168,
         "rawBytes": "62626248484841181817171717141515"
@@ -16822,6 +16962,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88184,
         "rawBytes": "15151775171616181816161616161616"
@@ -17059,6 +17201,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88200,
         "rawBytes": "F0F1A9A2A37702080802771002A8F0F1"
@@ -17296,6 +17440,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88216,
         "rawBytes": "16762776767626762576151418181515"
@@ -17533,6 +17679,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88232,
         "rawBytes": "00F1A2A3A2A3A0830606A1A2A3A601A7"
@@ -17770,6 +17918,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88248,
         "rawBytes": "16232518252326232325232618312316"
@@ -18007,6 +18157,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88264,
         "rawBytes": "16281717174917171717491717172815"
@@ -18244,6 +18396,8 @@
           5
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88280,
         "rawBytes": "0000E6A1A21818181845121312131313"
@@ -18481,6 +18635,8 @@
           27
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88296,
         "rawBytes": "00000404040404040404040404048300"
@@ -18718,6 +18874,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88312,
         "rawBytes": "15281725172517251731767616161616"
@@ -18955,6 +19113,8 @@
           14
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88328,
         "rawBytes": "16161717305757747457575757573030"
@@ -19192,6 +19352,8 @@
           25
         ]
       ],
+      "outerPalette": 0,
+      "innerPalette": 0,
       "_rom": {
         "offset": 88344,
         "rawBytes": "30301717767631181876277617762816"
@@ -19429,6 +19591,8 @@
           26
         ]
       ],
+      "outerPalette": 0,
+      "innerPalette": 0,
       "_rom": {
         "offset": 88360,
         "rawBytes": "16161776762617232346524848523737"
@@ -19666,6 +19830,8 @@
           26
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88376,
         "rawBytes": "3737525286131392D052365236523737"
@@ -19903,6 +20069,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88392,
         "rawBytes": "37373748484841232317311725251717"
@@ -20140,6 +20308,8 @@
           14
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88408,
         "rawBytes": "17171727172717261726172717261726"
@@ -20377,6 +20547,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88424,
         "rawBytes": "26172676277626181826762676277616"
@@ -20614,6 +20786,8 @@
           6
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88440,
         "rawBytes": "16161616161616181863424242424242"
@@ -20851,6 +21025,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88456,
         "rawBytes": "42424261616160767676761717257617"
@@ -21088,6 +21264,8 @@
           14
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88472,
         "rawBytes": "17183118181825182518261718231730"
@@ -21325,6 +21503,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88488,
         "rawBytes": "30303030572929292929292976161616"
@@ -21562,6 +21742,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88504,
         "rawBytes": "16161618161616161616161618161616"
@@ -21799,6 +21981,8 @@
           27
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88520,
         "rawBytes": "F1A9020277A2A310A8F0F1A97702A800"
@@ -22036,6 +22220,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88536,
         "rawBytes": "15152323232323232323232323232816"
@@ -22273,6 +22459,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88552,
         "rawBytes": "16161616161616161616181816161616"
@@ -22510,6 +22698,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88568,
         "rawBytes": "16161616161918761419191919192828"
@@ -22747,6 +22937,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88584,
         "rawBytes": "28281726232331181818261827182816"
@@ -22984,6 +23176,8 @@
           27
         ]
       ],
+      "outerPalette": 0,
+      "innerPalette": 0,
       "_rom": {
         "offset": 88600,
         "rawBytes": "F0F1A90808A47710A50808A4A508A402"
@@ -23221,6 +23415,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88616,
         "rawBytes": "02A508E318121208080833083208A402"
@@ -23458,6 +23654,8 @@
           50
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88632,
         "rawBytes": "0202023333333310323232E80707A8F0"
@@ -23695,6 +23893,8 @@
           50
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88648,
         "rawBytes": "F1A90233023302D307A8A9023302A8F0"
@@ -23932,6 +24132,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88664,
         "rawBytes": "F1A93118261827181826182718261816"
@@ -24169,6 +24371,8 @@
           14
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88680,
         "rawBytes": "16282517172617232340484848484848"
@@ -24406,6 +24610,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88696,
         "rawBytes": "48484848484841232323231731172317"
@@ -24643,6 +24849,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88712,
         "rawBytes": "17232523232325233123267618762816"
@@ -24880,6 +25088,8 @@
           14
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88728,
         "rawBytes": "16161616191428171717171723303030"
@@ -25117,6 +25327,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88744,
         "rawBytes": "30301723292929292929142919161616"
@@ -25354,6 +25566,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88760,
         "rawBytes": "16281726262617272717252525251717"
@@ -25591,6 +25805,8 @@
           5
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88776,
         "rawBytes": "A3020210A21818181845131313131313"
@@ -25828,6 +26044,8 @@
           27
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88792,
         "rawBytes": "00A7F1A90264F2F364F2F31002020202"
@@ -26065,6 +26283,8 @@
           27
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88808,
         "rawBytes": "020202A5A4D2020202A50808A4A8F0F1"
@@ -26302,6 +26522,8 @@
           14
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88824,
         "rawBytes": "1616F4F4F4F474743030303030303030"
@@ -26539,6 +26761,8 @@
           25
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88840,
         "rawBytes": "30303030303030232323272317232816"
@@ -26776,6 +27000,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88856,
         "rawBytes": "F1A90202B702B767F570B702B702A800"
@@ -27013,6 +27239,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88872,
         "rawBytes": "00A910C0E31313A33302320233020202"
@@ -27250,6 +27478,8 @@
           50
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88888,
         "rawBytes": "020234020234D202330232A50808F0A6"
@@ -27487,6 +27717,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88904,
         "rawBytes": "01A784901002A50808A0060606060101"
@@ -27724,6 +27956,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88920,
         "rawBytes": "A7F12523312326232326232623262317"
@@ -27961,6 +28195,8 @@
           27
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88936,
         "rawBytes": "A3C8C7A0E7E6A2A371323402A8A60101"
@@ -28198,6 +28434,8 @@
           6
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 3,
       "_rom": {
         "offset": 88952,
         "rawBytes": "01A7A601A7F1A9394785475858584747"
@@ -28435,6 +28673,8 @@
           6
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88968,
         "rawBytes": "47474747474785474747474747474747"
@@ -28672,6 +28912,8 @@
           6
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 88984,
         "rawBytes": "47479151979151515197915197919791"
@@ -28909,6 +29151,8 @@
           5
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 89000,
         "rawBytes": "9791515197585858F6E0131313131313"
@@ -29146,6 +29390,8 @@
           27
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 89016,
         "rawBytes": "00009595959595C2C295959595950000"
@@ -29383,6 +29629,8 @@
           27
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 89032,
         "rawBytes": "0000959595F895C2F89595F895950000"
@@ -29620,6 +29868,8 @@
           27
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 89048,
         "rawBytes": "00A96466025354D1545456026466A800"
@@ -29857,6 +30107,8 @@
           27
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 89064,
         "rawBytes": "DB5B5BDB5B1B0E1A5BDB4E4E4E0E1A1B"
@@ -30094,6 +30346,8 @@
           25
         ]
       ],
+      "outerPalette": 2,
+      "innerPalette": 2,
       "_rom": {
         "offset": 89080,
         "rawBytes": "DB4E321B344E1A1BDB5B1B4E4E4EDB0E"
@@ -30331,6 +30585,8 @@
           27
         ]
       ],
+      "outerPalette": 3,
+      "innerPalette": 3,
       "_rom": {
         "offset": 89096,
         "rawBytes": "325B1B4E1A1BDB5B1B4E4E1A1BDBCE4E"

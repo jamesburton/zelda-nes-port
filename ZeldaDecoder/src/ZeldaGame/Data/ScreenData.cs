@@ -37,6 +37,14 @@ public sealed class ScreenEntry
     [JsonPropertyName("metatiles")]
     public int[][] Metatiles { get; set; } = Array.Empty<int[]>();
 
+    /// <summary>BG sub-palette for outer/border squares (0-3). From LevelBlockAttrsA.</summary>
+    [JsonPropertyName("outerPalette")]
+    public int OuterPalette { get; set; }
+
+    /// <summary>BG sub-palette for inner/walkable squares (0-3). From LevelBlockAttrsB.</summary>
+    [JsonPropertyName("innerPalette")]
+    public int InnerPalette { get; set; }
+
     /// <summary>
     /// Gets the metatile ID at (col, row) in the grid.
     /// </summary>

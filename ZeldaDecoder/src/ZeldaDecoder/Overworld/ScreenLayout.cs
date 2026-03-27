@@ -25,4 +25,10 @@ public class ScreenLayout
 
     /// <summary>Raw bytes of this screen's column ID data.</summary>
     public required byte[] RawBytes { get; init; }
+
+    /// <summary>BG sub-palette index for outer/border squares (0-3). From LevelBlockAttrsA bits 0-1.</summary>
+    public int OuterPalette { get; init; }
+
+    /// <summary>BG sub-palette index for inner/walkable squares (0-3). From LevelBlockAttrsB bits 0-1.</summary>
+    public int InnerPalette { get; init; }
 }

@@ -39,7 +39,9 @@ public static class ScreenRenderer
 
                 int baseX = col * MetatileSize;
                 int baseY = HudHeight + row * MetatileSize;
-                int paletteId = def.PaletteIndex;
+                // Use per-room palette: inner palette for most squares.
+                // TODO: implement outer vs inner assignment per-square type
+                int paletteId = screen.InnerPalette;
 
                 // Blit 4 constituent 8x8 tiles
                 // TopLeft: (baseX, baseY)
