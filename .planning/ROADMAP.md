@@ -153,6 +153,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 | 3. Game Content (initial) | 4/6 | Code written, unverified | 2026-03-26 |
 | 4. Audio/Save (initial) | 3/3 | Code written, unverified | 2026-03-26 |
 | 5. Graphics Fix-up | 2/2 | Complete   | 2026-03-26 |
-| 6. Playable Overworld/Dungeons | 0/3 | Planned | — |
+| 6. Playable Overworld/Dungeons | 2/3 | In Progress|  |
 | 7. Combat/Weapons/Bosses | 0/? | Not started | — |
 | 8. Progression/Audio/Save/E2E | 0/? | Not started | — |

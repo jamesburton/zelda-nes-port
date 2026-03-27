@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Phase 6 context gathered
-last_updated: "2026-03-26T21:40:47.744Z"
-last_activity: 2026-03-26 — Status revised after playability assessment
+status: executing
+stopped_at: Completed 06-01-PLAN.md
+last_updated: "2026-03-27T01:43:16Z"
+last_activity: 2026-03-27 — Completed 06-01 collision and cave entry plan
 progress:
   total_phases: 8
   completed_phases: 5
-  total_plans: 19
-  completed_plans: 19
-  percent: 18
+  total_plans: 22
+  completed_plans: 20
+  percent: 25
 ---
 
 # Project State
@@ -25,19 +25,19 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 
 ## Current Position
 
-Phase: Phases 2-4 need rework/verification
-Plan: Pending gap assessment
-Status: Underway — code exists but is not verified playable
-Last activity: 2026-03-26 — Status revised after playability assessment
+Phase: 06-playable-overworld-and-dungeons
+Plan: 3 of 3 in phase
+Status: Executing phase 6 plans
+Last activity: 2026-03-27 — Completed 06-02 enemy spawn wiring and sprite rendering
 
-Progress: [█░░░░░░░░░] ~18% (decoder done, game needs major work)
+Progress: [███░░░░░░░] ~30% (enemies wired, sprites rendering)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 17
+- Total plans completed: 18
 - Average duration: 15 min
-- Total execution time: 4.2 hours
+- Total execution time: 4.5 hours
 
 **By Phase:**
 
@@ -62,6 +62,7 @@ Progress: [█░░░░░░░░░] ~18% (decoder done, game needs major 
 | Phase 04 P03 | 10 | 2 tasks | 14 files |
 | Phase 05 P01 | 3 | 2 tasks | 3 files |
 | Phase 05 P02 | 5 | 2 tasks | 5 files |
+| Phase 06 P01 | 16 | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -148,6 +149,14 @@ Recent decisions affecting current work:
 - [Phase 05]: SceneManager-first with ScreenRenderer fallback for backwards compatibility
 - [Phase 05]: SpritePaletteOffset as property on GameState set from GameDataLoader
 - [Phase 05]: Simple colored square for equipped B-item indicator (full sprites Phase 7)
+- [Phase 06]: 8x8 hitbox at offset (X+4, Y+8) for NES-accurate bottom-center collision
+- [Phase 06]: CaveFileEntry schema updated to match actual caves.json (caveType, contents, romOffset)
+- [Phase 06]: Dungeon number from contents string parsing ("Dungeon N entrance")
+- [Phase 06]: First cave per screen wins in lookup dictionary (TryAdd for dedup)
+- [Phase 06]: Enemy sprite tile IDs use estimated NES offsets starting at tile 36, TODO for decoder refinement
+- [Phase 06]: Blue enemy variants use spritePaletteOffset + 1 for alternate palette
+- [Phase 06]: Hit flash uses palette 0 with blink-on-odd-frames effect
+- [Phase 06]: CalculateCurrentScreenId: overworld=row*16+col, dungeon=room.Position
 
 ### Pending Todos
 
@@ -159,6 +168,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T21:40:47.739Z
-Stopped at: Phase 6 context gathered
-Resume file: .planning/phases/06-playable-overworld-and-dungeons/06-CONTEXT.md
+Last session: 2026-03-27T01:43:16Z
+Stopped at: Completed 06-01-PLAN.md
+Resume file: .planning/phases/06-playable-overworld-and-dungeons/06-01-SUMMARY.md
