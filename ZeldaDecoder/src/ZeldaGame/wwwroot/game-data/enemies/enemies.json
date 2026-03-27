@@ -1,464 +1,3129 @@
 {
-  "types": [
+  "screens": [
     {
-      "typeId": 1,
-      "name": "Octorok",
-      "health": 133,
-      "damage": 1,
-      "speed": 96,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77461,
-      "rawBytes": "hQFg"
+      "screenId": 0,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 2,
-      "name": "Octorok",
-      "health": 1,
-      "damage": 96,
-      "speed": 181,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77462,
-      "rawBytes": "AWC1"
+      "screenId": 1,
+      "enemies": [
+        {
+          "typeId": "BlueLynel",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        }
+      ]
     },
     {
-      "typeId": 3,
-      "name": "Moblin",
-      "health": 96,
-      "damage": 181,
-      "speed": 132,
-      "behaviorCategory": "Shooter",
-      "romOffset": 77463,
-      "rawBytes": "YLWE"
+      "screenId": 2,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 4,
-      "name": "Moblin",
-      "health": 181,
-      "damage": 132,
-      "speed": 24,
-      "behaviorCategory": "Shooter",
-      "romOffset": 77464,
-      "rawBytes": "tYQY"
+      "screenId": 3,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 5,
-      "name": "Darknut",
-      "health": 132,
-      "damage": 24,
-      "speed": 125,
-      "behaviorCategory": "Chaser",
-      "romOffset": 77465,
-      "rawBytes": "hBh9"
+      "screenId": 4,
+      "enemies": [
+        {
+          "typeId": "BlueMoblin",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 3
+        },
+        {
+          "typeId": "RedMoblin",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 4
+        }
+      ]
     },
     {
-      "typeId": 6,
-      "name": "Darknut",
-      "health": 24,
-      "damage": 125,
-      "speed": 120,
-      "behaviorCategory": "Chaser",
-      "romOffset": 77466,
-      "rawBytes": "GH14"
+      "screenId": 5,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
     },
     {
-      "typeId": 7,
-      "name": "Tektite",
-      "health": 125,
-      "damage": 120,
-      "speed": 4,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77467,
-      "rawBytes": "fXgE"
+      "screenId": 6,
+      "enemies": [
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        }
+      ]
     },
     {
-      "typeId": 8,
-      "name": "Tektite",
-      "health": 120,
-      "damage": 4,
-      "speed": 133,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77468,
-      "rawBytes": "eASF"
+      "screenId": 7,
+      "enemies": [
+        {
+          "typeId": "RedMoblin",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 4
+        },
+        {
+          "typeId": "RedMoblin",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 4
+        },
+        {
+          "typeId": "RedMoblin",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 4
+        }
+      ]
     },
     {
-      "typeId": 9,
-      "name": "Leever",
-      "health": 4,
-      "damage": 133,
-      "speed": 1,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77469,
-      "rawBytes": "BIUB"
+      "screenId": 8,
+      "enemies": [
+        {
+          "typeId": "RedTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        }
+      ]
     },
     {
-      "typeId": 10,
-      "name": "Leever",
-      "health": 133,
-      "damage": 1,
-      "speed": 96,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77470,
-      "rawBytes": "hQFg"
+      "screenId": 9,
+      "enemies": [
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        }
+      ]
     },
     {
-      "typeId": 11,
-      "name": "Zora",
-      "health": 1,
-      "damage": 96,
-      "speed": 6,
-      "behaviorCategory": "Shooter",
-      "romOffset": 77471,
-      "rawBytes": "AWAG"
+      "screenId": 10,
+      "enemies": [
+        {
+          "typeId": "RedLynel",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 15
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        }
+      ]
     },
     {
-      "typeId": 12,
-      "name": "Peahat",
-      "health": 96,
-      "damage": 6,
-      "speed": 8,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77472,
-      "rawBytes": "YAYI"
+      "screenId": 11,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 13,
-      "name": "Ghini",
-      "health": 6,
-      "damage": 8,
-      "speed": 7,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77473,
-      "rawBytes": "BggH"
+      "screenId": 12,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 14,
-      "name": "Lynel",
-      "health": 8,
-      "damage": 7,
-      "speed": 9,
-      "behaviorCategory": "Chaser",
-      "romOffset": 77474,
-      "rawBytes": "CAcJ"
+      "screenId": 13,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
     },
     {
-      "typeId": 15,
-      "name": "Lynel",
-      "health": 7,
-      "damage": 9,
-      "speed": 3,
-      "behaviorCategory": "Chaser",
-      "romOffset": 77475,
-      "rawBytes": "BwkA"
+      "screenId": 14,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 16,
-      "name": "Armos",
-      "health": 9,
-      "damage": 2,
-      "speed": 1,
-      "behaviorCategory": "Stationary",
-      "romOffset": 77476,
-      "rawBytes": "CQAA"
+      "screenId": 15,
+      "enemies": [
+        {
+          "typeId": "Armos",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 16
+        },
+        {
+          "typeId": "Armos",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 16
+        },
+        {
+          "typeId": "Armos",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 16
+        }
+      ]
     },
     {
-      "typeId": 17,
-      "name": "Rock",
-      "health": 0,
-      "damage": 0,
-      "speed": 1,
-      "behaviorCategory": "Stationary",
-      "romOffset": 77477,
-      "rawBytes": "AAAB"
+      "screenId": 16,
+      "enemies": [
+        {
+          "typeId": "RedLynel",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 15
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "RedLynel",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 15
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "RedLynel",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 15
+        }
+      ]
     },
     {
-      "typeId": 18,
-      "name": "Gel",
-      "health": 1,
-      "damage": 1,
-      "speed": 1,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77478,
-      "rawBytes": "AAEB"
+      "screenId": 17,
+      "enemies": [
+        {
+          "typeId": "BlueLeever",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        }
+      ]
     },
     {
-      "typeId": 19,
-      "name": "Zol",
-      "health": 1,
-      "damage": 1,
-      "speed": 2,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77479,
-      "rawBytes": "AQEC"
+      "screenId": 18,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
     },
     {
-      "typeId": 20,
-      "name": "Rope",
-      "health": 1,
-      "damage": 2,
-      "speed": 2,
-      "behaviorCategory": "Chaser",
-      "romOffset": 77480,
-      "rawBytes": "AQIC"
+      "screenId": 19,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 7
+        }
+      ]
     },
     {
-      "typeId": 21,
-      "name": "Goriya",
-      "health": 2,
-      "damage": 2,
-      "speed": 3,
-      "behaviorCategory": "Shooter",
-      "romOffset": 77481,
-      "rawBytes": "AgID"
+      "screenId": 20,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 22,
-      "name": "Goriya",
-      "health": 2,
-      "damage": 3,
-      "speed": 3,
-      "behaviorCategory": "Shooter",
-      "romOffset": 77482,
-      "rawBytes": "AgMD"
+      "screenId": 21,
+      "enemies": [
+        {
+          "typeId": "BlueLynel",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        }
+      ]
     },
     {
-      "typeId": 23,
-      "name": "Stalfos",
-      "health": 3,
-      "damage": 3,
-      "speed": 4,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77483,
-      "rawBytes": "AwME"
+      "screenId": 22,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
     },
     {
-      "typeId": 24,
-      "name": "Wallmaster",
-      "health": 3,
-      "damage": 4,
-      "speed": 1,
-      "behaviorCategory": "Chaser",
-      "romOffset": 77484,
-      "rawBytes": "AwQA"
+      "screenId": 23,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
     },
     {
-      "typeId": 25,
-      "name": "Keese",
-      "health": 4,
-      "damage": 1,
-      "speed": 5,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77485,
-      "rawBytes": "BAAF"
+      "screenId": 24,
+      "enemies": [
+        {
+          "typeId": "RedLynel",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 15
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        }
+      ]
     },
     {
-      "typeId": 26,
-      "name": "Keese",
-      "health": 1,
-      "damage": 5,
-      "speed": 1,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77486,
-      "rawBytes": "AAUB"
+      "screenId": 25,
+      "enemies": [
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        }
+      ]
     },
     {
-      "typeId": 27,
-      "name": "Wizzrobe",
-      "health": 5,
-      "damage": 1,
-      "speed": 4,
-      "behaviorCategory": "Shooter",
-      "romOffset": 77487,
-      "rawBytes": "BQEE"
+      "screenId": 26,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
     },
     {
-      "typeId": 28,
-      "name": "Wizzrobe",
-      "health": 1,
-      "damage": 4,
-      "speed": 4,
-      "behaviorCategory": "Shooter",
-      "romOffset": 77488,
-      "rawBytes": "AQQE"
+      "screenId": 27,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 7
+        }
+      ]
     },
     {
-      "typeId": 29,
-      "name": "Like Like",
-      "health": 4,
-      "damage": 4,
-      "speed": 5,
-      "behaviorCategory": "Chaser",
-      "romOffset": 77489,
-      "rawBytes": "BAQF"
+      "screenId": 28,
+      "enemies": [
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 11
+        }
+      ]
     },
     {
-      "typeId": 30,
-      "name": "Gibdo",
-      "health": 4,
-      "damage": 5,
-      "speed": 5,
-      "behaviorCategory": "Chaser",
-      "romOffset": 77490,
-      "rawBytes": "BAUF"
+      "screenId": 29,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 31,
-      "name": "Vire",
-      "health": 5,
-      "damage": 5,
-      "speed": 2,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77491,
-      "rawBytes": "BQUA"
+      "screenId": 30,
+      "enemies": [
+        {
+          "typeId": "RedLynel",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 15
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "RedLynel",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 15
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "RedLynel",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 15
+        }
+      ]
     },
     {
-      "typeId": 32,
-      "name": "Pols Voice",
-      "health": 5,
-      "damage": 2,
-      "speed": 4,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77492,
-      "rawBytes": "BQAE"
+      "screenId": 31,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 33,
-      "name": "Bubble",
-      "health": 0,
-      "damage": 4,
-      "speed": 1,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77493,
-      "rawBytes": "AAQB"
+      "screenId": 32,
+      "enemies": [
+        {
+          "typeId": "BlueMoblin",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 3
+        },
+        {
+          "typeId": "BlueMoblin",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 3
+        }
+      ]
     },
     {
-      "typeId": 34,
-      "name": "Lanmola",
-      "health": 4,
-      "damage": 1,
-      "speed": 5,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77494,
-      "rawBytes": "BAEF"
+      "screenId": 33,
+      "enemies": [
+        {
+          "typeId": "BlueMoblin",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 3
+        },
+        {
+          "typeId": "BlueMoblin",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 3
+        },
+        {
+          "typeId": "BlueMoblin",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 3
+        },
+        {
+          "typeId": "BlueMoblin",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 3
+        }
+      ]
     },
     {
-      "typeId": 35,
-      "name": "Lanmola",
-      "health": 1,
-      "damage": 5,
-      "speed": 3,
-      "behaviorCategory": "Wanderer",
-      "romOffset": 77495,
-      "rawBytes": "AQUA"
+      "screenId": 34,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
     },
     {
-      "typeId": 36,
-      "name": "Aquamentus",
-      "health": 5,
-      "damage": 2,
-      "speed": 16,
-      "behaviorCategory": "Boss",
-      "romOffset": 77496,
-      "rawBytes": "BQAQ"
+      "screenId": 35,
+      "enemies": [
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        }
+      ]
     },
     {
-      "typeId": 37,
-      "name": "Dodongo",
-      "health": 4,
-      "damage": 16,
-      "speed": 1,
-      "behaviorCategory": "Boss",
-      "romOffset": 77497,
-      "rawBytes": "ABAA"
+      "screenId": 36,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 38,
-      "name": "Manhandla",
-      "health": 16,
-      "damage": 2,
-      "speed": 16,
-      "behaviorCategory": "Boss",
-      "romOffset": 77498,
-      "rawBytes": "EAAQ"
+      "screenId": 37,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
     },
     {
-      "typeId": 39,
-      "name": "Gleeok",
-      "health": 10,
-      "damage": 16,
-      "speed": 1,
-      "behaviorCategory": "Boss",
-      "romOffset": 77499,
-      "rawBytes": "ABAA"
+      "screenId": 38,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
     },
     {
-      "typeId": 40,
-      "name": "Gleeok",
-      "health": 16,
-      "damage": 2,
-      "speed": 1,
-      "behaviorCategory": "Boss",
-      "romOffset": 77500,
-      "rawBytes": "EAAA"
+      "screenId": 39,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 41,
-      "name": "Gleeok",
-      "health": 14,
-      "damage": 2,
-      "speed": 16,
-      "behaviorCategory": "Boss",
-      "romOffset": 77501,
-      "rawBytes": "AAAQ"
+      "screenId": 40,
+      "enemies": [
+        {
+          "typeId": "RedLeever",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 10
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        }
+      ]
     },
     {
-      "typeId": 42,
-      "name": "Digdogger",
-      "health": 8,
-      "damage": 16,
-      "speed": 16,
-      "behaviorCategory": "Boss",
-      "romOffset": 77502,
-      "rawBytes": "ABAQ"
+      "screenId": 41,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 43,
-      "name": "Gohma",
-      "health": 16,
-      "damage": 16,
-      "speed": 1,
-      "behaviorCategory": "Boss",
-      "romOffset": 77503,
-      "rawBytes": "EBAA"
+      "screenId": 42,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
     },
     {
-      "typeId": 44,
-      "name": "Gohma",
-      "health": 16,
-      "damage": 4,
-      "speed": 1,
-      "behaviorCategory": "Boss",
-      "romOffset": 77504,
-      "rawBytes": "EAAB"
+      "screenId": 43,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 45,
-      "name": "Ganon",
-      "health": 16,
-      "damage": 1,
-      "speed": 2,
-      "behaviorCategory": "Boss",
-      "romOffset": 77505,
-      "rawBytes": "AAEA"
+      "screenId": 44,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     },
     {
-      "typeId": 46,
-      "name": "Patra",
-      "health": 1,
-      "damage": 2,
-      "speed": 1,
-      "behaviorCategory": "Boss",
-      "romOffset": 77506,
-      "rawBytes": "AQAB"
+      "screenId": 45,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 46,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 47,
+      "enemies": [
+        {
+          "typeId": "BlueLeever",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        }
+      ]
+    },
+    {
+      "screenId": 48,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 49,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 50,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 51,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 52,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 7
+        }
+      ]
+    },
+    {
+      "screenId": 53,
+      "enemies": [
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        }
+      ]
+    },
+    {
+      "screenId": 54,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 55,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 56,
+      "enemies": [
+        {
+          "typeId": "RedLynel",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 15
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "RedLynel",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 15
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "RedLynel",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 15
+        }
+      ]
+    },
+    {
+      "screenId": 57,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 7
+        }
+      ]
+    },
+    {
+      "screenId": 58,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 59,
+      "enemies": [
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 11
+        }
+      ]
+    },
+    {
+      "screenId": 60,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 7
+        }
+      ]
+    },
+    {
+      "screenId": 61,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 62,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 63,
+      "enemies": [
+        {
+          "typeId": "BlueLeever",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        }
+      ]
+    },
+    {
+      "screenId": 64,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 65,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 66,
+      "enemies": [
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        }
+      ]
+    },
+    {
+      "screenId": 67,
+      "enemies": [
+        {
+          "typeId": "BlueLeever",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        }
+      ]
+    },
+    {
+      "screenId": 68,
+      "enemies": [
+        {
+          "typeId": "BlueLynel",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        }
+      ]
+    },
+    {
+      "screenId": 69,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 70,
+      "enemies": [
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        }
+      ]
+    },
+    {
+      "screenId": 71,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 72,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 73,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 74,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 75,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 76,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 77,
+      "enemies": [
+        {
+          "typeId": "RedLynel",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 15
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "RedLynel",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 15
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "RedLynel",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 15
+        }
+      ]
+    },
+    {
+      "screenId": 78,
+      "enemies": [
+        {
+          "typeId": "RedLeever",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 10
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        }
+      ]
+    },
+    {
+      "screenId": 79,
+      "enemies": [
+        {
+          "typeId": "BlueLeever",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        }
+      ]
+    },
+    {
+      "screenId": 80,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 81,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 82,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 83,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 84,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 85,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 86,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 87,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 88,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 89,
+      "enemies": [
+        {
+          "typeId": "RedLeever",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 10
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        }
+      ]
+    },
+    {
+      "screenId": 90,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 91,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 92,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 93,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 7
+        }
+      ]
+    },
+    {
+      "screenId": 94,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 95,
+      "enemies": [
+        {
+          "typeId": "BlueLeever",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        },
+        {
+          "typeId": "BlueLeever",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 9
+        }
+      ]
+    },
+    {
+      "screenId": 96,
+      "enemies": [
+        {
+          "typeId": "BlueLynel",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        }
+      ]
+    },
+    {
+      "screenId": 97,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 98,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 99,
+      "enemies": [
+        {
+          "typeId": "BlueMoblin",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 3
+        },
+        {
+          "typeId": "BlueMoblin",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 3
+        }
+      ]
+    },
+    {
+      "screenId": 100,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 101,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 7
+        }
+      ]
+    },
+    {
+      "screenId": 102,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 128,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 103,
+      "enemies": [
+        {
+          "typeId": "BlueLynel",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        },
+        {
+          "typeId": "BlueLynel",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 14
+        }
+      ]
+    },
+    {
+      "screenId": 104,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 105,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 106,
+      "enemies": [
+        {
+          "typeId": "Zora",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        },
+        {
+          "typeId": "Zora",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 11
+        }
+      ]
+    },
+    {
+      "screenId": 107,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 108,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 109,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 110,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 111,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 112,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 113,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 114,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 115,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 116,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 117,
+      "enemies": [
+        {
+          "typeId": "Peahat",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 12
+        },
+        {
+          "typeId": "Peahat",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 12
+        }
+      ]
+    },
+    {
+      "screenId": 118,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 119,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 120,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 121,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 122,
+      "enemies": [
+        {
+          "typeId": "BlueTektite",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        },
+        {
+          "typeId": "BlueTektite",
+          "x": 144,
+          "y": 88,
+          "count": 1,
+          "rawType": 7
+        },
+        {
+          "typeId": "RedTektite",
+          "x": 200,
+          "y": 88,
+          "count": 1,
+          "rawType": 8
+        }
+      ]
+    },
+    {
+      "screenId": 123,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 124,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
+    },
+    {
+      "screenId": 125,
+      "enemies": [
+        {
+          "typeId": "Ghini",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        },
+        {
+          "typeId": "Ghini",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 13
+        }
+      ]
+    },
+    {
+      "screenId": 126,
+      "enemies": [
+        {
+          "typeId": "RedOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        },
+        {
+          "typeId": "RedOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 2
+        }
+      ]
+    },
+    {
+      "screenId": 127,
+      "enemies": [
+        {
+          "typeId": "BlueOctorok",
+          "x": 32,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        },
+        {
+          "typeId": "BlueOctorok",
+          "x": 88,
+          "y": 88,
+          "count": 1,
+          "rawType": 1
+        }
+      ]
     }
   ]
 }

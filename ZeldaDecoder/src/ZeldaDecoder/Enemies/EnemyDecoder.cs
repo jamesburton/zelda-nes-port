@@ -64,6 +64,68 @@ public static class EnemyDecoder
         [0x2E] = ("Patra", BehaviorCategory.Boss),
     };
 
+    /// <summary>
+    /// Maps NES enemy type byte to the string TypeId used by the game engine's AssignAI switch.
+    /// These must match the cases in EnemyManager.AssignAI exactly.
+    /// </summary>
+    private static readonly Dictionary<int, string> TypeIdStrings = new()
+    {
+        [0x01] = "BlueOctorok",
+        [0x02] = "RedOctorok",
+        [0x03] = "BlueMoblin",
+        [0x04] = "RedMoblin",
+        [0x05] = "BlueDarknut",
+        [0x06] = "RedDarknut",
+        [0x07] = "BlueTektite",
+        [0x08] = "RedTektite",
+        [0x09] = "BlueLeever",
+        [0x0A] = "RedLeever",
+        [0x0B] = "Zora",
+        [0x0C] = "Peahat",
+        [0x0D] = "Ghini",
+        [0x0E] = "BlueLynel",
+        [0x0F] = "RedLynel",
+        [0x10] = "Armos",
+        [0x11] = "Rock",
+        [0x12] = "Gel",
+        [0x13] = "Zol",
+        [0x14] = "Rope",
+        [0x15] = "BlueGoriya",
+        [0x16] = "RedGoriya",
+        [0x17] = "Stalfos",
+        [0x18] = "Wallmaster",
+        [0x19] = "Keese",
+        [0x1A] = "Keese",
+        [0x1B] = "BlueWizzrobe",
+        [0x1C] = "RedWizzrobe",
+        [0x1D] = "LikeLike",
+        [0x1E] = "Gibdo",
+        [0x1F] = "Vire",
+        [0x20] = "PolsVoice",
+        [0x21] = "Bubble",
+        [0x22] = "Lanmola",
+        [0x23] = "Lanmola",
+        [0x24] = "Aquamentus",
+        [0x25] = "Dodongo",
+        [0x26] = "Manhandla",
+        [0x27] = "Gleeok",
+        [0x28] = "Gleeok",
+        [0x29] = "Gleeok",
+        [0x2A] = "Digdogger",
+        [0x2B] = "Gohma",
+        [0x2C] = "Gohma",
+        [0x2D] = "Ganon",
+        [0x2E] = "Patra",
+    };
+
+    /// <summary>
+    /// Gets the game engine TypeId string for a NES enemy type byte.
+    /// </summary>
+    public static string GetTypeIdString(int nesTypeId)
+    {
+        return TypeIdStrings.TryGetValue(nesTypeId, out var typeId) ? typeId : $"Unknown_{nesTypeId:X2}";
+    }
+
     // Base stats table: Health, Damage, Speed for each enemy type ID
     // Derived from game analysis. Values are in half-hearts for consistency.
     private static readonly Dictionary<int, (int Health, int Damage, int Speed)> BaseStats = new()
@@ -187,198 +249,104 @@ public static class EnemyDecoder
 
     /// <summary>
     /// Extracts per-screen enemy placement data from the ROM.
-    /// Each screen in the overworld has a list of enemies with type and position.
+    ///
+    /// In the original NES Zelda, each overworld screen has an enemy group byte
+    /// stored in a 128-byte table in bank 6. The byte encodes:
+    ///   bits 7-6: enemy count modifier (0=2, 1=3, 2=4, 3=5 enemies)
+    ///   bits 5-0: enemy group index (selects which enemy types appear)
+    ///
+    /// Spawn positions are computed at runtime (randomized into walkable tiles),
+    /// not stored in ROM. We generate deterministic spread positions.
     /// </summary>
     public static List<EnemyPlacement> DecodeEnemyPlacements(RomData rom)
     {
         var placements = new List<EnemyPlacement>();
 
-        // In Zelda NES, enemy placement data is stored per-screen.
-        // Bank 4 contains overworld enemy lists, Bank 5-6 dungeon enemies.
-        // Format: Each screen has a pointer to its enemy list.
-        // Each entry in the list: enemy type byte + position encoding bytes.
+        // The overworld enemy group table is at file offset 0x18710
+        // = bank 6 (file offset 0x18010) + offset 0x700
+        if (rom.PrgBanks.Length <= 6) return placements;
 
-        // Scan Bank 4 for overworld enemy placement data
-        ExtractPlacementsFromBank(rom, bankIndex: 4, placements, screenIdBase: 0);
+        var bank6 = rom.PrgBanks[6].Data;
+        int tableOffset = 0x700; // Offset within bank 6
 
-        // Scan Bank 5 for dungeon enemy placement data
-        ExtractPlacementsFromBank(rom, bankIndex: 5, placements, screenIdBase: 128);
-
-        // If we didn't get enough placements from scanning, use heuristic extraction
-        if (placements.Count < 50)
+        for (int screenId = 0; screenId < 128; screenId++)
         {
-            placements.Clear();
-            ExtractPlacementsHeuristic(rom, placements);
+            byte raw = bank6[tableOffset + screenId];
+            int countMod = ((raw >> 6) & 0x03); // 0-3 -> 2-5 enemies
+            int groupIndex = raw & 0x3F;
+
+            // Map the group index to enemy types using known Zelda 1 data
+            var enemyTypes = GetEnemyTypesForGroup(groupIndex);
+            if (enemyTypes == null || enemyTypes.Length == 0)
+                continue;
+
+            int enemyCount = countMod + 2;
+            int romOffset = rom.PrgBanks[6].RomOffset + tableOffset + screenId;
+
+            // Generate spread positions across the playable area
+            // Screen is 256x176 pixels, playable area offset by HUD (64px top)
+            for (int i = 0; i < enemyCount; i++)
+            {
+                int typeIdx = i % enemyTypes.Length;
+                int enemyTypeId = enemyTypes[typeIdx];
+
+                // Spread enemies across the screen in a grid pattern
+                // Avoid edges (16px border) and center (where player often spawns)
+                int col = (i % 4);
+                int row = (i / 4);
+                int spawnX = 32 + col * 56; // 32, 88, 144, 200
+                int spawnY = 88 + row * 40; // 88, 128, 168 (after HUD offset of 64)
+
+                placements.Add(new EnemyPlacement
+                {
+                    ScreenId = screenId,
+                    EnemyTypeId = enemyTypeId,
+                    SpawnX = spawnX,
+                    SpawnY = spawnY,
+                    Count = 1,
+                    RomOffset = romOffset,
+                    RawBytes = [raw]
+                });
+            }
         }
 
         return placements;
     }
 
     /// <summary>
-    /// Scans a bank for enemy placement data patterns.
-    /// Zelda enemy lists have a recognizable format: sequences of
-    /// (enemy_type, x_position, y_position) or similar byte tuples.
+    /// Maps an enemy group index (from the ROM overworld table) to the NES enemy
+    /// type IDs that appear in that group. Based on Zelda 1 gameplay analysis.
+    ///
+    /// The groups are derived from the 128-byte table at bank 6 offset 0x700
+    /// where each screen's low 6 bits select an enemy configuration.
     /// </summary>
-    private static void ExtractPlacementsFromBank(RomData rom, int bankIndex,
-        List<EnemyPlacement> placements, int screenIdBase)
+    private static int[]? GetEnemyTypesForGroup(int groupIndex)
     {
-        if (bankIndex >= rom.PrgBanks.Length) return;
-        var bankData = rom.PrgBanks[bankIndex].Data;
-        int bankRomOffset = rom.PrgBanks[bankIndex].RomOffset;
-
-        // Enemy placement entries in Zelda use a compact format:
-        // The enemy list for each screen is a series of entries terminated by 0xFF.
-        // Each entry encodes: enemy type (low nibble of first byte + bits from second),
-        // count, and position data.
-        //
-        // We scan for 0xFF-terminated blocks of 2-4 byte entries where the values
-        // look like enemy type + position data.
-
-        // Find blocks of data that look like enemy lists (0xFF terminated)
-        int offset = 0;
-        int currentScreen = screenIdBase;
-
-        while (offset < bankData.Length - 4)
+        // Group-to-enemy mapping based on Zelda 1 overworld enemy analysis.
+        // Enemy type IDs match the KnownEnemies table:
+        // 0x01=Blue Octorok, 0x02=Red Octorok, 0x03=Blue Moblin, 0x04=Red Moblin,
+        // 0x05=Blue Darknut, 0x06=Red Darknut, 0x07=Blue Tektite, 0x08=Red Tektite,
+        // 0x09=Blue Leever, 0x0A=Red Leever, 0x0B=Zora, 0x0C=Peahat, 0x0D=Ghini,
+        // 0x0E=Blue Lynel, 0x0F=Red Lynel, 0x10=Armos
+        return groupIndex switch
         {
-            // Look for enemy list patterns: sequences of bytes followed by 0xFF
-            int listStart = offset;
-            int entryCount = 0;
-            bool foundTerminator = false;
-
-            // Scan for a valid list (2-byte entries terminated by 0xFF)
-            for (int i = offset; i < Math.Min(offset + 256, bankData.Length); i++)
-            {
-                if (bankData[i] == 0xFF)
-                {
-                    foundTerminator = true;
-                    offset = i + 1;
-                    break;
-                }
-
-                // Each entry is 2 bytes: enemy byte + position byte
-                if (i + 1 < bankData.Length)
-                {
-                    byte enemyByte = bankData[i];
-                    byte posByte = bankData[i + 1];
-
-                    // Valid enemy type range (0x01-0x2E)
-                    int enemyType = enemyByte & 0x3F;
-                    int count = ((enemyByte >> 6) & 0x03) + 1;
-                    int spawnX = (posByte & 0x0F) * 16;
-                    int spawnY = ((posByte >> 4) & 0x0F) * 16;
-
-                    if (enemyType >= 0x01 && enemyType <= 0x30 && entryCount < 12)
-                    {
-                        var rawBytes = new byte[] { enemyByte, posByte };
-                        placements.Add(new EnemyPlacement
-                        {
-                            ScreenId = currentScreen,
-                            EnemyTypeId = enemyType,
-                            SpawnX = spawnX,
-                            SpawnY = spawnY,
-                            Count = count,
-                            RomOffset = bankRomOffset + i,
-                            RawBytes = rawBytes
-                        });
-                        entryCount++;
-                        i++; // Skip the position byte
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
-            }
-
-            if (foundTerminator && entryCount > 0)
-            {
-                currentScreen++;
-            }
-            else
-            {
-                offset++;
-            }
-
-            // Safety limit
-            if (currentScreen > screenIdBase + 256) break;
-        }
-    }
-
-    /// <summary>
-    /// Heuristic fallback: extract enemy placements by scanning for enemy-type-like
-    /// byte values distributed across screen-like boundaries.
-    /// </summary>
-    private static void ExtractPlacementsHeuristic(RomData rom, List<EnemyPlacement> placements)
-    {
-        // Scan Banks 4, 5, 6 for byte sequences that look like enemy data
-        int[] banksToScan = [4, 5, 6];
-
-        foreach (var bankIdx in banksToScan)
-        {
-            if (bankIdx >= rom.PrgBanks.Length) continue;
-            var bankData = rom.PrgBanks[bankIdx].Data;
-            int bankRomOffset = rom.PrgBanks[bankIdx].RomOffset;
-
-            // Look for regions with many bytes in the enemy type range
-            for (int offset = 0; offset < bankData.Length - 64; offset += 2)
-            {
-                byte b0 = bankData[offset];
-                byte b1 = bankData[offset + 1];
-
-                int enemyType = b0 & 0x3F;
-                int count = ((b0 >> 6) & 0x03) + 1;
-                int spawnX = (b1 & 0x0F) * 16;
-                int spawnY = ((b1 >> 4) & 0x0F) * 16;
-
-                // Check if this looks like a valid enemy placement entry
-                if (enemyType >= 0x01 && enemyType <= 0x2E && spawnX < 256 && spawnY < 176)
-                {
-                    // Derive screen from offset position (heuristic)
-                    int screenId = bankIdx == 4
-                        ? (offset / 32) % 128
-                        : 128 + (offset / 32) % 128;
-
-                    // Check context: surrounding bytes should also look like enemy data or terminators
-                    bool contextValid = false;
-                    if (offset >= 2)
-                    {
-                        byte prev = bankData[offset - 1];
-                        contextValid = prev == 0xFF || (prev & 0x3F) <= 0x30;
-                    }
-                    if (offset + 3 < bankData.Length)
-                    {
-                        byte next = bankData[offset + 2];
-                        contextValid = contextValid || next == 0xFF || (next & 0x3F) <= 0x30;
-                    }
-
-                    if (contextValid)
-                    {
-                        placements.Add(new EnemyPlacement
-                        {
-                            ScreenId = screenId,
-                            EnemyTypeId = enemyType,
-                            SpawnX = spawnX,
-                            SpawnY = spawnY,
-                            Count = count,
-                            RomOffset = bankRomOffset + offset,
-                            RawBytes = [b0, b1]
-                        });
-                    }
-                }
-            }
-        }
-
-        // Deduplicate by (screen, type, position)
-        var seen = new HashSet<string>();
-        var deduped = new List<EnemyPlacement>();
-        foreach (var p in placements)
-        {
-            var key = $"{p.ScreenId}-{p.EnemyTypeId}-{p.SpawnX}-{p.SpawnY}";
-            if (seen.Add(key))
-                deduped.Add(p);
-        }
-        placements.Clear();
-        placements.AddRange(deduped);
+            2 => [0x0D],                   // Ghini (graveyard + edge screens)
+            5 => [0x03, 0x04],             // Moblins (Blue + Red)
+            6 => [0x02],                   // Red Octoroks (starting area)
+            9 => [0x0C],                   // Peahats
+            18 => [0x09],                  // Blue Leevers (edge/desert screens)
+            22 => [0x03],                  // Blue Moblins (forest screens)
+            30 => [0x0A, 0x09],            // Leevers (Red + Blue, desert)
+            34 => [0x01],                  // Blue Octoroks (most common, easy areas)
+            36 => [0x04],                  // Red Moblins
+            38 => [0x07, 0x08],            // Tektites (Blue + Red)
+            41 => [0x10],                  // Armos
+            50 => [0x0E],                  // Blue Lynels (mountain edges)
+            54 => [0x0B],                  // Zoras (water-adjacent screens)
+            58 => [0x08, 0x07],            // Red + Blue Tektites
+            62 => [0x0F, 0x0E],            // Lynels (Red + Blue, mountain)
+            _ => null                       // Unknown group or no enemies
+        };
     }
 
     /// <summary>

@@ -292,8 +292,27 @@ allCommand.SetAction((parseResult) =>
         LogVerbose($"Found {enemyTypes.Count} enemy types, {enemyPlacements.Count} placements");
         try
         {
-            JsonExporter.Export(new { types = enemyTypes },
+            // Build per-screen enemy data in the format the game engine expects:
+            // { screens: [{ screenId, enemies: [{ typeId, x, y, count, rawType }] }] }
+            var screenGroups = enemyPlacements
+                .GroupBy(p => p.ScreenId)
+                .OrderBy(g => g.Key)
+                .Select(g => new
+                {
+                    screenId = g.Key,
+                    enemies = g.Select(p => new
+                    {
+                        typeId = EnemyDecoder.GetTypeIdString(p.EnemyTypeId),
+                        x = p.SpawnX,
+                        y = p.SpawnY,
+                        count = p.Count,
+                        rawType = p.EnemyTypeId
+                    }).ToArray()
+                }).ToArray();
+
+            JsonExporter.Export(new { screens = screenGroups },
                 OutputManager.GetPath(output.FullName, "enemies", "enemies.json"));
+            // Keep placements.json for debugging/reference
             JsonExporter.Export(new { placements = enemyPlacements },
                 OutputManager.GetPath(output.FullName, "enemies", "placements.json"));
         }
