@@ -571,8 +571,11 @@ public sealed class GameState
         else if (CurrentScreen != null && Metatiles != null && TileLookup != null)
             ScreenRenderer.RenderScreen(buffer, CurrentScreen, Metatiles, TileLookup);
 
-        // 3. Render enemies between background and player
-        EnemyRenderer.Render(buffer, EnemyManager.Enemies);
+        // 3. Render enemies between background and player (use TileLookup when available)
+        if (TileLookup != null)
+            EnemyRenderer.RenderWithTileLookup(buffer, EnemyManager.Enemies, TileLookup, SpritePaletteOffset);
+        else
+            EnemyRenderer.Render(buffer, EnemyManager.Enemies);
 
         // 4. Render player sprite on top of enemies (use TileLookup when available)
         if (TileLookup != null)
