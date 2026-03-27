@@ -78,11 +78,36 @@ public sealed class MetatileData
 
     /// <summary>
     /// Returns default collision type for known NES Zelda overworld metatile IDs.
+    /// Based on the original NES Zelda metatile collision table.
     /// </summary>
-    private static CollisionType GetDefaultCollision(int metatileId)
+    public static CollisionType GetDefaultCollision(int metatileId)
     {
-        // Without real ROM collision data, default to walkable.
-        // Solid-by-default blocks all player movement.
+        // Water metatiles
+        if (metatileId >= 4 && metatileId <= 6)
+            return CollisionType.Water;
+
+        // Cave entrance metatiles
+        if (metatileId == 36 || metatileId == 37)
+            return CollisionType.Cave;
+
+        // Stairs metatiles
+        if (metatileId == 38 || metatileId == 39)
+            return CollisionType.Stairs;
+
+        // Walkable metatiles: low IDs are grass, sand, path tiles
+        if (metatileId <= 3)
+            return CollisionType.Walkable;
+
+        // Ladder/dock metatiles
+        if (metatileId == 7)
+            return CollisionType.Ladder;
+
+        // Solid metatiles: rocks, walls, trees, and other obstacles
+        // In NES Zelda, most metatiles above the walkable/water range are solid
+        // IDs 8-35 and 40+ are generally solid (walls, rocks, trees, monuments, etc.)
+        if (metatileId >= 8)
+            return CollisionType.Solid;
+
         return CollisionType.Walkable;
     }
 }

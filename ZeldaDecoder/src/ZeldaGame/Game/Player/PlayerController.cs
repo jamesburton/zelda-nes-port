@@ -13,7 +13,10 @@ public static class PlayerController
     public const int SubPixelSpeed = 96;  // 96/256 per tick (~0.375 pixels)
     public const int TicksPerFrame = 4;
     public const int GridSize = 8;
-    public const int HitboxSize = 16;
+    public const int CollisionWidth = 8;   // NES-accurate 8x8 collision hitbox
+    public const int CollisionHeight = 8;
+    public const int CollisionOffsetX = 4; // Centered horizontally in 16px sprite
+    public const int CollisionOffsetY = 8; // Bottom half of 16px sprite
     private const int KnockbackPixelsPerFrame = 4;
 
     /// <summary>
@@ -85,7 +88,7 @@ public static class PlayerController
                 if (dx != 0)
                 {
                     int newX = player.X + dx;
-                    if (!collision.IsBlocked(newX, player.Y, HitboxSize, HitboxSize))
+                    if (!collision.IsBlocked(newX + CollisionOffsetX, player.Y + CollisionOffsetY, CollisionWidth, CollisionHeight))
                     {
                         player.X = newX;
                         pixelsMoved += Math.Abs(dx);
@@ -101,7 +104,7 @@ public static class PlayerController
                 else if (dy != 0)
                 {
                     int newY = player.Y + dy;
-                    if (!collision.IsBlocked(player.X, newY, HitboxSize, HitboxSize))
+                    if (!collision.IsBlocked(player.X + CollisionOffsetX, newY + CollisionOffsetY, CollisionWidth, CollisionHeight))
                     {
                         player.Y = newY;
                         pixelsMoved += Math.Abs(dy);
@@ -166,7 +169,7 @@ public static class PlayerController
             int newX = player.X + stepX;
             int newY = player.Y + stepY;
 
-            if (!collision.IsBlocked(newX, newY, HitboxSize, HitboxSize))
+            if (!collision.IsBlocked(newX + CollisionOffsetX, newY + CollisionOffsetY, CollisionWidth, CollisionHeight))
             {
                 player.X = newX;
                 player.Y = newY;
@@ -199,7 +202,7 @@ public static class PlayerController
                 nudge = 1;  // Nudge up toward higher grid line
 
             int newY = player.Y + nudge;
-            if (!collision.IsBlocked(player.X, newY, HitboxSize, HitboxSize))
+            if (!collision.IsBlocked(player.X + CollisionOffsetX, newY + CollisionOffsetY, CollisionWidth, CollisionHeight))
             {
                 player.Y = newY;
             }
@@ -216,7 +219,7 @@ public static class PlayerController
                 nudge = 1;
 
             int newX = player.X + nudge;
-            if (!collision.IsBlocked(newX, player.Y, HitboxSize, HitboxSize))
+            if (!collision.IsBlocked(newX + CollisionOffsetX, player.Y + CollisionOffsetY, CollisionWidth, CollisionHeight))
             {
                 player.X = newX;
             }

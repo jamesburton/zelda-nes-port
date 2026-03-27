@@ -37,17 +37,18 @@ public class CollisionTests
         // Place a solid wall at metatile grid (5, 4) = pixel (80, 64)
         map[5, 4] = CollisionType.Solid;
 
-        // Player at X=63 (just left of the solid metatile at X=80), moving right
-        // With 16x16 hitbox, right edge at 63+15=78, next to solid at 80
-        var player = new PlayerState { X = 63, Y = 64, Facing = Direction.Right };
+        // Player moving right. 8x8 hitbox at offset (X+4, Y+8).
+        // Hitbox right edge = X + CollisionOffsetX + CollisionWidth - 1 = X + 4 + 7 = X + 11
+        // Position player so hitbox right edge is just left of solid at pixel 80
+        var player = new PlayerState { X = 64, Y = 56, Facing = Direction.Right };
         var input = CreateInput(Direction.Right);
 
         // Move several frames to try to enter the solid tile
         for (int i = 0; i < 10; i++)
             PlayerController.Update(player, input, map);
 
-        // Player's right edge (X + 15) should not reach into the solid metatile (X=80)
-        (player.X + 15).Should().BeLessThan(80);
+        // Player's hitbox right edge should not reach into the solid metatile (X=80)
+        (player.X + PlayerController.CollisionOffsetX + PlayerController.CollisionWidth - 1).Should().BeLessThan(80);
     }
 
     [Fact]
@@ -71,14 +72,15 @@ public class CollisionTests
         // Water at metatile grid (5, 4) = pixel (80, 64)
         map[5, 4] = CollisionType.Water;
 
-        var player = new PlayerState { X = 63, Y = 64, Facing = Direction.Right };
+        // Player moving right. 8x8 hitbox at offset (X+4, Y+8).
+        var player = new PlayerState { X = 64, Y = 56, Facing = Direction.Right };
         var input = CreateInput(Direction.Right);
 
         for (int i = 0; i < 10; i++)
             PlayerController.Update(player, input, map);
 
         // Same as solid -- player cannot enter water
-        (player.X + 15).Should().BeLessThan(80);
+        (player.X + PlayerController.CollisionOffsetX + PlayerController.CollisionWidth - 1).Should().BeLessThan(80);
     }
 
     [Fact]
@@ -116,10 +118,13 @@ public class CollisionTests
         // Solid wall at metatile (2, 4) = pixel (32, 64)
         map[2, 4] = CollisionType.Solid;
 
-        // Player at X=48, Y=64 being knocked back left toward wall at X=32
+        // Player at X=48, Y=56 being knocked back left toward wall at X=32
+        // 8x8 hitbox at offset (X+4, Y+8): hitbox left edge = X+4
+        // Solid metatile occupies pixels 32-47. Hitbox left edge must stay >= 48.
+        // So X+4 >= 48, meaning X >= 44.
         var player = new PlayerState
         {
-            X = 48, Y = 64,
+            X = 48, Y = 56,
             KnockbackTimer = 4,
             KnockbackDirection = Direction.Left,
             Facing = Direction.Right
@@ -130,11 +135,9 @@ public class CollisionTests
         for (int i = 0; i < 4; i++)
             PlayerController.Update(player, noInput, map);
 
-        // Player should not have been knocked into the solid tile
-        player.X.Should().BeGreaterThanOrEqualTo(48); // Actually should stay >= solid boundary
-        // The player's left edge (X) should not overlap the solid metatile
-        // Solid metatile occupies pixels 32-47. Player should stop so X >= 48.
-        player.X.Should().BeGreaterThanOrEqualTo(48);
+        // Player's hitbox left edge (X + CollisionOffsetX) should not overlap the solid metatile
+        // Solid occupies pixels 32-47. Hitbox left must be >= 48.
+        (player.X + PlayerController.CollisionOffsetX).Should().BeGreaterThanOrEqualTo(48);
     }
 
     [Fact]

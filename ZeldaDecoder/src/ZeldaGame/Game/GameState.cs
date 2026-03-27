@@ -926,6 +926,16 @@ public sealed class GameState
     }
 
     /// <summary>
+    /// Calculates the current screen ID for enemy spawning.
+    /// Overworld: row*16+col. Dungeon: room position.
+    /// </summary>
+    public int CalculateCurrentScreenId()
+    {
+        // Stub - to be implemented
+        return -1;
+    }
+
+    /// <summary>
     /// Repositions the player to the opposite edge after a scroll transition completes.
     /// </summary>
     private void RepositionPlayerAfterScroll(TransitionDirection direction)
