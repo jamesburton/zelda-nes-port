@@ -50,11 +50,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Enemies & Bosses
 
-- [ ] **ENEMY-01**: All overworld enemy types implemented with NES-faithful AI and movement patterns
-- [ ] **ENEMY-02**: All dungeon enemy types implemented with NES-faithful AI and movement patterns
+- [x] **ENEMY-01**: All overworld enemy types implemented with NES-faithful AI and movement patterns
+- [x] **ENEMY-02**: All dungeon enemy types implemented with NES-faithful AI and movement patterns
 - [ ] **ENEMY-03**: All 9 dungeon bosses implemented with correct attack patterns and vulnerabilities
-- [ ] **ENEMY-04**: Enemy damage values and health match original NES data tables
-- [ ] **ENEMY-05**: Enemy drop system matches NES deterministic drop counter
+- [x] **ENEMY-04**: Enemy damage values and health match original NES data tables
+- [x] **ENEMY-05**: Enemy drop system matches NES deterministic drop counter
 
 ### Progression
 

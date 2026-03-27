@@ -168,6 +168,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-27T01:43:16Z
-Stopped at: Completed 06-01-PLAN.md
-Resume file: .planning/phases/06-playable-overworld-and-dungeons/06-01-SUMMARY.md
+Last session: 2026-03-27T01:44:01Z
+Stopped at: Completed 06-02-PLAN.md
+Resume file: .planning/phases/06-playable-overworld-and-dungeons/06-02-SUMMARY.md
