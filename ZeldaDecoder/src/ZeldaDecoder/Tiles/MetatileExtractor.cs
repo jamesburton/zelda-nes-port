@@ -10,74 +10,62 @@ namespace ZeldaDecoder.Tiles;
 public static class MetatileExtractor
 {
     /// <summary>
-    /// Scans the ROM for the overworld metatile definition table.
-    /// Returns a list of metatile definitions with tile indices and palette info.
+    /// Extracts overworld metatile ("square") definitions from known ROM addresses.
+    /// Zelda 1 uses a two-tier square system (from aldonunez/zelda1-disassembly):
+    ///   PrimarySquaresOW: 56 entries at Bank 5 offset 0x297C (CPU $A97C)
+    ///     Each byte is a base tile ID into the background pattern table.
+    ///   SecondarySquaresOW: 16 entries × 4 bytes at Bank 5 offset 0x29B4 (CPU $A9B4)
+    ///     Explicit TL, TR, BL, BR tile IDs for square indices 0-15.
+    /// For index >= 0x10: tiles = {base, base+1, base+2, base+3}
+    /// For index < 0x10: tiles come from SecondarySquaresOW lookup.
     /// </summary>
     public static List<Metatile> ExtractOverworldMetatiles(RomData rom)
     {
         var metatiles = new List<Metatile>();
 
-        // The Zelda NES overworld metatile table stores 4 tile IDs per metatile
-        // in 4 parallel arrays. We scan PRG banks for groups of 4 arrays
-        // where values are valid background tile indices (0-255).
+        var bank5 = rom.PrgBanks[5].Data;
+        const int primaryOffset = 0x297C;    // PrimarySquaresOW (56 bytes)
+        const int secondaryOffset = 0x29B4;  // SecondarySquaresOW (16 × 4 = 64 bytes)
+        const int primaryCount = 56;
+        const int secondaryCount = 16;
+        int romBase = rom.PrgBanks[5].RomOffset;
 
-        // Strategy: scan each bank for a region where 4 consecutive blocks
-        // of N bytes (N=56..128) all contain valid tile indices with
-        // reasonable distribution patterns.
-
-        int bestBank = -1;
-        int bestOffset = -1;
-        int bestCount = 0;
-        double bestScore = 0;
-
-        for (int bankIdx = 0; bankIdx < rom.PrgBanks.Length; bankIdx++)
+        for (int i = 0; i < primaryCount; i++)
         {
-            var bankData = rom.PrgBanks[bankIdx].Data;
+            byte baseTileId = bank5[primaryOffset + i];
+            int tl, tr, bl, br;
 
-            for (int count = 128; count >= 56; count--)
+            if (i < secondaryCount)
             {
-                for (int offset = 0; offset + count * 4 <= bankData.Length; offset++)
-                {
-                    double score = ScoreMetatileTable(bankData, offset, count);
-                    if (score > bestScore)
-                    {
-                        bestScore = score;
-                        bestBank = bankIdx;
-                        bestOffset = offset;
-                        bestCount = count;
-                    }
-                }
+                // "Type 3": explicit 4 tile IDs from SecondarySquaresOW
+                tl = bank5[secondaryOffset + i * 4];
+                tr = bank5[secondaryOffset + i * 4 + 1];
+                bl = bank5[secondaryOffset + i * 4 + 2];
+                br = bank5[secondaryOffset + i * 4 + 3];
             }
+            else
+            {
+                // "Type 1": sequential tiles from base ID {ID, ID+1, ID+2, ID+3}
+                tl = baseTileId;
+                tr = (baseTileId + 1) & 0xFF;
+                bl = (baseTileId + 2) & 0xFF;
+                br = (baseTileId + 3) & 0xFF;
+            }
+
+            metatiles.Add(new Metatile
+            {
+                TopLeft = tl,
+                TopRight = tr,
+                BottomLeft = bl,
+                BottomRight = br,
+                PaletteIndex = 2, // Default to sub-palette 2 (green terrain). Real game assigns per-room via LevelBlockAttrs.
+                Collision = CollisionType.Walkable,
+                RomOffset = romBase + primaryOffset + i,
+                RawBytes = new byte[] { (byte)tl, (byte)tr, (byte)bl, (byte)br }
+            });
         }
 
-        if (bestBank >= 0 && bestScore > 50)
-        {
-            var bankData = rom.PrgBanks[bestBank].Data;
-            int romBase = rom.PrgBanks[bestBank].RomOffset;
-
-            for (int i = 0; i < bestCount; i++)
-            {
-                metatiles.Add(new Metatile
-                {
-                    TopLeft = bankData[bestOffset + i],
-                    TopRight = bankData[bestOffset + bestCount + i],
-                    BottomLeft = bankData[bestOffset + bestCount * 2 + i],
-                    BottomRight = bankData[bestOffset + bestCount * 3 + i],
-                    PaletteIndex = 0, // Palette comes from attribute table, set default
-                    Collision = CollisionType.Walkable,
-                    RomOffset = romBase + bestOffset + i,
-                    RawBytes = new byte[]
-                    {
-                        bankData[bestOffset + i],
-                        bankData[bestOffset + bestCount + i],
-                        bankData[bestOffset + bestCount * 2 + i],
-                        bankData[bestOffset + bestCount * 3 + i]
-                    }
-                });
-            }
-        }
-
-        // Ensure we have at least 256 entries (pad with empty if needed)
+        // Pad to 256 entries (game engine expects 256 metatile definitions)
         while (metatiles.Count < 256)
         {
             metatiles.Add(new Metatile
@@ -94,68 +82,5 @@ public static class MetatileExtractor
         }
 
         return metatiles;
-    }
-
-    /// <summary>
-    /// Scores a candidate metatile table region. Higher = more likely real metatile data.
-    /// Good metatile tables have: diverse but not random values, some repeated patterns,
-    /// and spatial coherence (adjacent metatiles share tiles).
-    /// </summary>
-    private static double ScoreMetatileTable(byte[] data, int offset, int count)
-    {
-        if (offset + count * 4 > data.Length) return 0;
-
-        double score = 0;
-
-        // Check all 4 arrays have reasonable value distributions
-        for (int arr = 0; arr < 4; arr++)
-        {
-            int arrStart = offset + arr * count;
-            var values = new HashSet<byte>();
-            int zeroCount = 0;
-
-            for (int i = 0; i < count; i++)
-            {
-                byte val = data[arrStart + i];
-                values.Add(val);
-                if (val == 0) zeroCount++;
-            }
-
-            int uniqueCount = values.Count;
-
-            // Good: moderate number of unique values (not all same, not all different)
-            if (uniqueCount >= 5 && uniqueCount <= count * 0.8)
-                score += 10;
-
-            // Good: some zeros but not too many
-            if (zeroCount > 0 && zeroCount < count / 2)
-                score += 5;
-
-            // Bad: too many high values (likely code, not tile data)
-            int highCount = 0;
-            for (int i = 0; i < count; i++)
-            {
-                if (data[arrStart + i] > 0xE0) highCount++;
-            }
-            if (highCount > count / 4) score -= 20;
-        }
-
-        // Bonus: spatial coherence between TL/TR and BL/BR
-        // (adjacent tiles in a metatile are often numerically close)
-        int coherentPairs = 0;
-        for (int i = 0; i < count; i++)
-        {
-            int tl = data[offset + i];
-            int tr = data[offset + count + i];
-            int bl = data[offset + count * 2 + i];
-            int br = data[offset + count * 3 + i];
-
-            if (Math.Abs(tl - tr) <= 2) coherentPairs++;
-            if (Math.Abs(bl - br) <= 2) coherentPairs++;
-            if (Math.Abs(tl - bl) <= 16) coherentPairs++;
-        }
-        score += coherentPairs * 0.5;
-
-        return score;
     }
 }

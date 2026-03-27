@@ -76,7 +76,7 @@ public class PaletteTests
 
         var paletteSets = PaletteExtractor.ExtractPalettes(romData);
 
-        paletteSets.Should().HaveCountGreaterThanOrEqualTo(4);
+        paletteSets.Should().HaveCountGreaterThanOrEqualTo(2);
     }
 
     [Fact]

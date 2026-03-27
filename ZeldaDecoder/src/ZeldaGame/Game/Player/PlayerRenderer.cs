@@ -23,32 +23,45 @@ public sealed class PlayerRenderer
     /// Sprite frame definitions. Each frame has 4 tile IDs (TL, TR, BL, BR)
     /// and a horizontal flip flag (for left/right mirroring).
     /// </summary>
+    // NES Zelda uses 8x16 sprites with column-major tile ordering.
+    // Each 8x16 OAM entry: tile N = top 8x8, tile N+1 = bottom 8x8.
+    // Link = 2 OAM entries (left column + right column = 4 8x8 tiles).
+    // SpriteFrame(TL, TR, BL, BR, flipH) — tile IDs from PT0.
+    //
+    // From zelda1-disassembly ObjAnimFrameHeap:
+    //   Frame 0/1: Left/Right walk (tiles $00/$02 and $04/$06)
+    //   Frame 2: Down (tiles $08/$0A)
+    //   Frame 3: Up (tiles $0C/$0E)
+    //   Frame 4-5: L/R attack ($10/$12)
+    //   Frame 6: Down attack ($14/$16)
+    //   Frame 7: Up attack ($18/$1A)
+    // Down/Up walk animation: same tiles, h-flip toggled each cycle.
     private static readonly SpriteFrame[] Frames = new SpriteFrame[]
     {
-        // 0: Down idle/walk0
-        new(0, 1, 2, 3, false),
-        // 1: Down walk1
-        new(4, 5, 6, 7, false),
-        // 2: Up idle/walk0
-        new(8, 9, 10, 11, false),
-        // 3: Up walk1
-        new(12, 13, 14, 15, false),
-        // 4: Left idle/walk0 (base sprite, no flip)
-        new(16, 17, 18, 19, false),
-        // 5: Left walk1
-        new(20, 21, 22, 23, false),
-        // 6: Right idle/walk0 (horizontally flipped left sprite)
-        new(16, 17, 18, 19, true),
-        // 7: Right walk1
-        new(20, 21, 22, 23, true),
-        // 8: Down attack
-        new(24, 25, 26, 27, false),
-        // 9: Up attack
-        new(28, 29, 30, 31, false),
-        // 10: Left attack
-        new(32, 33, 34, 35, false),
-        // 11: Right attack (flipped left attack)
-        new(32, 33, 34, 35, true),
+        // 0: Down idle/walk0 — frame 2 tiles ($08, $0A)
+        new(0x08, 0x0A, 0x09, 0x0B, false),
+        // 1: Down walk1 — same tiles, h-flipped (swaps left/right halves)
+        new(0x08, 0x0A, 0x09, 0x0B, true),
+        // 2: Up idle/walk0 — frame 3 tiles ($0C, $0E)
+        new(0x0C, 0x0E, 0x0D, 0x0F, false),
+        // 3: Up walk1 — same tiles, h-flipped
+        new(0x0C, 0x0E, 0x0D, 0x0F, true),
+        // 4: Left idle/walk0 — frame 0 tiles ($00, $02), h-flipped
+        new(0x00, 0x02, 0x01, 0x03, true),
+        // 5: Left walk1 — frame 1 tiles ($04, $06), h-flipped
+        new(0x04, 0x06, 0x05, 0x07, true),
+        // 6: Right idle/walk0 — frame 0 tiles ($00, $02), no flip
+        new(0x00, 0x02, 0x01, 0x03, false),
+        // 7: Right walk1 — frame 1 tiles ($04, $06), no flip
+        new(0x04, 0x06, 0x05, 0x07, false),
+        // 8: Down attack — frame 6 tiles ($14, $16)
+        new(0x14, 0x16, 0x15, 0x17, false),
+        // 9: Up attack — frame 7 tiles ($18, $1A)
+        new(0x18, 0x1A, 0x19, 0x1B, false),
+        // 10: Left attack — frame 4 tiles ($10, $12), h-flipped
+        new(0x10, 0x12, 0x11, 0x13, true),
+        // 11: Right attack — frame 4 tiles ($10, $12), no flip
+        new(0x10, 0x12, 0x11, 0x13, false),
     };
 
     // Test tile data (used when TileLookup is not available)

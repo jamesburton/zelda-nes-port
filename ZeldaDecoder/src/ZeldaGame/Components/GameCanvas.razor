@@ -43,6 +43,8 @@
 
     private async Task LoadGameDataAsync()
     {
+        try
+        {
         var loader = new GameDataLoader(Http);
         var success = await loader.LoadAllAsync();
 
@@ -90,6 +92,11 @@
             }
 
             GameState.DataLoaded = true;
+        }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"LoadGameDataAsync EXCEPTION: {ex}");
         }
     }
 

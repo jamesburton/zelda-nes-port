@@ -114,61 +114,29 @@ public static class SpriteSheetExporter
         var spritePalette = palettes.FirstOrDefault(p => p.Context == PaletteContext.Sprite)
                             ?? palettes[0];
 
-        // (a) overworld-tiles.png - Bank 0 table 0 with overworld palette
-        var overworldTable = tables.FirstOrDefault(t => t.BankIndex == 0 && t.TableIndex == 0);
-        if (overworldTable != null)
-        {
-            ExportSpriteSheet(overworldTable, overworldPalette,
-                Path.Combine(graphicsDir, "overworld-tiles.png"), scale);
-        }
+        // Find tables by tableIndex (BG=0, Sprites=1)
+        var bgTable = tables.FirstOrDefault(t => t.TableIndex == 0) ?? tables[0];
+        var spriteTable = tables.FirstOrDefault(t => t.TableIndex == 1) ?? tables[^1];
 
-        // (b) dungeon-tiles.png - Bank 2 dungeon tiles with dungeon palette
-        var dungeonTable = tables.FirstOrDefault(t => t.BankIndex == 2);
-        if (dungeonTable != null)
-        {
-            ExportSpriteSheet(dungeonTable, dungeonPalette,
-                Path.Combine(graphicsDir, "dungeon-tiles.png"), scale);
-        }
-        else
-        {
-            // Fallback: use Bank 1 table 0 if no Bank 2 table found
-            var fallback = tables.FirstOrDefault(t => t.BankIndex == 1);
-            if (fallback != null)
-            {
-                ExportSpriteSheet(fallback, dungeonPalette,
-                    Path.Combine(graphicsDir, "dungeon-tiles.png"), scale);
-            }
-        }
+        // (a) overworld-tiles.png - background pattern table with overworld palette
+        ExportSpriteSheet(bgTable, overworldPalette,
+            Path.Combine(graphicsDir, "overworld-tiles.png"), scale);
+
+        // (b) dungeon-tiles.png - background tiles with dungeon palette (reuse BG table)
+        ExportSpriteSheet(bgTable, dungeonPalette,
+            Path.Combine(graphicsDir, "dungeon-tiles.png"), scale);
 
         // (c) sprites.png - sprite pattern table with sprite palette
-        var spriteTable = tables.FirstOrDefault(t => t.BankIndex == 0 && t.TableIndex == 1)
-                          ?? tables.FirstOrDefault(t => t.BankIndex == 3);
-        if (spriteTable != null)
-        {
-            ExportSpriteSheet(spriteTable, spritePalette,
-                Path.Combine(graphicsDir, "sprites.png"), scale);
-        }
+        ExportSpriteSheet(spriteTable, spritePalette,
+            Path.Combine(graphicsDir, "sprites.png"), scale);
 
-        // (d) hud.png - HUD tiles (typically in Bank 1 or Bank 3)
-        var hudTable = tables.FirstOrDefault(t => t.BankIndex == 1 && t.TableIndex == 0)
-                       ?? tables.FirstOrDefault(t => t.BankIndex == 3);
-        if (hudTable != null)
-        {
-            ExportSpriteSheet(hudTable, overworldPalette,
-                Path.Combine(graphicsDir, "hud.png"), scale);
-        }
+        // (d) hud.png - BG tiles contain HUD elements, render with overworld palette
+        ExportSpriteSheet(bgTable, overworldPalette,
+            Path.Combine(graphicsDir, "hud.png"), scale);
 
-        // (e) title-screen.png - title screen tile bank
-        // Use heuristic: look for a bank with low-entropy (tile-like) data that is
-        // distinct from the main gameplay banks. Typically a later bank pattern table.
-        var titleTable = FindTitleScreenTable(tables);
-        var titlePalette = palettes.FirstOrDefault(p => p.Context == PaletteContext.Title)
-                           ?? overworldPalette;
-        if (titleTable != null)
-        {
-            ExportSpriteSheet(titleTable, titlePalette,
-                Path.Combine(graphicsDir, "title-screen.png"), scale);
-        }
+        // (e) title-screen.png - sprite table contains title screen text/characters
+        ExportSpriteSheet(spriteTable, overworldPalette,
+            Path.Combine(graphicsDir, "title-screen.png"), scale);
     }
 
     /// <summary>

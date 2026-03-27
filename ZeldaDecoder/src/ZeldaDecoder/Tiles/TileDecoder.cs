@@ -50,143 +50,50 @@ public static class TileDecoder
     }
 
     /// <summary>
-    /// Extracts all pattern tables from the ROM using known Zelda tile data locations
-    /// and entropy-based heuristic scanning. NES Zelda uses CHR-RAM, so tile graphics
-    /// are embedded in PRG ROM and copied to PPU pattern tables at runtime.
+    /// Extracts background and sprite pattern tables from the ROM.
+    /// Zelda 1 uses CHR-RAM (MMC1 mapper): tile graphics are scattered across PRG ROM
+    /// and assembled into PPU pattern tables at runtime via writes to PPU $2006/$2007.
+    /// Addresses sourced from aldonunez/zelda1-disassembly.
     /// </summary>
     public static List<PatternTable> ExtractAllTables(RomData rom)
     {
-        var tables = new List<PatternTable>();
+        // Background pattern table = PPU PT1 ($1000-$1FFF), selected by PPUCTRL bit 4 = 1.
+        // Used by nametable rendering for overworld terrain, dungeon walls, HUD, etc.
+        // Assembled from 3 PRG ROM sources loaded in sequence at game start:
+        //   $1000-$16FF (tiles $00-$6F): CommonBackgroundPatterns, Bank 2 offset 0x076F, 1792 bytes
+        //   $1700-$1F1F (tiles $70-$F1): PatternBlockOWBG, Bank 3 offset 0x092B, 2080 bytes
+        //   $1F20-$1FFF (tiles $F2-$FF): CommonMiscPatterns, Bank 2 offset 0x0E6F, 224 bytes
+        var bgTiles = new byte[TilesPerTable][,];
+        ReadTileRange(rom.PrgBanks[2].Data, 0x076F, bgTiles, 0x00, 112);  // $00-$6F
+        ReadTileRange(rom.PrgBanks[3].Data, 0x092B, bgTiles, 0x70, 130);  // $70-$F1
+        ReadTileRange(rom.PrgBanks[2].Data, 0x0E6F, bgTiles, 0xF2, 14);   // $F2-$FF
 
-        // Known Zelda PRG ROM tile data locations (CHR-RAM game):
-        // Bank 7 (last bank, fixed): background pattern table data
-        // Bank 5: sprite pattern table data
-        // Bank 4: additional sprite/tile data
-        // Bank 6: additional background tile data
-        var knownLocations = new (int bankIdx, int offset, int tableIdx)[]
+        // Sprite pattern table = PPU PT0 ($0000-$0FFF), selected by PPUCTRL bit 3 = 0.
+        // Used by sprite rendering for Link, enemies, items, text characters.
+        // Assembled from 3 PRG ROM sources:
+        //   $0000-$06FF (tiles $00-$6F): CommonSpritePatterns, Bank 2 offset 0x006F, 1792 bytes
+        //   $0700-$08DF (tiles $70-$8D): DemoSpritePatterns (retained from title), Bank 1 offset 0x0DA4, 480 bytes
+        //   $08E0-$0FFF (tiles $8E-$FF): PatternBlockOWSP, Bank 3 offset 0x114B, 1824 bytes
+        var spriteTiles = new byte[TilesPerTable][,];
+        ReadTileRange(rom.PrgBanks[2].Data, 0x006F, spriteTiles, 0x00, 112);  // $00-$6F
+        ReadTileRange(rom.PrgBanks[1].Data, 0x0DA4, spriteTiles, 0x70, 30);   // $70-$8D
+        ReadTileRange(rom.PrgBanks[3].Data, 0x114B, spriteTiles, 0x8E, 114);  // $8E-$FF
+
+        return new List<PatternTable>
         {
-            (7, 0x0000, 0), // Background tiles table 0 (bank 7, first 4KB)
-            (7, 0x1000, 1), // Background tiles table 1 (bank 7, second 4KB)
-            (5, 0x0000, 0), // Sprite tiles table 0 (bank 5)
-            (5, 0x1000, 1), // Sprite tiles table 1 (bank 5)
-            (4, 0x0000, 0), // Additional sprite data (bank 4)
-            (4, 0x1000, 1), // Additional sprite data (bank 4)
-            (6, 0x0000, 0), // Additional background data (bank 6)
-            (6, 0x1000, 1), // Additional background data (bank 6)
+            new PatternTable(bgTiles, 0, 0, 0x0877F),       // BG table (tableIndex=0)
+            new PatternTable(spriteTiles, 0, 1, 0x0807F),    // Sprite table (tableIndex=1)
         };
-
-        var usedBankOffsets = new HashSet<(int, int)>();
-
-        // Try known locations first, validate with tile diversity check
-        foreach (var (bankIdx, offset, tableIdx) in knownLocations)
-        {
-            if (bankIdx >= rom.PrgBanks.Length) continue;
-            if (offset + BytesPerTable > rom.PrgBanks[bankIdx].Data.Length) continue;
-
-            var table = DecodePatternTable(rom.PrgBanks[bankIdx].Data, offset, bankIdx, tableIdx);
-            int uniformCount = CountUniformTiles(table);
-
-            // Accept if fewer than 50% of tiles are uniform (solid single color)
-            if (uniformCount < TilesPerTable / 2)
-            {
-                tables.Add(table);
-                usedBankOffsets.Add((bankIdx, offset));
-            }
-        }
-
-        // If we didn't find enough good tables from known locations, scan all banks
-        if (tables.Count < 2)
-        {
-            var candidates = new List<(PatternTable table, int uniformCount, double entropy)>();
-
-            for (int bankIdx = 0; bankIdx < rom.PrgBanks.Length; bankIdx++)
-            {
-                var bankData = rom.PrgBanks[bankIdx].Data;
-
-                for (int offset = 0; offset + BytesPerTable <= bankData.Length; offset += BytesPerTable)
-                {
-                    if (usedBankOffsets.Contains((bankIdx, offset))) continue;
-
-                    double entropy = CalculateShannonEntropy(bankData, offset, BytesPerTable);
-
-                    // Tile data typically has entropy between 2.0 and 5.5
-                    // Code/random data is higher; all-zero is 0
-                    if (entropy >= 1.5 && entropy <= 5.5)
-                    {
-                        int tableIdx = offset / BytesPerTable;
-                        var table = DecodePatternTable(bankData, offset, bankIdx, tableIdx);
-                        int uniformCount = CountUniformTiles(table);
-
-                        if (uniformCount < TilesPerTable / 2)
-                        {
-                            candidates.Add((table, uniformCount, entropy));
-                        }
-                    }
-                }
-            }
-
-            // Sort by fewest uniform tiles (most diverse = most likely real tile data)
-            foreach (var (table, _, _) in candidates.OrderBy(c => c.uniformCount))
-            {
-                tables.Add(table);
-            }
-        }
-
-        // Ensure we always return at least 2 tables (background + sprite)
-        // even if the data looks bad, fall back to the best available
-        if (tables.Count == 0)
-        {
-            // Last resort: bank 7 (fixed bank in MMC1) offsets 0x0000 and 0x1000
-            int lastBank = rom.PrgBanks.Length - 1;
-            tables.Add(DecodePatternTable(rom.PrgBanks[lastBank].Data, 0, lastBank, 0));
-            tables.Add(DecodePatternTable(rom.PrgBanks[lastBank].Data, 0x1000, lastBank, 1));
-        }
-
-        return tables;
     }
 
     /// <summary>
-    /// Counts how many tiles in a pattern table are uniform (all pixels the same color).
-    /// Real tile data has relatively few uniform tiles; program code decoded as tiles
-    /// tends to produce many solid-color tiles.
+    /// Reads a range of 2bpp tiles from bank data into the target tile array.
     /// </summary>
-    private static int CountUniformTiles(PatternTable table)
+    private static void ReadTileRange(byte[] bankData, int bankOffset, byte[][,] tiles, int startTileIndex, int tileCount)
     {
-        int uniformCount = 0;
-        for (int i = 0; i < table.TileCount; i++)
+        for (int i = 0; i < tileCount; i++)
         {
-            var tile = table.GetTile(i);
-            byte first = tile[0, 0];
-            bool allSame = true;
-            for (int r = 0; r < 8 && allSame; r++)
-                for (int c = 0; c < 8 && allSame; c++)
-                    if (tile[r, c] != first) allSame = false;
-            if (allSame) uniformCount++;
+            tiles[startTileIndex + i] = DecodeTile(bankData, bankOffset + i * BytesPerTile);
         }
-        return uniformCount;
-    }
-
-    /// <summary>
-    /// Calculates Shannon entropy for a block of data.
-    /// Lower entropy indicates more repetitive/structured data (likely tile patterns).
-    /// Higher entropy indicates code or random data.
-    /// </summary>
-    private static double CalculateShannonEntropy(byte[] data, int offset, int length)
-    {
-        var frequency = new int[256];
-        for (int i = 0; i < length; i++)
-        {
-            frequency[data[offset + i]]++;
-        }
-
-        double entropy = 0.0;
-        for (int i = 0; i < 256; i++)
-        {
-            if (frequency[i] == 0) continue;
-            double p = (double)frequency[i] / length;
-            entropy -= p * Math.Log2(p);
-        }
-
-        return entropy;
     }
 }

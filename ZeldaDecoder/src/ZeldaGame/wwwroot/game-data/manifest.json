@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "romFile": "zelda.nes",
-  "generatedAt": "2026-03-27T12:26:24.1838389Z",
+  "generatedAt": "2026-03-27T18:07:49.5463033Z",
   "files": [
     {
       "path": "audio/sequences.json",
@@ -35,7 +35,7 @@
       "path": "dungeons/room-000.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 615,
+      "size": 765,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -44,7 +44,7 @@
       "path": "dungeons/room-001.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 586,
+      "size": 700,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -53,7 +53,7 @@
       "path": "dungeons/room-002.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 636,
+      "size": 741,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -62,7 +62,7 @@
       "path": "dungeons/room-003.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 645,
+      "size": 720,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -71,7 +71,7 @@
       "path": "dungeons/room-004.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 617,
+      "size": 671,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -80,7 +80,7 @@
       "path": "dungeons/room-005.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 574,
+      "size": 678,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -89,7 +89,7 @@
       "path": "dungeons/room-006.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 587,
+      "size": 677,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -98,7 +98,7 @@
       "path": "dungeons/room-007.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 637,
+      "size": 732,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -116,7 +116,7 @@
       "path": "dungeons/room-009.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 628,
+      "size": 687,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -125,7 +125,7 @@
       "path": "dungeons/room-010.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 632,
+      "size": 701,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -134,7 +134,7 @@
       "path": "dungeons/room-011.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 585,
+      "size": 643,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -143,7 +143,7 @@
       "path": "dungeons/room-012.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 555,
+      "size": 654,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -152,7 +152,7 @@
       "path": "dungeons/room-013.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 564,
+      "size": 633,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -161,7 +161,7 @@
       "path": "dungeons/room-014.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 565,
+      "size": 729,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -170,7 +170,7 @@
       "path": "dungeons/room-015.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 582,
+      "size": 691,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -179,7 +179,7 @@
       "path": "dungeons/room-016.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 570,
+      "size": 661,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -188,7 +188,7 @@
       "path": "dungeons/room-017.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 582,
+      "size": 638,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -197,7 +197,7 @@
       "path": "dungeons/room-018.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 615,
+      "size": 652,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -206,7 +206,7 @@
       "path": "dungeons/room-019.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 610,
+      "size": 720,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -215,7 +215,7 @@
       "path": "dungeons/room-020.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 575,
+      "size": 662,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -224,7 +224,7 @@
       "path": "dungeons/room-021.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 601,
+      "size": 674,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -233,7 +233,7 @@
       "path": "dungeons/room-022.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 552,
+      "size": 682,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -242,7 +242,7 @@
       "path": "dungeons/room-023.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 571,
+      "size": 616,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -251,7 +251,7 @@
       "path": "dungeons/room-024.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 582,
+      "size": 674,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -260,7 +260,7 @@
       "path": "dungeons/room-025.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 608,
+      "size": 724,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -269,7 +269,7 @@
       "path": "dungeons/room-026.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 581,
+      "size": 721,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -278,7 +278,7 @@
       "path": "dungeons/room-027.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 579,
+      "size": 704,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -287,7 +287,7 @@
       "path": "dungeons/room-028.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 577,
+      "size": 674,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -296,7 +296,7 @@
       "path": "dungeons/room-029.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 592,
+      "size": 735,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -305,7 +305,7 @@
       "path": "dungeons/room-030.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 577,
+      "size": 659,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -314,7 +314,7 @@
       "path": "dungeons/room-031.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 628,
+      "size": 682,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -323,7 +323,7 @@
       "path": "dungeons/room-032.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 605,
+      "size": 732,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -332,7 +332,7 @@
       "path": "dungeons/room-033.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 642,
+      "size": 714,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -341,7 +341,7 @@
       "path": "dungeons/room-034.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 652,
+      "size": 707,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -350,7 +350,7 @@
       "path": "dungeons/room-035.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 586,
+      "size": 698,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -359,7 +359,7 @@
       "path": "dungeons/room-036.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 508,
+      "size": 656,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -368,7 +368,7 @@
       "path": "dungeons/room-037.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 591,
+      "size": 670,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -377,7 +377,7 @@
       "path": "dungeons/room-038.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 616,
+      "size": 697,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -386,7 +386,7 @@
       "path": "dungeons/room-039.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 485,
+      "size": 583,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -395,7 +395,7 @@
       "path": "dungeons/room-040.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 534,
+      "size": 643,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -404,7 +404,7 @@
       "path": "dungeons/room-041.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 571,
+      "size": 687,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -413,7 +413,7 @@
       "path": "dungeons/room-042.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 466,
+      "size": 605,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -422,7 +422,7 @@
       "path": "dungeons/room-043.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 515,
+      "size": 645,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -431,7 +431,7 @@
       "path": "dungeons/room-044.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 491,
+      "size": 589,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -440,7 +440,7 @@
       "path": "dungeons/room-045.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 577,
+      "size": 730,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -449,7 +449,7 @@
       "path": "dungeons/room-046.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 597,
+      "size": 754,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -458,7 +458,7 @@
       "path": "dungeons/room-047.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 556,
+      "size": 740,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -467,7 +467,7 @@
       "path": "dungeons/room-048.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 503,
+      "size": 610,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -476,7 +476,7 @@
       "path": "dungeons/room-049.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 543,
+      "size": 700,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -485,7 +485,7 @@
       "path": "dungeons/room-050.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 583,
+      "size": 766,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -494,7 +494,7 @@
       "path": "dungeons/room-051.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 601,
+      "size": 767,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -503,7 +503,7 @@
       "path": "dungeons/room-052.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 591,
+      "size": 761,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -512,7 +512,7 @@
       "path": "dungeons/room-053.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 592,
+      "size": 732,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -521,7 +521,7 @@
       "path": "dungeons/room-054.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 658,
+      "size": 760,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -530,7 +530,7 @@
       "path": "dungeons/room-055.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 586,
+      "size": 765,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -539,7 +539,7 @@
       "path": "dungeons/room-056.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 623,
+      "size": 784,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -548,7 +548,7 @@
       "path": "dungeons/room-057.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 621,
+      "size": 783,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -557,7 +557,7 @@
       "path": "dungeons/room-058.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 581,
+      "size": 747,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -566,7 +566,7 @@
       "path": "dungeons/room-059.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 600,
+      "size": 732,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -575,7 +575,7 @@
       "path": "dungeons/room-060.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 634,
+      "size": 777,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -584,7 +584,7 @@
       "path": "dungeons/room-061.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 609,
+      "size": 772,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -593,7 +593,7 @@
       "path": "dungeons/room-062.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 650,
+      "size": 780,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -602,7 +602,7 @@
       "path": "dungeons/room-063.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 586,
+      "size": 781,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -611,7 +611,7 @@
       "path": "dungeons/room-064.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 598,
+      "size": 738,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -620,7 +620,7 @@
       "path": "dungeons/room-065.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 639,
+      "size": 779,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -629,7 +629,7 @@
       "path": "dungeons/room-066.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 659,
+      "size": 725,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -638,7 +638,7 @@
       "path": "dungeons/room-067.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 583,
+      "size": 707,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -647,7 +647,7 @@
       "path": "dungeons/room-068.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 568,
+      "size": 776,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -656,7 +656,7 @@
       "path": "dungeons/room-069.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 606,
+      "size": 770,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -665,7 +665,7 @@
       "path": "dungeons/room-070.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 637,
+      "size": 796,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -674,7 +674,7 @@
       "path": "dungeons/room-071.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 605,
+      "size": 773,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -683,7 +683,7 @@
       "path": "dungeons/room-072.png",
       "type": "png",
       "domain": "dungeons",
-      "size": 594,
+      "size": 793,
       "metadata": {
         "roomTemplateCount": 73
       }
@@ -692,108 +692,108 @@
       "path": "enemies/enemies.json",
       "type": "json",
       "domain": "enemies",
-      "size": 17836618,
+      "size": 59898,
       "metadata": {
         "enemyTypeCount": 46,
-        "placementCount": 123127
+        "placementCount": 355
       }
     },
     {
       "path": "enemies/placements.json",
       "type": "json",
       "domain": "enemies",
-      "size": 22057442,
+      "size": 63467,
       "metadata": {
         "enemyTypeCount": 46,
-        "placementCount": 123127
+        "placementCount": 355
       }
     },
     {
       "path": "graphics/dungeon-tiles.png",
       "type": "png",
       "domain": "graphics",
-      "size": 4515,
+      "size": 4627,
       "metadata": {
-        "tileCount": 2048,
-        "patternTableCount": 8,
-        "paletteSetCount": 13
+        "tileCount": 512,
+        "patternTableCount": 2,
+        "paletteSetCount": 2
       }
     },
     {
       "path": "graphics/hud.png",
       "type": "png",
       "domain": "graphics",
-      "size": 5897,
+      "size": 4627,
       "metadata": {
-        "tileCount": 2048,
-        "patternTableCount": 8,
-        "paletteSetCount": 13
+        "tileCount": 512,
+        "patternTableCount": 2,
+        "paletteSetCount": 2
       }
     },
     {
       "path": "graphics/metatiles.json",
       "type": "json",
       "domain": "graphics",
-      "size": 38063,
+      "size": 38476,
       "metadata": {
-        "tileCount": 2048,
-        "patternTableCount": 8,
-        "paletteSetCount": 13
+        "tileCount": 512,
+        "patternTableCount": 2,
+        "paletteSetCount": 2
       }
     },
     {
       "path": "graphics/overworld-tiles.png",
       "type": "png",
       "domain": "graphics",
-      "size": 2296,
+      "size": 4627,
       "metadata": {
-        "tileCount": 2048,
-        "patternTableCount": 8,
-        "paletteSetCount": 13
+        "tileCount": 512,
+        "patternTableCount": 2,
+        "paletteSetCount": 2
       }
     },
     {
       "path": "graphics/palettes.json",
       "type": "json",
       "domain": "graphics",
-      "size": 6432,
+      "size": 1012,
       "metadata": {
-        "tileCount": 2048,
-        "patternTableCount": 8,
-        "paletteSetCount": 13
+        "tileCount": 512,
+        "patternTableCount": 2,
+        "paletteSetCount": 2
       }
     },
     {
       "path": "graphics/sprites.png",
       "type": "png",
       "domain": "graphics",
-      "size": 5549,
+      "size": 7652,
       "metadata": {
-        "tileCount": 2048,
-        "patternTableCount": 8,
-        "paletteSetCount": 13
+        "tileCount": 512,
+        "patternTableCount": 2,
+        "paletteSetCount": 2
       }
     },
     {
       "path": "graphics/tiles.json",
       "type": "json",
       "domain": "graphics",
-      "size": 207775,
+      "size": 51961,
       "metadata": {
-        "tileCount": 2048,
-        "patternTableCount": 8,
-        "paletteSetCount": 13
+        "tileCount": 512,
+        "patternTableCount": 2,
+        "paletteSetCount": 2
       }
     },
     {
       "path": "graphics/title-screen.png",
       "type": "png",
       "domain": "graphics",
-      "size": 6161,
+      "size": 7669,
       "metadata": {
-        "tileCount": 2048,
-        "patternTableCount": 8,
-        "paletteSetCount": 13
+        "tileCount": 512,
+        "patternTableCount": 2,
+        "paletteSetCount": 2
       }
     },
     {
@@ -822,7 +822,7 @@
       "path": "overworld/overworld-map.png",
       "type": "png",
       "domain": "overworld",
-      "size": 31101,
+      "size": 37718,
       "metadata": {
         "screenCount": 128
       }
@@ -831,7 +831,7 @@
       "path": "overworld/screens.json",
       "type": "json",
       "domain": "overworld",
-      "size": 443786,
+      "size": 438735,
       "metadata": {
         "screenCount": 128
       }

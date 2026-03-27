@@ -11,16 +11,15 @@ public static class PaletteExtractor
     /// <summary>
     /// Known palette data locations in the Zelda ROM.
     /// Each entry: (bankIndex, bankOffset, context, description)
+    /// Addresses from aldonunez/zelda1-disassembly: LevelInfoOW palette transfer record.
+    /// Overworld palette: 32 bytes at Bank 6 offset 0x1303 (file 0x19313).
+    ///   First 16 bytes = BG palettes (PPU $3F00-$3F0F), next 16 = sprite (PPU $3F10-$3F1F).
     /// </summary>
     private static readonly (int BankIndex, int BankOffset, PaletteContext Context, string Description)[] KnownLocations =
     [
-        // Bank 2: overworld and sprite palettes at PRG offset 0x094F0 and 0x09552
-        (2, 0x14F0, PaletteContext.Overworld, "Overworld background palettes (set A)"),
-        (2, 0x1500, PaletteContext.Overworld, "Overworld background palettes (set B)"),
-        (2, 0x1552, PaletteContext.Sprite, "Sprite palettes (overworld)"),
-        (2, 0x1562, PaletteContext.Sprite, "Sprite palettes (dungeon)"),
-        // Bank 6: dungeon palettes
-        (6, 0x1480, PaletteContext.Dungeon, "Dungeon palettes"),
+        // Bank 6: overworld gameplay palettes from LevelInfoOW
+        (6, 0x1303, PaletteContext.Overworld, "Overworld background palettes"),
+        (6, 0x1313, PaletteContext.Sprite, "Overworld sprite palettes"),
     ];
 
     public static List<PaletteSet> ExtractPalettes(RomData rom)
@@ -54,36 +53,6 @@ public static class PaletteExtractor
                 RomOffset = prgOffset,
                 RawBytes = rawBytes
             });
-        }
-
-        // Scan Bank 6 for additional dungeon palette sets (8 consecutive sets at each location)
-        if (rom.PrgBanks.Length > 6)
-        {
-            var bank6 = rom.PrgBanks[6].Data;
-            int[] bank6PaletteStarts = [0x1580, 0x1670, 0x1770, 0x1870, 0x1970, 0x1A60, 0x1B60, 0x1C60];
-
-            foreach (var start in bank6PaletteStarts)
-            {
-                if (start + BytesPerPaletteSet > bank6.Length)
-                    continue;
-
-                var rawBytes = new byte[BytesPerPaletteSet];
-                Array.Copy(bank6, start, rawBytes, 0, BytesPerPaletteSet);
-
-                if (!IsValidPaletteData(rawBytes))
-                    continue;
-
-                var palettes = ParsePaletteSet(rawBytes);
-                int prgOffset = rom.PrgBanks[6].RomOffset + start;
-
-                paletteSets.Add(new PaletteSet
-                {
-                    Palettes = palettes,
-                    Context = PaletteContext.Dungeon,
-                    RomOffset = prgOffset,
-                    RawBytes = rawBytes
-                });
-            }
         }
 
         return paletteSets;

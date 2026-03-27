@@ -72,13 +72,13 @@ public class TileDecoderTests
     }
 
     [Fact]
-    public void ExtractAllTables_ZeldaNes_ProducesAtLeast4PatternTables()
+    public void ExtractAllTables_ZeldaNes_ProducesExactly2PatternTables()
     {
         var romData = RomReader.Read(GetRomPath());
 
         var tables = TileDecoder.ExtractAllTables(romData);
 
-        tables.Should().HaveCountGreaterThanOrEqualTo(4);
+        tables.Should().HaveCount(2); // BG (tableIndex=0) + Sprites (tableIndex=1)
     }
 
     [Fact]
