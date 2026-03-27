@@ -20,17 +20,25 @@ public sealed class CaveFileEntry
     [JsonPropertyName("caveId")]
     public int CaveId { get; set; }
 
-    /// <summary>Cave type: "item", "shop", "hint", "sword".</summary>
-    [JsonPropertyName("type")]
-    public string Type { get; set; } = "";
+    /// <summary>Cave type: "ItemShop", "DungeonEntrance", "PayForInfo", etc.</summary>
+    [JsonPropertyName("caveType")]
+    public string CaveType { get; set; } = "";
 
     /// <summary>Overworld screen ID where this cave is located.</summary>
     [JsonPropertyName("screenId")]
     public int ScreenId { get; set; }
 
-    /// <summary>NPC text message displayed in the cave.</summary>
-    [JsonPropertyName("npcText")]
-    public string NpcText { get; set; } = "";
+    /// <summary>Contents description from decoder (e.g. "Shop type 0", "Dungeon 3 entrance").</summary>
+    [JsonPropertyName("contents")]
+    public string Contents { get; set; } = "";
+
+    /// <summary>ROM offset where this cave data was found.</summary>
+    [JsonPropertyName("romOffset")]
+    public int RomOffset { get; set; }
+
+    /// <summary>Raw bytes from ROM (base64 encoded).</summary>
+    [JsonPropertyName("rawBytes")]
+    public string RawBytes { get; set; } = "";
 
     /// <summary>Items available in this cave (for shops: with prices).</summary>
     [JsonPropertyName("items")]
@@ -39,6 +47,22 @@ public sealed class CaveFileEntry
     /// <summary>Quest number this cave appears in (0 = both quests).</summary>
     [JsonPropertyName("quest")]
     public int Quest { get; set; }
+
+    /// <summary>
+    /// Extracts the dungeon number from the contents string for DungeonEntrance type.
+    /// Returns 0 if not a dungeon entrance or if parsing fails.
+    /// </summary>
+    public int GetDungeonNumber()
+    {
+        if (CaveType != "DungeonEntrance" || string.IsNullOrEmpty(Contents))
+            return 0;
+
+        // Contents format: "Dungeon N entrance"
+        var parts = Contents.Split(' ');
+        if (parts.Length >= 2 && int.TryParse(parts[1], out var num))
+            return num;
+        return 0;
+    }
 }
 
 /// <summary>

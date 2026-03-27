@@ -35,6 +35,7 @@ public sealed class GameDataLoader
     public byte[]? RawTileIndices { get; private set; }
     public int RawTileCount { get; private set; }
     public MetatileData? MetatilesFromJson { get; private set; }
+    public CavesFile? CavesData { get; private set; }
     public ManifestFile? Manifest { get; private set; }
     public bool IsLoaded { get; private set; }
 
@@ -68,13 +69,15 @@ public sealed class GameDataLoader
             var palettesTask = LoadJsonAsync<PalettesFile>("game-data/graphics/palettes.json");
             var tilesTask = LoadJsonAsync<TilesFile>("game-data/graphics/tiles.json");
             var metatilesTask = LoadJsonAsync<MetatilesFile>("game-data/graphics/metatiles.json");
+            var cavesTask = LoadJsonAsync<CavesFile>("game-data/items/caves.json");
 
-            await Task.WhenAll(screensTask, quest1Task, quest2Task, palettesTask, tilesTask, metatilesTask);
+            await Task.WhenAll(screensTask, quest1Task, quest2Task, palettesTask, tilesTask, metatilesTask, cavesTask);
 
             var screensFile = await screensTask;
             Screens = screensFile?.Screens;
             Quest1 = await quest1Task;
             Quest2 = await quest2Task;
+            CavesData = await cavesTask;
 
             var palettesFile = await palettesTask;
             if (palettesFile?.PaletteSets != null)

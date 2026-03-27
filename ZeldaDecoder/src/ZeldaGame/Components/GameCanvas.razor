@@ -81,6 +81,12 @@
                 GameState.SceneManager = sceneManager;
             }
 
+            // Wire cave data for data-driven cave/dungeon entry
+            if (loader.CavesData?.Caves != null)
+            {
+                GameState.SetCaveData(loader.CavesData.Caves);
+            }
+
             GameState.DataLoaded = true;
         }
     }
