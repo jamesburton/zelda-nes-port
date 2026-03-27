@@ -107,12 +107,12 @@ public sealed class GameDataLoader
                               ?? tilesFile.Tables[0];
                 var spriteTable = tilesFile.Tables.FirstOrDefault(t => t.BankIndex == 0 && t.TableIndex == 1);
 
-                // Flatten background tiles
+                // Decode base64-encoded tile data and flatten
                 var allIndices = new List<byte>();
-                foreach (var tile in bgTable.Tiles)
+                foreach (var tileBase64 in bgTable.Tiles)
                 {
-                    foreach (var val in tile)
-                        allIndices.Add(val);
+                    var decoded = Convert.FromBase64String(tileBase64);
+                    allIndices.AddRange(decoded);
                 }
 
                 SpriteTileOffset = bgTable.Tiles.Length;
@@ -121,10 +121,10 @@ public sealed class GameDataLoader
                 // Append sprite tiles if available
                 if (spriteTable != null)
                 {
-                    foreach (var tile in spriteTable.Tiles)
+                    foreach (var tileBase64 in spriteTable.Tiles)
                     {
-                        foreach (var val in tile)
-                            allIndices.Add(val);
+                        var decoded = Convert.FromBase64String(tileBase64);
+                        allIndices.AddRange(decoded);
                     }
                     combinedCount += spriteTable.Tiles.Length;
                 }
@@ -260,7 +260,7 @@ public sealed class TileTableEntry
     public int TileCount { get; set; }
 
     [JsonPropertyName("tiles")]
-    public byte[][] Tiles { get; set; } = Array.Empty<byte[]>();
+    public string[] Tiles { get; set; } = Array.Empty<string>();
 }
 
 /// <summary>
