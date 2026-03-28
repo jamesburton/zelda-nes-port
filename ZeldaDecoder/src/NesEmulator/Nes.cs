@@ -1,0 +1,98 @@
+// ZeldaDecoder/src/NesEmulator/Nes.cs
+using NesEmulator.Cpu;
+using NesEmulator.Memory;
+using NesEmulator.Memory.Mapper;
+using NesEmulator.Ppu;
+
+namespace NesEmulator;
+
+/// <summary>
+/// Top-level NES system: loads an iNES ROM, wires CPU + PPU + Mapper, runs frames.
+/// </summary>
+public sealed class Nes
+{
+    public Cpu6502 Cpu { get; }
+    public Ppu2C02 Ppu { get; }
+    public MemoryBus Bus { get; }
+    public Mmc1Mapper Mapper { get; }
+
+    private const int CpuCyclesPerFrame = 29781; // ~341*262/3
+
+    public Nes(byte[] romData)
+    {
+        // Parse iNES header
+        if (romData.Length < 16 || romData[0] != 'N' || romData[1] != 'E' || romData[2] != 'S' || romData[3] != 0x1A)
+            throw new InvalidOperationException("Invalid iNES ROM header.");
+
+        int prgBankCount = romData[4];
+        int chrBankCount = romData[5];
+        bool hasTrainer = (romData[6] & 0x04) != 0;
+
+        int headerSize = 16;
+        int trainerSize = hasTrainer ? 512 : 0;
+        int prgSize = prgBankCount * 16384;
+        int chrSize = chrBankCount * 8192;
+
+        var prgRom = new byte[prgSize];
+        Array.Copy(romData, headerSize + trainerSize, prgRom, 0, prgSize);
+
+        Mapper = new Mmc1Mapper(prgRom);
+        Ppu = new Ppu2C02();
+
+        // Load CHR ROM into PPU pattern tables
+        if (chrSize > 0)
+        {
+            int chrOffset = headerSize + trainerSize + prgSize;
+            int copyLen = Math.Min(chrSize, 0x2000);
+            Array.Copy(romData, chrOffset, Ppu.Vram, 0, copyLen);
+        }
+
+        Bus = new MemoryBus(Ppu, Mapper);
+        Cpu = new Cpu6502(Bus.Read, Bus.Write);
+    }
+
+    public Nes(string romPath) : this(File.ReadAllBytes(romPath)) { }
+
+    public void Reset()
+    {
+        Cpu.Reset();
+    }
+
+    public void RunFrames(int count)
+    {
+        for (int f = 0; f < count; f++)
+        {
+            int startFrame = Ppu.FrameCount;
+            while (Ppu.FrameCount == startFrame)
+            {
+                Cpu.Step();
+                // 3 PPU ticks per CPU cycle
+                Ppu.Tick();
+                Ppu.Tick();
+                Ppu.Tick();
+
+                if (Ppu.NmiOccurred)
+                {
+                    Ppu.NmiOccurred = false;
+                    Nmi();
+                }
+            }
+        }
+    }
+
+    private void Nmi()
+    {
+        // Push PC high, PC low, then P
+        Cpu.Push((byte)(Cpu.PC >> 8));
+        Cpu.Push((byte)(Cpu.PC & 0xFF));
+        Cpu.Push((byte)(Cpu.P | StatusFlags.Unused));
+        Cpu.P |= StatusFlags.Interrupt;
+
+        // Jump to NMI vector at $FFFA/$FFFB
+        ushort lo = Cpu.Read(0xFFFA);
+        ushort hi = Cpu.Read(0xFFFB);
+        Cpu.PC = (ushort)(lo | (hi << 8));
+    }
+
+    public PpuSnapshot Snapshot() => PpuSnapshot.Capture(Ppu);
+}
