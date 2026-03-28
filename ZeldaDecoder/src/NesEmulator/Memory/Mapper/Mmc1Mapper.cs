@@ -15,6 +15,13 @@ public sealed class Mmc1Mapper
     private byte _chrBank1;   // reg 2
     private byte _prgBank;    // reg 3
 
+    // Public read-only accessors for analysis
+    public byte Control => _control;
+    public byte ChrBank0 => _chrBank0;
+    public byte ChrBank1 => _chrBank1;
+    public byte PrgBank => _prgBank;
+    public int PrgBankCount => _prgBankCount;
+
     public Mmc1Mapper(byte[] prgRom)
     {
         _prgBankCount = prgRom.Length / 0x4000;
