@@ -76,8 +76,12 @@ public sealed class Nes
             int startFrame = Ppu.FrameCount;
             while (Ppu.FrameCount == startFrame)
             {
+                Bus.CurrentPC = Cpu.PC;
                 Ppu.CpuCycle = Cpu.CycleCount;
                 Cpu.Step();
+
+                if (Cpu.BreakpointHit) return;
+
                 // 3 PPU ticks per CPU cycle
                 Ppu.Tick();
                 Ppu.Tick();
@@ -90,6 +94,51 @@ public sealed class Nes
                 }
             }
         }
+    }
+
+    public void RunSteps(int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            Bus.CurrentPC = Cpu.PC;
+            Ppu.CpuCycle = Cpu.CycleCount;
+            Cpu.Step();
+
+            if (Cpu.BreakpointHit) return;
+
+            Ppu.Tick();
+            Ppu.Tick();
+            Ppu.Tick();
+
+            if (Ppu.NmiOccurred)
+            {
+                Ppu.NmiOccurred = false;
+                Nmi();
+            }
+        }
+    }
+
+    public bool RunUntilBreak(int maxSteps)
+    {
+        for (int i = 0; i < maxSteps; i++)
+        {
+            Bus.CurrentPC = Cpu.PC;
+            Ppu.CpuCycle = Cpu.CycleCount;
+            Cpu.Step();
+
+            if (Cpu.BreakpointHit) return true;
+
+            Ppu.Tick();
+            Ppu.Tick();
+            Ppu.Tick();
+
+            if (Ppu.NmiOccurred)
+            {
+                Ppu.NmiOccurred = false;
+                Nmi();
+            }
+        }
+        return false;
     }
 
     private void Nmi()
