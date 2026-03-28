@@ -38,17 +38,20 @@ public static class MetatileExtractor
             if (i < secondaryCount)
             {
                 // "Type 3": explicit 4 tile IDs from SecondarySquaresOW
+                // NES Zelda writes metatiles using PPU vertical increment (column-major):
+                // byte 0 → TL, byte 1 → BL, byte 2 → TR, byte 3 → BR
                 tl = bank5[secondaryOffset + i * 4];
-                tr = bank5[secondaryOffset + i * 4 + 1];
-                bl = bank5[secondaryOffset + i * 4 + 2];
+                bl = bank5[secondaryOffset + i * 4 + 1];
+                tr = bank5[secondaryOffset + i * 4 + 2];
                 br = bank5[secondaryOffset + i * 4 + 3];
             }
             else
             {
-                // "Type 1": sequential tiles from base ID {ID, ID+1, ID+2, ID+3}
+                // "Type 1": sequential tiles from base ID
+                // Column-major: {ID=TL, ID+1=BL, ID+2=TR, ID+3=BR}
                 tl = baseTileId;
-                tr = (baseTileId + 1) & 0xFF;
-                bl = (baseTileId + 2) & 0xFF;
+                bl = (baseTileId + 1) & 0xFF;
+                tr = (baseTileId + 2) & 0xFF;
                 br = (baseTileId + 3) & 0xFF;
             }
 
