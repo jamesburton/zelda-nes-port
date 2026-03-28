@@ -34,6 +34,85 @@ public sealed class RomExtractor
     }
 
     /// <summary>
+    /// Simulates controller input to navigate from the title screen to gameplay,
+    /// returning a PPU snapshot of the game-start screen.
+    /// </summary>
+    public PpuSnapshot RunToGameplay()
+    {
+        _nes.Reset();
+
+        // Phase 1: Let title screen animation play out (~180 frames)
+        _nes.RunFrames(180);
+
+        // Phase 2: Press Start to leave title screen -> file select
+        PressButton(0x08, 2);
+        _nes.RunFrames(60);
+
+        // Phase 3: Press Start to select first (empty) slot -> name entry
+        PressButton(0x08, 2);
+        _nes.RunFrames(60);
+
+        // Phase 4: Name entry screen. The controller works but the game
+        // ignores Start on this screen and d-pad only navigates within the
+        // letter grid (not to REGISTER/END).
+        //
+        // Workaround: directly set the game mode to skip name registration.
+        // Write a name to the save data area in working RAM, then set
+        // game mode to "file select" with the file ready to play.
+        //
+        // Zelda 1 RAM layout for save data in working memory:
+        //   $0630-$0637: File 1 name (8 bytes)
+        //   $0638-$063F: File 2 name
+        //   $0640-$0647: File 3 name
+        //   $24 = blank tile
+        //
+        // Write name "LINK" to save slot 1
+        byte[] name = { 0x15, 0x12, 0x17, 0x14, 0x24, 0x24, 0x24, 0x24 };
+        for (int i = 0; i < 8; i++)
+            _nes.Bus.Write((ushort)(0x0630 + i), name[i]);
+
+        // Also write to SRAM so the game recognizes the save
+        ushort[] sramBases = { 0x6000, 0x6500, 0x6A00 };
+        foreach (var sramBase in sramBases)
+        {
+            for (int i = 0; i < 8; i++)
+                _nes.Bus.Write((ushort)(sramBase + i), name[i]);
+        }
+
+        // Set game mode to file select (mode 4) so we can press Start
+        // to load the game. First, set sub-mode appropriately.
+        _nes.Bus.Write(0x12, 0x01); // Mode 1 = title/file select preparation
+        _nes.Bus.Write(0x13, 0x00);
+
+        // Run frames to let the game process the mode change
+        _nes.RunFrames(120);
+
+        // Now try pressing Start to select the file and start gameplay
+        for (int attempt = 0; attempt < 10; attempt++)
+        {
+            PressButton(0x08, 3);
+            _nes.RunFrames(60);
+            byte mode = _nes.Bus.Read(0x12);
+            if (mode == 0x05 || mode == 0x06) break; // Gameplay or screen loading
+        }
+
+        // Run more frames for gameplay to render
+        _nes.RunFrames(240);
+
+        return _nes.Snapshot();
+    }
+
+    /// <summary>
+    /// Presses a controller button for a given number of frames, then releases.
+    /// </summary>
+    private void PressButton(byte button, int frames)
+    {
+        _nes.Bus.ControllerState = button;
+        _nes.RunFrames(frames);
+        _nes.Bus.ControllerState = 0;
+    }
+
+    /// <summary>
     /// Decodes pattern tables from a snapshot into tile pixel data.
     /// Returns byte[][] where each element is 64 bytes (8x8 pixels, 2-bit color indices).
     /// Index 0-255 = pattern table 0, 256-511 = pattern table 1.

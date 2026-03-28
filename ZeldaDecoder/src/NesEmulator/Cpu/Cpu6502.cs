@@ -117,6 +117,16 @@ public sealed class Cpu6502
             case 0xBA: X = SP; SetZN(X); break;
             case 0x9A: SP = X; break;
 
+            // BRK
+            case 0x00:
+                PC++; // skip padding byte
+                Push((byte)(PC >> 8));
+                Push((byte)(PC & 0xFF));
+                Push((byte)(P | StatusFlags.Break | StatusFlags.Unused));
+                P |= StatusFlags.Interrupt;
+                PC = (ushort)(Read(0xFFFE) | (Read(0xFFFF) << 8));
+                break;
+
             // NOP
             case 0xEA: break;
 

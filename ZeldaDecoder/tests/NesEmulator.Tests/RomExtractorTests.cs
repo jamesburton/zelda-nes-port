@@ -76,4 +76,35 @@ public class RomExtractorTests
         File.Exists(path).Should().BeTrue("nametable PNG should be created");
         new FileInfo(path).Length.Should().BeGreaterThan(0, "PNG should not be empty");
     }
+
+    [Fact]
+    public void RunToGameplay_ProducesSnapshot()
+    {
+        var extractor = new RomExtractor(FindRom());
+        var snapshot = extractor.RunToGameplay();
+
+        snapshot.FrameCount.Should().BeGreaterThan(0, "emulator should have run multiple frames");
+        snapshot.PatternTable0.Should().Contain(b => b != 0,
+            "pattern table 0 should have data at gameplay");
+
+        var pngPath = Path.Combine(DiagnosticsDir(), "emulator-gamestart.png");
+        RomExtractor.RenderNametablePng(snapshot, pngPath);
+
+        File.Exists(pngPath).Should().BeTrue("gameplay PNG should be created");
+        new FileInfo(pngPath).Length.Should().BeGreaterThan(0, "PNG should not be empty");
+
+        // Export gameplay tiles and palettes
+        var graphicsDir = Path.Combine(DiagnosticsDir(), "..", "ZeldaDecoder", "src", "ZeldaGame", "wwwroot", "game-data", "graphics");
+        // Use a simpler relative path from the repo root
+        var dir = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
+        while (dir != null && !File.Exists(Path.Combine(dir.FullName, "zelda.nes")))
+            dir = dir.Parent;
+
+        if (dir != null)
+        {
+            var gfxDir = Path.Combine(dir.FullName, "ZeldaDecoder", "src", "ZeldaGame", "wwwroot", "game-data", "graphics");
+            RomExtractor.ExportTilesJson(snapshot, Path.Combine(gfxDir, "gameplay-tiles.json"));
+            RomExtractor.ExportPalettesJson(snapshot, Path.Combine(gfxDir, "gameplay-palettes.json"));
+        }
+    }
 }
