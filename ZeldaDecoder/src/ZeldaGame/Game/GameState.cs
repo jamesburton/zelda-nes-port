@@ -114,6 +114,13 @@ public sealed class GameState
     /// <summary>Name entry screen handler.</summary>
     public NameEntryScreen? NameEntryScreenHandler { get; set; }
 
+    /// <summary>
+    /// PPU nametable snapshot of the starting screen, exported by the emulator.
+    /// When set, RenderPlaying uses RenderNametableScreen instead of the metatile path
+    /// for pixel-accurate background rendering.
+    /// </summary>
+    public NametableScreen? NametableStartScreen { get; set; }
+
     /// <summary>True when game data has finished loading (can transition from title to gameplay).</summary>
     public bool DataLoaded { get; set; }
 
@@ -594,7 +601,10 @@ public sealed class GameState
         buffer.Clear(0x00, 0x00, 0x00, 0xFF);
 
         // 2. Render scene (overworld, dungeon, or cave) tiles below HUD
-        if (SceneManager != null && Metatiles != null && TileLookup != null)
+        // Prefer nametable-based rendering (pixel-accurate PPU data from emulator) when available
+        if (NametableStartScreen != null && TileLookup != null && SceneManager == null)
+            ScreenRenderer.RenderNametableScreen(buffer, NametableStartScreen, TileLookup);
+        else if (SceneManager != null && Metatiles != null && TileLookup != null)
             SceneManager.RenderCurrentScene(buffer, Metatiles, TileLookup);
         else if (CurrentScreen != null && Metatiles != null && TileLookup != null)
             ScreenRenderer.RenderScreen(buffer, CurrentScreen, Metatiles, TileLookup);

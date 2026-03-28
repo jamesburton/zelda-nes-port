@@ -1,3 +1,4 @@
+@using System.Net.Http.Json
 @using ZeldaGame.Audio
 @using ZeldaGame.Data
 @using ZeldaGame.Engine
@@ -89,6 +90,23 @@
             if (loader.CavesData?.Caves != null)
             {
                 GameState.SetCaveData(loader.CavesData.Caves);
+            }
+
+            // Load nametable-screens.json for pixel-accurate PPU-based rendering
+            try
+            {
+                var nametableFile = await Http.GetFromJsonAsync<NametableScreensFile>(
+                    "game-data/overworld/nametable-screens.json");
+                if (nametableFile?.Screens != null && nametableFile.Screens.Length > 0)
+                {
+                    GameState.NametableStartScreen = nametableFile.Screens[0];
+                    Console.WriteLine($"GameCanvas: Loaded nametable screen (id={GameState.NametableStartScreen.ScreenId}, tiles={GameState.NametableStartScreen.TileIds.Length})");
+                }
+            }
+            catch (Exception)
+            {
+                // nametable-screens.json is optional; fall back to metatile rendering
+                Console.WriteLine("GameCanvas: nametable-screens.json not found, using metatile rendering");
             }
 
             GameState.DataLoaded = true;

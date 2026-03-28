@@ -107,4 +107,31 @@ public class RomExtractorTests
             RomExtractor.ExportPalettesJson(snapshot, Path.Combine(gfxDir, "gameplay-palettes.json"));
         }
     }
+
+    [Fact]
+    public void ExportNametableScreensJson_CreatesFile()
+    {
+        var extractor = new RomExtractor(FindRom());
+        var snapshot = extractor.RunToGameplay();
+
+        var dir = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
+        while (dir != null && !File.Exists(Path.Combine(dir.FullName, "zelda.nes")))
+            dir = dir.Parent;
+
+        dir.Should().NotBeNull("repo root with zelda.nes must be found");
+
+        var overworldDir = Path.Combine(dir!.FullName, "ZeldaDecoder", "src", "ZeldaGame", "wwwroot", "game-data", "overworld");
+        var outputPath = Path.Combine(overworldDir, "nametable-screens.json");
+
+        // Screen 119 is the starting screen (row 7, col 7 in the 16x8 overworld grid)
+        RomExtractor.ExportNametableJson(snapshot, outputPath, screenId: 119);
+
+        File.Exists(outputPath).Should().BeTrue("nametable-screens.json should be created");
+        new FileInfo(outputPath).Length.Should().BeGreaterThan(0, "file should not be empty");
+
+        // Also export gameplay tiles and palettes (the active bank at gameplay start)
+        var gfxDir = Path.Combine(dir.FullName, "ZeldaDecoder", "src", "ZeldaGame", "wwwroot", "game-data", "graphics");
+        RomExtractor.ExportTilesJson(snapshot, Path.Combine(gfxDir, "tiles.json"));
+        RomExtractor.ExportPalettesJson(snapshot, Path.Combine(gfxDir, "palettes.json"));
+    }
 }
