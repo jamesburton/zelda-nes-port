@@ -731,8 +731,8 @@ public sealed class GameState
         else
         {
             // Respawn at starting screen (row 7, col 7 = screen 119)
-            Player.X = 120; // Center
-            Player.Y = 136;
+            Player.X = 120;
+            Player.Y = 85;  // Center of starting screen
             if (SceneManager != null)
             {
                 SceneManager.ExitToOverworld(7, 7);
