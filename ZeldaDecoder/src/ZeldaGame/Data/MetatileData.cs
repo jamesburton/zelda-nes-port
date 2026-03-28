@@ -83,28 +83,13 @@ public sealed class MetatileData
     /// </summary>
     public static CollisionType GetDefaultCollision(int metatileId)
     {
+        // TODO: extract actual collision table from ROM.
+        // For now, all squares are walkable to allow free exploration.
+        // Cave/stairs squares still marked for entry detection.
         return metatileId switch
         {
-            // Ground fill squares (uniform fill tiles)
-            0 or 1 or 2 or 3 or 13 or 14 => CollisionType.Walkable,
-
-            // Walkable terrain (grass, thin trees, ground edges, paths)
-            // Squares 4-9 are ground/grass/tree variants used in walkable areas
-            4 or 5 or 6 or 7 or 8 or 9 => CollisionType.Walkable,
-
-            // Ladder/dock
-            10 or 11 => CollisionType.Ladder,
-
-            // Transition edges (walkable)
-            12 or 15 => CollisionType.Walkable,
-
-            // Stairs / cave entrance squares
             38 or 39 or 40 or 41 or 42 or 43 => CollisionType.Stairs,
-
-            // Solid obstacles: rock walls, mountains, dense forest, water
-            // Squares 16-17 (text/special), 18-37 (terrain features), 44+ (structures)
-            // These form the borders and barriers of each screen
-            _ => metatileId >= 56 ? CollisionType.Walkable : CollisionType.Solid,
+            _ => CollisionType.Walkable,
         };
     }
 }
