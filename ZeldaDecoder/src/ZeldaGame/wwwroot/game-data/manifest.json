@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "romFile": "zelda.nes",
-  "generatedAt": "2026-03-28T15:10:02.5676902Z",
+  "generatedAt": "2026-03-28T15:56:34.9988913Z",
   "files": [
     {
       "path": "audio/sequences.json",
@@ -712,7 +712,7 @@
       "path": "graphics/dungeon-tiles.png",
       "type": "png",
       "domain": "graphics",
-      "size": 4627,
+      "size": 4606,
       "metadata": {
         "tileCount": 512,
         "patternTableCount": 2,
@@ -723,7 +723,7 @@
       "path": "graphics/hud.png",
       "type": "png",
       "domain": "graphics",
-      "size": 4627,
+      "size": 4606,
       "metadata": {
         "tileCount": 512,
         "patternTableCount": 2,
@@ -745,7 +745,7 @@
       "path": "graphics/overworld-tiles.png",
       "type": "png",
       "domain": "graphics",
-      "size": 4627,
+      "size": 4606,
       "metadata": {
         "tileCount": 512,
         "patternTableCount": 2,

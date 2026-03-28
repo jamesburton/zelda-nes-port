@@ -60,13 +60,15 @@ public static class TileDecoder
         // Background pattern table = PPU PT1 ($1000-$1FFF), selected by PPUCTRL bit 4 = 1.
         // Used by nametable rendering for overworld terrain, dungeon walls, HUD, etc.
         // Assembled from 3 PRG ROM sources loaded in sequence at game start:
-        //   $1000-$16FF (tiles $00-$6F): CommonBackgroundPatterns, Bank 2 offset 0x076F, 1792 bytes
+        //   $1000-$16FF (tiles $00-$6F): CommonBackgroundPatterns, Bank 2 offset 0x077F, 1792 bytes
+        //     Note: same +16 subroutine prefix as sprite data; tile $00 = digit "0" at 0x077F.
         //   $1700-$1F1F (tiles $70-$F1): PatternBlockOWBG, Bank 3 offset 0x092B, 2080 bytes
-        //   $1F20-$1FFF (tiles $F2-$FF): CommonMiscPatterns, Bank 2 offset 0x0E6F, 224 bytes
+        //   $1F20-$1FFF (tiles $F2-$FF): CommonMiscPatterns, Bank 2 offset 0x0E7F, 224 bytes
+        //     Same +16 offset (contiguous with CommonBackgroundPatterns).
         var bgTiles = new byte[TilesPerTable][,];
-        ReadTileRange(rom.PrgBanks[2].Data, 0x076F, bgTiles, 0x00, 112);  // $00-$6F
+        ReadTileRange(rom.PrgBanks[2].Data, 0x077F, bgTiles, 0x00, 112);  // $00-$6F
         ReadTileRange(rom.PrgBanks[3].Data, 0x092B, bgTiles, 0x70, 130);  // $70-$F1
-        ReadTileRange(rom.PrgBanks[2].Data, 0x0E6F, bgTiles, 0xF2, 14);   // $F2-$FF
+        ReadTileRange(rom.PrgBanks[2].Data, 0x0E7F, bgTiles, 0xF2, 14);   // $F2-$FF
 
         // Sprite pattern table = PPU PT0 ($0000-$0FFF), selected by PPUCTRL bit 3 = 0.
         // Used by sprite rendering for Link, enemies, items, text characters.
