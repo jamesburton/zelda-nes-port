@@ -18,6 +18,9 @@ public sealed class Cpu6502
     public long CycleCount { get; private set; }
 
     public ExecutionTrace? Trace { get; set; }
+    public Breakpoints? Breakpoints { get; set; }
+    public CallGraph? CallGraph { get; set; }
+    public bool BreakpointHit { get; private set; }
 
     public Cpu6502(Func<ushort, byte> read, Action<ushort, byte> write)
     {
@@ -42,6 +45,14 @@ public sealed class Cpu6502
     public void Step()
     {
         ushort startPC = PC;
+
+        if (Breakpoints != null && Breakpoints.ShouldBreak(startPC))
+        {
+            BreakpointHit = true;
+            return;
+        }
+        BreakpointHit = false;
+
         byte opcode = Read(PC++);
 
         if (Trace?.Enabled == true)
@@ -52,7 +63,7 @@ public sealed class Cpu6502
             Trace.Record(new ExecutionTrace.TraceEntry(CycleCount, startPC, opcode, op1, op2, A, X, Y, SP, P));
         }
 
-        Execute(opcode);
+        Execute(opcode, startPC);
     }
 
     // Returns the total byte length (1, 2, or 3) for each opcode.
@@ -113,7 +124,7 @@ public sealed class Cpu6502
     private ushort IndirectX() { byte zp = (byte)(Read(PC++) + X); return (ushort)(Read(zp) | (Read((byte)(zp + 1)) << 8)); }
     private ushort IndirectY() { byte zp = Read(PC++); return (ushort)((Read(zp) | (Read((byte)(zp + 1)) << 8)) + Y); }
 
-    private void Execute(byte opcode)
+    private void Execute(byte opcode, ushort callerPC = 0)
     {
         CycleCount++;
         switch (opcode)
@@ -323,7 +334,7 @@ public sealed class Cpu6502
             case 0x28: P = (StatusFlags)(Pull() & ~0x10) | StatusFlags.Unused; break;  // PLP
 
             // JSR, RTS, RTI
-            case 0x20: { var a = Absolute(); Push((byte)((PC - 1) >> 8)); Push((byte)(PC - 1)); PC = a; } break;
+            case 0x20: { var a = Absolute(); Push((byte)((PC - 1) >> 8)); Push((byte)(PC - 1)); CallGraph?.RecordCall(CycleCount, callerPC, a); PC = a; } break;
             case 0x60: { PC = (ushort)(Pull() | (Pull() << 8)); PC++; } break;
             case 0x40: { P = (StatusFlags)(Pull() & ~0x10) | StatusFlags.Unused; PC = (ushort)(Pull() | (Pull() << 8)); } break;
 

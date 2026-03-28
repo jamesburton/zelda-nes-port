@@ -17,6 +17,9 @@ public sealed class Nes
     public Mmc1Mapper Mapper { get; }
     public PpuWriteLog PpuLog { get; }
     public ExecutionTrace Trace => Cpu.Trace!;
+    public Breakpoints Breakpoints => Cpu.Breakpoints!;
+    public MemoryWatch MemoryWatch => Bus.Watch!;
+    public CallGraph CallGraph => Cpu.CallGraph!;
 
     private const int CpuCyclesPerFrame = 29781; // ~341*262/3
 
@@ -52,6 +55,9 @@ public sealed class Nes
         Bus = new MemoryBus(Ppu, Mapper);
         Cpu = new Cpu6502(Bus.Read, Bus.Write);
         Cpu.Trace = new ExecutionTrace();
+        Cpu.Breakpoints = new Breakpoints();
+        Cpu.CallGraph = new CallGraph();
+        Bus.Watch = new MemoryWatch();
         PpuLog = new PpuWriteLog();
         Ppu.WriteLog = PpuLog;
     }
@@ -70,6 +76,7 @@ public sealed class Nes
             int startFrame = Ppu.FrameCount;
             while (Ppu.FrameCount == startFrame)
             {
+                Ppu.CpuCycle = Cpu.CycleCount;
                 Cpu.Step();
                 // 3 PPU ticks per CPU cycle
                 Ppu.Tick();
