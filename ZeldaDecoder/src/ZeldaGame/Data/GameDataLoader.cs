@@ -66,8 +66,8 @@ public sealed class GameDataLoader
             var screensTask = LoadJsonAsync<ScreensFile>("game-data/overworld/screens.json");
             var quest1Task = LoadJsonAsync<QuestFile>("game-data/dungeons/quest1.json");
             var quest2Task = LoadJsonAsync<QuestFile>("game-data/dungeons/quest2.json");
-            var palettesTask = LoadJsonAsync<PalettesFile>("game-data/graphics/palettes.json");
-            var tilesTask = LoadJsonAsync<TilesFile>("game-data/graphics/tiles.json");
+            var palettesTask = LoadPalettesAsync("game-data/graphics/palettes.json");
+            var tilesTask = LoadTilesAsync("game-data/graphics/tiles.json");
             var metatilesTask = LoadJsonAsync<MetatilesFile>("game-data/graphics/metatiles.json");
             var cavesTask = LoadJsonAsync<CavesFile>("game-data/items/caves.json");
 
@@ -79,62 +79,25 @@ public sealed class GameDataLoader
             Quest2 = await quest2Task;
             CavesData = await cavesTask;
 
-            var palettesFile = await palettesTask;
-            if (palettesFile?.PaletteSets != null)
+            // 2b. Apply palette data (supports both structured and emulator flat formats)
+            var palettesResult = await palettesTask;
+            if (palettesResult != null)
             {
-                // Sort palettes so background contexts come before sprite contexts
-                var sorted = palettesFile.PaletteSets
-                    .OrderBy(p => IsSpriteContext(p.Context) ? 1 : 0)
-                    .ToArray();
-
-                // Calculate sprite palette offset (each PaletteData has 4 sub-palettes)
-                int bgPaletteCount = sorted.Count(p => !IsSpriteContext(p.Context));
-                SpritePaletteOffset = bgPaletteCount > 0 ? bgPaletteCount * 4 : 4;
-
-                Palettes = sorted;
+                Palettes = palettesResult.Value.Palettes;
+                SpritePaletteOffset = palettesResult.Value.SpritePaletteOffset;
             }
             else
             {
-                SpritePaletteOffset = 4; // Default: first PaletteData is bg, sprite starts at 4
+                SpritePaletteOffset = 4;
             }
 
-            // 3. Load raw tile data from JSON (no PNG extraction needed)
-            // Load background (table 0) and sprite (table 1) tiles from best available bank
-            var tilesFile = await tilesTask;
-            if (tilesFile?.Tables != null && tilesFile.Tables.Length > 0)
+            // 3. Apply tile data (supports both structured and emulator flat formats)
+            var tilesResult = await tilesTask;
+            if (tilesResult != null)
             {
-                // Find background table (tableIndex 0) and sprite table (tableIndex 1)
-                // Prefer bank 0 for back-compat, fall back to first available
-                var bgTable = tilesFile.Tables.FirstOrDefault(t => t.TableIndex == 0)
-                              ?? tilesFile.Tables[0];
-                var spriteTable = tilesFile.Tables.FirstOrDefault(t => t.TableIndex == 1
-                                    && t.BankIndex == bgTable.BankIndex)
-                              ?? tilesFile.Tables.FirstOrDefault(t => t.TableIndex == 1);
-
-                // Decode base64-encoded tile data and flatten
-                var allIndices = new List<byte>();
-                foreach (var tileBase64 in bgTable.Tiles)
-                {
-                    var decoded = Convert.FromBase64String(tileBase64);
-                    allIndices.AddRange(decoded);
-                }
-
-                SpriteTileOffset = bgTable.Tiles.Length;
-                int combinedCount = bgTable.Tiles.Length;
-
-                // Append sprite tiles if available
-                if (spriteTable != null)
-                {
-                    foreach (var tileBase64 in spriteTable.Tiles)
-                    {
-                        var decoded = Convert.FromBase64String(tileBase64);
-                        allIndices.AddRange(decoded);
-                    }
-                    combinedCount += spriteTable.Tiles.Length;
-                }
-
-                RawTileIndices = allIndices.ToArray();
-                RawTileCount = combinedCount;
+                RawTileIndices = tilesResult.Value.RawTileIndices;
+                RawTileCount = tilesResult.Value.RawTileCount;
+                SpriteTileOffset = tilesResult.Value.SpriteTileOffset;
             }
 
             // 4. Build metatile definitions from JSON or fall back to defaults
@@ -194,6 +157,143 @@ public sealed class GameDataLoader
     {
         return context.Contains("Sprite", StringComparison.OrdinalIgnoreCase)
             || context.Contains("sprite", StringComparison.Ordinal);
+    }
+
+    /// <summary>Result type for palette loading.</summary>
+    private readonly record struct PaletteLoadResult(PaletteData[] Palettes, int SpritePaletteOffset);
+
+    /// <summary>Result type for tile loading.</summary>
+    private readonly record struct TileLoadResult(byte[] RawTileIndices, int RawTileCount, int SpriteTileOffset);
+
+    /// <summary>
+    /// Loads palettes from JSON, supporting both the structured PalettesFile format
+    /// and the emulator's flat string[][] format (8 palettes of 4 hex colors).
+    /// </summary>
+    private async Task<PaletteLoadResult?> LoadPalettesAsync(string path)
+    {
+        try
+        {
+            // Try structured format first
+            var structured = await _httpClient.GetFromJsonAsync<PalettesFile>(path, JsonOptions);
+            if (structured?.PaletteSets != null && structured.PaletteSets.Length > 0)
+            {
+                var sorted = structured.PaletteSets
+                    .OrderBy(p => IsSpriteContext(p.Context) ? 1 : 0)
+                    .ToArray();
+                int bgCount = sorted.Count(p => !IsSpriteContext(p.Context));
+                int offset = bgCount > 0 ? bgCount * 4 : 4;
+                return new PaletteLoadResult(sorted, offset);
+            }
+        }
+        catch { /* Fall through to flat format */ }
+
+        try
+        {
+            // Try emulator flat format: string[][] (8 palettes, 4 hex colors each)
+            var flat = await _httpClient.GetFromJsonAsync<string[][]>(path, JsonOptions);
+            if (flat != null && flat.Length > 0)
+            {
+                // NES PPU: first 4 palettes are background, next 4 are sprite
+                int bgPaletteCount = Math.Min(4, flat.Length);
+                var bgPalettes = new string[bgPaletteCount][];
+                Array.Copy(flat, 0, bgPalettes, 0, bgPaletteCount);
+
+                var bgData = new PaletteData
+                {
+                    Context = "Overworld",
+                    RomOffset = 0,
+                    Palettes = bgPalettes
+                };
+
+                var result = new List<PaletteData> { bgData };
+
+                if (flat.Length > 4)
+                {
+                    int spritePaletteCount = Math.Min(4, flat.Length - 4);
+                    var spritePalettes = new string[spritePaletteCount][];
+                    Array.Copy(flat, 4, spritePalettes, 0, spritePaletteCount);
+
+                    result.Add(new PaletteData
+                    {
+                        Context = "Sprite",
+                        RomOffset = 0,
+                        Palettes = spritePalettes
+                    });
+                }
+
+                return new PaletteLoadResult(result.ToArray(), bgPaletteCount);
+            }
+        }
+        catch { /* No valid palette data */ }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Loads tiles from JSON, supporting both the structured TilesFile format
+    /// and the emulator's flat int[][] format (512 tiles, each 64 pixel indices).
+    /// </summary>
+    private async Task<TileLoadResult?> LoadTilesAsync(string path)
+    {
+        try
+        {
+            // Try structured format first
+            var structured = await _httpClient.GetFromJsonAsync<TilesFile>(path, JsonOptions);
+            if (structured?.Tables != null && structured.Tables.Length > 0)
+            {
+                var bgTable = structured.Tables.FirstOrDefault(t => t.TableIndex == 0)
+                              ?? structured.Tables[0];
+                var spriteTable = structured.Tables.FirstOrDefault(t => t.TableIndex == 1
+                                    && t.BankIndex == bgTable.BankIndex)
+                              ?? structured.Tables.FirstOrDefault(t => t.TableIndex == 1);
+
+                var allIndices = new List<byte>();
+                foreach (var tileBase64 in bgTable.Tiles)
+                {
+                    allIndices.AddRange(Convert.FromBase64String(tileBase64));
+                }
+
+                int spriteTileOffset = bgTable.Tiles.Length;
+                int combinedCount = bgTable.Tiles.Length;
+
+                if (spriteTable != null)
+                {
+                    foreach (var tileBase64 in spriteTable.Tiles)
+                    {
+                        allIndices.AddRange(Convert.FromBase64String(tileBase64));
+                    }
+                    combinedCount += spriteTable.Tiles.Length;
+                }
+
+                return new TileLoadResult(allIndices.ToArray(), combinedCount, spriteTileOffset);
+            }
+        }
+        catch { /* Fall through to flat format */ }
+
+        try
+        {
+            // Try emulator flat format: int[][] (512 tiles, each 64 pixels of 2-bit indices)
+            var flat = await _httpClient.GetFromJsonAsync<int[][]>(path, JsonOptions);
+            if (flat != null && flat.Length > 0)
+            {
+                // Convert int[][] to flat byte[] (each tile is 64 bytes of 2-bit color indices)
+                var allIndices = new byte[flat.Length * 64];
+                for (int t = 0; t < flat.Length; t++)
+                {
+                    for (int p = 0; p < 64 && p < flat[t].Length; p++)
+                    {
+                        allIndices[t * 64 + p] = (byte)flat[t][p];
+                    }
+                }
+
+                // First 256 tiles = pattern table 0 (background), next 256 = pattern table 1 (sprites)
+                int spriteTileOffset = Math.Min(256, flat.Length);
+                return new TileLoadResult(allIndices, flat.Length, spriteTileOffset);
+            }
+        }
+        catch { /* No valid tile data */ }
+
+        return null;
     }
 
     private async Task<T?> LoadJsonAsync<T>(string path) where T : class

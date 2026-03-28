@@ -184,6 +184,52 @@ public sealed class RomExtractor
     }
 
     /// <summary>
+    /// Exports nametable data as a JSON file for direct rendering in the Blazor engine.
+    /// The nametable contains the exact tile arrangement the PPU uses to render the screen.
+    /// </summary>
+    public static void ExportNametableJson(PpuSnapshot snapshot, string path, int screenId = -1)
+    {
+        // Extract tile IDs from the nametable (32x30 = 960 entries)
+        var tileIds = new int[960];
+        for (int i = 0; i < 960 && i < snapshot.Nametable0.Length; i++)
+        {
+            tileIds[i] = snapshot.Nametable0[i];
+        }
+
+        // Extract attribute table (64 bytes at offset $3C0 within the nametable)
+        var attributes = new int[64];
+        for (int i = 0; i < 64 && (0x3C0 + i) < snapshot.Nametable0.Length; i++)
+        {
+            attributes[i] = snapshot.Nametable0[0x3C0 + i];
+        }
+
+        // Extract palette (32 bytes)
+        var palette = new int[32];
+        for (int i = 0; i < 32 && i < snapshot.Palette.Length; i++)
+        {
+            palette[i] = snapshot.Palette[i];
+        }
+
+        // Determine BG pattern table from PPUCTRL bit 4
+        int patternTableIndex = (snapshot.Ctrl & 0x10) != 0 ? 1 : 0;
+
+        var screen = new
+        {
+            screenId,
+            tileIds,
+            attributes,
+            palette,
+            patternTableIndex
+        };
+
+        var wrapper = new { screens = new[] { screen } };
+
+        var json = JsonSerializer.Serialize(wrapper, new JsonSerializerOptions { WriteIndented = true });
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, json);
+    }
+
+    /// <summary>
     /// Renders a nametable as a PNG image for visual verification.
     /// Uses nametable 0 (32x30 tiles = 256x240 pixels).
     /// </summary>

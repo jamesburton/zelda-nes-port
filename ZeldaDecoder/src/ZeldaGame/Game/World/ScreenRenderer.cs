@@ -55,4 +55,36 @@ public static class ScreenRenderer
             }
         }
     }
+
+    /// <summary>
+    /// Renders a screen directly from PPU nametable data, bypassing the metatile system.
+    /// Uses pre-computed TileLookup for tile pixels. Renders the play area (rows 4-25 of
+    /// the nametable = rows 0-21 of visible tiles below HUD, but only the first 22 tile rows
+    /// = 176 pixels = 11 metatile rows).
+    /// </summary>
+    public static void RenderNametableScreen(PixelBuffer buffer, NametableScreen screen, TileLookup tileLookup)
+    {
+        // Play area starts at nametable row 4 (below the HUD which occupies rows 0-3)
+        const int ntStartRow = 4;
+        // 22 tile rows = 11 metatile rows = 176 pixels of game area
+        const int ntRowCount = 22;
+
+        // Pattern table offset: if the BG uses pattern table 1, tile IDs are offset by 256
+        int patternBase = screen.PatternTableIndex * 256;
+
+        for (int ntRow = 0; ntRow < ntRowCount; ntRow++)
+        {
+            int srcRow = ntStartRow + ntRow;
+            int destY = HudHeight + ntRow * TileSize;
+
+            for (int ntCol = 0; ntCol < 32; ntCol++)
+            {
+                int tileId = screen.GetTileId(ntCol, srcRow) + patternBase;
+                int paletteId = screen.GetPaletteIndex(ntCol, srcRow);
+                int destX = ntCol * TileSize;
+
+                tileLookup.BlitTile(buffer, tileId, paletteId, destX, destY);
+            }
+        }
+    }
 }
