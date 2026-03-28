@@ -120,8 +120,238 @@ public sealed class Cpu6502
             // NOP
             case 0xEA: break;
 
+            // ADC - Add with carry
+            case 0x69: ADC(Immediate()); break;
+            case 0x65: ADC(Read(ZeroPage())); break;
+            case 0x75: ADC(Read(ZeroPageX())); break;
+            case 0x6D: ADC(Read(Absolute())); break;
+            case 0x7D: ADC(Read(AbsoluteX())); break;
+            case 0x79: ADC(Read(AbsoluteY())); break;
+            case 0x61: ADC(Read(IndirectX())); break;
+            case 0x71: ADC(Read(IndirectY())); break;
+
+            // SBC - Subtract with carry
+            case 0xE9: SBC(Immediate()); break;
+            case 0xE5: SBC(Read(ZeroPage())); break;
+            case 0xF5: SBC(Read(ZeroPageX())); break;
+            case 0xED: SBC(Read(Absolute())); break;
+            case 0xFD: SBC(Read(AbsoluteX())); break;
+            case 0xF9: SBC(Read(AbsoluteY())); break;
+            case 0xE1: SBC(Read(IndirectX())); break;
+            case 0xF1: SBC(Read(IndirectY())); break;
+
+            // CMP
+            case 0xC9: CMP(A, Immediate()); break;
+            case 0xC5: CMP(A, Read(ZeroPage())); break;
+            case 0xD5: CMP(A, Read(ZeroPageX())); break;
+            case 0xCD: CMP(A, Read(Absolute())); break;
+            case 0xDD: CMP(A, Read(AbsoluteX())); break;
+            case 0xD9: CMP(A, Read(AbsoluteY())); break;
+            case 0xC1: CMP(A, Read(IndirectX())); break;
+            case 0xD1: CMP(A, Read(IndirectY())); break;
+
+            // CPX
+            case 0xE0: CMP(X, Immediate()); break;
+            case 0xE4: CMP(X, Read(ZeroPage())); break;
+            case 0xEC: CMP(X, Read(Absolute())); break;
+
+            // CPY
+            case 0xC0: CMP(Y, Immediate()); break;
+            case 0xC4: CMP(Y, Read(ZeroPage())); break;
+            case 0xCC: CMP(Y, Read(Absolute())); break;
+
+            // INC memory
+            case 0xE6: { var a = ZeroPage(); var v = (byte)(Read(a) + 1); Write(a, v); SetZN(v); } break;
+            case 0xF6: { var a = ZeroPageX(); var v = (byte)(Read(a) + 1); Write(a, v); SetZN(v); } break;
+            case 0xEE: { var a = Absolute(); var v = (byte)(Read(a) + 1); Write(a, v); SetZN(v); } break;
+            case 0xFE: { var a = AbsoluteX(); var v = (byte)(Read(a) + 1); Write(a, v); SetZN(v); } break;
+
+            // DEC memory
+            case 0xC6: { var a = ZeroPage(); var v = (byte)(Read(a) - 1); Write(a, v); SetZN(v); } break;
+            case 0xD6: { var a = ZeroPageX(); var v = (byte)(Read(a) - 1); Write(a, v); SetZN(v); } break;
+            case 0xCE: { var a = Absolute(); var v = (byte)(Read(a) - 1); Write(a, v); SetZN(v); } break;
+            case 0xDE: { var a = AbsoluteX(); var v = (byte)(Read(a) - 1); Write(a, v); SetZN(v); } break;
+
+            // INX, INY, DEX, DEY
+            case 0xE8: X++; SetZN(X); break;
+            case 0xC8: Y++; SetZN(Y); break;
+            case 0xCA: X--; SetZN(X); break;
+            case 0x88: Y--; SetZN(Y); break;
+
+            // AND
+            case 0x29: A &= Immediate(); SetZN(A); break;
+            case 0x25: A &= Read(ZeroPage()); SetZN(A); break;
+            case 0x35: A &= Read(ZeroPageX()); SetZN(A); break;
+            case 0x2D: A &= Read(Absolute()); SetZN(A); break;
+            case 0x3D: A &= Read(AbsoluteX()); SetZN(A); break;
+            case 0x39: A &= Read(AbsoluteY()); SetZN(A); break;
+            case 0x21: A &= Read(IndirectX()); SetZN(A); break;
+            case 0x31: A &= Read(IndirectY()); SetZN(A); break;
+
+            // ORA
+            case 0x09: A |= Immediate(); SetZN(A); break;
+            case 0x05: A |= Read(ZeroPage()); SetZN(A); break;
+            case 0x15: A |= Read(ZeroPageX()); SetZN(A); break;
+            case 0x0D: A |= Read(Absolute()); SetZN(A); break;
+            case 0x1D: A |= Read(AbsoluteX()); SetZN(A); break;
+            case 0x19: A |= Read(AbsoluteY()); SetZN(A); break;
+            case 0x01: A |= Read(IndirectX()); SetZN(A); break;
+            case 0x11: A |= Read(IndirectY()); SetZN(A); break;
+
+            // EOR
+            case 0x49: A ^= Immediate(); SetZN(A); break;
+            case 0x45: A ^= Read(ZeroPage()); SetZN(A); break;
+            case 0x55: A ^= Read(ZeroPageX()); SetZN(A); break;
+            case 0x4D: A ^= Read(Absolute()); SetZN(A); break;
+            case 0x5D: A ^= Read(AbsoluteX()); SetZN(A); break;
+            case 0x59: A ^= Read(AbsoluteY()); SetZN(A); break;
+            case 0x41: A ^= Read(IndirectX()); SetZN(A); break;
+            case 0x51: A ^= Read(IndirectY()); SetZN(A); break;
+
+            // BIT
+            case 0x24: { var v = Read(ZeroPage()); BIT(v); } break;
+            case 0x2C: { var v = Read(Absolute()); BIT(v); } break;
+
+            // ASL
+            case 0x0A: A = ASL(A); break;
+            case 0x06: { var a = ZeroPage(); Write(a, ASL(Read(a))); } break;
+            case 0x16: { var a = ZeroPageX(); Write(a, ASL(Read(a))); } break;
+            case 0x0E: { var a = Absolute(); Write(a, ASL(Read(a))); } break;
+            case 0x1E: { var a = AbsoluteX(); Write(a, ASL(Read(a))); } break;
+
+            // LSR
+            case 0x4A: A = LSR(A); break;
+            case 0x46: { var a = ZeroPage(); Write(a, LSR(Read(a))); } break;
+            case 0x56: { var a = ZeroPageX(); Write(a, LSR(Read(a))); } break;
+            case 0x4E: { var a = Absolute(); Write(a, LSR(Read(a))); } break;
+            case 0x5E: { var a = AbsoluteX(); Write(a, LSR(Read(a))); } break;
+
+            // ROL
+            case 0x2A: A = ROL(A); break;
+            case 0x26: { var a = ZeroPage(); Write(a, ROL(Read(a))); } break;
+            case 0x36: { var a = ZeroPageX(); Write(a, ROL(Read(a))); } break;
+            case 0x2E: { var a = Absolute(); Write(a, ROL(Read(a))); } break;
+            case 0x3E: { var a = AbsoluteX(); Write(a, ROL(Read(a))); } break;
+
+            // ROR
+            case 0x6A: A = ROR(A); break;
+            case 0x66: { var a = ZeroPage(); Write(a, ROR(Read(a))); } break;
+            case 0x76: { var a = ZeroPageX(); Write(a, ROR(Read(a))); } break;
+            case 0x6E: { var a = Absolute(); Write(a, ROR(Read(a))); } break;
+            case 0x7E: { var a = AbsoluteX(); Write(a, ROR(Read(a))); } break;
+
+            // Branches
+            case 0x10: Branch(!P.HasFlag(StatusFlags.Negative)); break;  // BPL
+            case 0x30: Branch(P.HasFlag(StatusFlags.Negative)); break;   // BMI
+            case 0x50: Branch(!P.HasFlag(StatusFlags.Overflow)); break;  // BVC
+            case 0x70: Branch(P.HasFlag(StatusFlags.Overflow)); break;   // BVS
+            case 0x90: Branch(!P.HasFlag(StatusFlags.Carry)); break;     // BCC
+            case 0xB0: Branch(P.HasFlag(StatusFlags.Carry)); break;      // BCS
+            case 0xD0: Branch(!P.HasFlag(StatusFlags.Zero)); break;      // BNE
+            case 0xF0: Branch(P.HasFlag(StatusFlags.Zero)); break;       // BEQ
+
+            // JMP
+            case 0x4C: PC = Absolute(); break;
+            case 0x6C: { var a = Absolute(); PC = (ushort)(Read(a) | (Read((ushort)((a & 0xFF00) | ((a + 1) & 0xFF))) << 8)); } break;
+
+            // Stack
+            case 0x48: Push(A); break;                                    // PHA
+            case 0x68: A = Pull(); SetZN(A); break;                       // PLA
+            case 0x08: Push((byte)(P | StatusFlags.Break | StatusFlags.Unused)); break; // PHP
+            case 0x28: P = (StatusFlags)(Pull() & ~0x10) | StatusFlags.Unused; break;  // PLP
+
+            // JSR, RTS, RTI
+            case 0x20: { var a = Absolute(); Push((byte)((PC - 1) >> 8)); Push((byte)(PC - 1)); PC = a; } break;
+            case 0x60: { PC = (ushort)(Pull() | (Pull() << 8)); PC++; } break;
+            case 0x40: { P = (StatusFlags)(Pull() & ~0x10) | StatusFlags.Unused; PC = (ushort)(Pull() | (Pull() << 8)); } break;
+
+            // Flag instructions
+            case 0x18: P &= ~StatusFlags.Carry; break;     // CLC
+            case 0x38: P |= StatusFlags.Carry; break;      // SEC
+            case 0x58: P &= ~StatusFlags.Interrupt; break; // CLI
+            case 0x78: P |= StatusFlags.Interrupt; break;  // SEI
+            case 0xD8: P &= ~StatusFlags.Decimal; break;   // CLD
+            case 0xF8: P |= StatusFlags.Decimal; break;    // SED
+            case 0xB8: P &= ~StatusFlags.Overflow; break;  // CLV
+
             default:
                 throw new NotImplementedException($"Opcode 0x{opcode:X2} not implemented at PC=0x{(PC - 1):X4}");
         }
     }
+
+    private void ADC(byte val)
+    {
+        int carry = P.HasFlag(StatusFlags.Carry) ? 1 : 0;
+        int sum = A + val + carry;
+        P &= ~(StatusFlags.Carry | StatusFlags.Overflow);
+        if (sum > 0xFF) P |= StatusFlags.Carry;
+        if (((A ^ sum) & (val ^ sum) & 0x80) != 0) P |= StatusFlags.Overflow;
+        A = (byte)sum;
+        SetZN(A);
+    }
+
+    private void SBC(byte val)
+    {
+        ADC((byte)~val);
+    }
+
+    private void CMP(byte reg, byte val)
+    {
+        int result = reg - val;
+        P &= ~(StatusFlags.Carry | StatusFlags.Zero | StatusFlags.Negative);
+        if (reg >= val) P |= StatusFlags.Carry;
+        if (reg == val) P |= StatusFlags.Zero;
+        if (((byte)result & 0x80) != 0) P |= StatusFlags.Negative;
+    }
+
+    private void BIT(byte val)
+    {
+        P &= ~(StatusFlags.Zero | StatusFlags.Overflow | StatusFlags.Negative);
+        if ((A & val) == 0) P |= StatusFlags.Zero;
+        if ((val & 0x40) != 0) P |= StatusFlags.Overflow;
+        if ((val & 0x80) != 0) P |= StatusFlags.Negative;
+    }
+
+    private byte ASL(byte val)
+    {
+        P = (P & ~StatusFlags.Carry) | (((val & 0x80) != 0) ? StatusFlags.Carry : 0);
+        val <<= 1;
+        SetZN(val);
+        return val;
+    }
+
+    private byte LSR(byte val)
+    {
+        P = (P & ~StatusFlags.Carry) | (((val & 0x01) != 0) ? StatusFlags.Carry : 0);
+        val >>= 1;
+        SetZN(val);
+        return val;
+    }
+
+    private byte ROL(byte val)
+    {
+        bool oldCarry = P.HasFlag(StatusFlags.Carry);
+        P = (P & ~StatusFlags.Carry) | (((val & 0x80) != 0) ? StatusFlags.Carry : 0);
+        val = (byte)((val << 1) | (oldCarry ? 1 : 0));
+        SetZN(val);
+        return val;
+    }
+
+    private byte ROR(byte val)
+    {
+        bool oldCarry = P.HasFlag(StatusFlags.Carry);
+        P = (P & ~StatusFlags.Carry) | (((val & 0x01) != 0) ? StatusFlags.Carry : 0);
+        val = (byte)((val >> 1) | (oldCarry ? 0x80 : 0));
+        SetZN(val);
+        return val;
+    }
+
+    private void Branch(bool condition)
+    {
+        sbyte offset = (sbyte)Read(PC++);
+        if (condition) PC = (ushort)(PC + offset);
+    }
+
+    public void Push(byte val) => _write((ushort)(0x0100 + SP--), val);
+    public byte Pull() => _read((ushort)(0x0100 + ++SP));
 }
