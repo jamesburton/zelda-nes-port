@@ -16,6 +16,15 @@ public sealed class MemoryBus
     private byte _controllerShift;
     private bool _controllerStrobe;
 
+    public MemoryWatch? Watch { get; set; }
+    public ushort CurrentPC { get; set; }
+
+    public long CpuCycle
+    {
+        get => Ppu.CpuCycle;
+        set => Ppu.CpuCycle = value;
+    }
+
     public MemoryBus(Ppu2C02 ppu, Mmc1Mapper mapper)
     {
         Ppu = ppu;
@@ -24,28 +33,36 @@ public sealed class MemoryBus
 
     public byte Read(ushort addr)
     {
-        if (addr < 0x2000) return _ram[addr & 0x7FF];
-        if (addr < 0x4000) return Ppu.ReadRegister(addr);
-        if (addr == 0x4016)
+        byte value;
+        if (addr < 0x2000) value = _ram[addr & 0x7FF];
+        else if (addr < 0x4000) value = Ppu.ReadRegister(addr);
+        else if (addr == 0x4016)
         {
             if (_controllerStrobe)
             {
                 // While strobe is high, always return bit 0 of current state
-                return (byte)(ControllerState & 1);
+                value = (byte)(ControllerState & 1);
             }
-            byte bit = (byte)(_controllerShift & 1);
-            _controllerShift >>= 1;
-            // After all 8 bits are shifted out, reads return 1
-            return bit;
+            else
+            {
+                byte bit = (byte)(_controllerShift & 1);
+                _controllerShift >>= 1;
+                // After all 8 bits are shifted out, reads return 1
+                value = bit;
+            }
         }
-        if (addr < 0x4020) return 0; // APU/IO - return 0 for now
-        if (addr >= 0x6000 && addr < 0x8000) return _sram[addr - 0x6000];
-        if (addr >= 0x8000) return Mapper.ReadPrg(addr);
-        return 0;
+        else if (addr < 0x4020) value = 0; // APU/IO - return 0 for now
+        else if (addr >= 0x6000 && addr < 0x8000) value = _sram[addr - 0x6000];
+        else if (addr >= 0x8000) value = Mapper.ReadPrg(addr);
+        else value = 0;
+
+        Watch?.OnAccess(Ppu.CpuCycle, addr, value, false, CurrentPC);
+        return value;
     }
 
     public void Write(ushort addr, byte val)
     {
+        Watch?.OnAccess(Ppu.CpuCycle, addr, val, true, CurrentPC);
         if (addr < 0x2000) { _ram[addr & 0x7FF] = val; return; }
         if (addr < 0x4000) { Ppu.WriteRegister(addr, val); return; }
         if (addr == 0x4014) // OAM DMA
@@ -53,7 +70,7 @@ public sealed class MemoryBus
             var page = new byte[256];
             ushort baseAddr = (ushort)(val << 8);
             for (int i = 0; i < 256; i++) page[i] = Read((ushort)(baseAddr + i));
-            Ppu.OamDma(page);
+            Ppu.OamDma(page, baseAddr);
             return;
         }
         if (addr == 0x4016)

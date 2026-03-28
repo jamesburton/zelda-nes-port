@@ -24,6 +24,9 @@ public sealed class Ppu2C02
     public int FrameCount { get; set; }
     public bool NmiOccurred { get; set; }
 
+    public PpuWriteLog? WriteLog { get; set; }
+    public long CpuCycle { get; set; }
+
     public byte ReadRegister(ushort addr)
     {
         switch (addr & 7)
@@ -55,10 +58,19 @@ public sealed class Ppu2C02
     {
         switch (addr & 7)
         {
-            case 0: Ctrl = val; break;   // PPUCTRL
-            case 1: Mask = val; break;   // PPUMASK
+            case 0: // PPUCTRL
+                Ctrl = val;
+                WriteLog?.Record(new PpuWriteLog.PpuWrite(CpuCycle, PpuWriteLog.WriteType.Register, addr, val));
+                break;
+            case 1: // PPUMASK
+                Mask = val;
+                WriteLog?.Record(new PpuWriteLog.PpuWrite(CpuCycle, PpuWriteLog.WriteType.Register, addr, val));
+                break;
             case 3: OamAddr = val; break; // OAMADDR
-            case 4: Oam[OamAddr++] = val; break; // OAMDATA
+            case 4: // OAMDATA
+                WriteLog?.Record(new PpuWriteLog.PpuWrite(CpuCycle, PpuWriteLog.WriteType.OamData, OamAddr, val));
+                Oam[OamAddr++] = val;
+                break;
             case 5: // PPUSCROLL
                 if (!_writeToggle) _fineX = (byte)(val & 0x07);
                 _writeToggle = !_writeToggle;
@@ -74,15 +86,26 @@ public sealed class Ppu2C02
                 _writeToggle = !_writeToggle;
                 break;
             case 7: // PPUDATA
+            {
+                var writeType = (_vramAddr & 0x3FFF) >= 0x3F00
+                    ? PpuWriteLog.WriteType.PaletteData
+                    : PpuWriteLog.WriteType.VramData;
+                WriteLog?.Record(new PpuWriteLog.PpuWrite(CpuCycle, writeType, _vramAddr, val));
                 WriteVram(_vramAddr, val);
                 _vramAddr += (ushort)((Ctrl & 0x04) != 0 ? 32 : 1);
                 break;
+            }
         }
     }
 
-    public void OamDma(byte[] page)
+    public void OamDma(byte[] page, ushort sourcePage = 0)
     {
-        Array.Copy(page, 0, Oam, 0, 256);
+        for (int i = 0; i < 256; i++)
+        {
+            Oam[i] = page[i];
+            WriteLog?.Record(new PpuWriteLog.PpuWrite(CpuCycle, PpuWriteLog.WriteType.OamDma,
+                (ushort)i, page[i], (ushort)(sourcePage + i)));
+        }
     }
 
     private byte ReadVram(ushort addr)

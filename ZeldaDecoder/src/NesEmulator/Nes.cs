@@ -15,6 +15,8 @@ public sealed class Nes
     public Ppu2C02 Ppu { get; }
     public MemoryBus Bus { get; }
     public Mmc1Mapper Mapper { get; }
+    public PpuWriteLog PpuLog { get; }
+    public ExecutionTrace Trace => Cpu.Trace!;
 
     private const int CpuCyclesPerFrame = 29781; // ~341*262/3
 
@@ -49,6 +51,9 @@ public sealed class Nes
 
         Bus = new MemoryBus(Ppu, Mapper);
         Cpu = new Cpu6502(Bus.Read, Bus.Write);
+        Cpu.Trace = new ExecutionTrace();
+        PpuLog = new PpuWriteLog();
+        Ppu.WriteLog = PpuLog;
     }
 
     public Nes(string romPath) : this(File.ReadAllBytes(romPath)) { }

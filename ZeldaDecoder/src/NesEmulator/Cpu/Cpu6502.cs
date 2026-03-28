@@ -17,6 +17,8 @@ public sealed class Cpu6502
 
     public long CycleCount { get; private set; }
 
+    public ExecutionTrace? Trace { get; set; }
+
     public Cpu6502(Func<ushort, byte> read, Action<ushort, byte> write)
     {
         _read = read;
@@ -39,9 +41,59 @@ public sealed class Cpu6502
 
     public void Step()
     {
+        ushort startPC = PC;
         byte opcode = Read(PC++);
+
+        if (Trace?.Enabled == true)
+        {
+            int len = GetInstructionLength(opcode);
+            byte? op1 = len >= 2 ? Read((ushort)(startPC + 1)) : null;
+            byte? op2 = len >= 3 ? Read((ushort)(startPC + 2)) : null;
+            Trace.Record(new ExecutionTrace.TraceEntry(CycleCount, startPC, opcode, op1, op2, A, X, Y, SP, P));
+        }
+
         Execute(opcode);
     }
+
+    // Returns the total byte length (1, 2, or 3) for each opcode.
+    // 1 = implied/accumulator, 2 = immediate/zeropage/zeropage-indexed/relative, 3 = absolute/absolute-indexed/indirect
+    private static readonly byte[] _instructionLengths = new byte[256]
+    {
+        // 0x00-0x0F
+        2, 2, 1, 1,  1, 2, 2, 1,  1, 2, 1, 1,  3, 3, 3, 1,
+        // 0x10-0x1F
+        2, 2, 1, 1,  1, 2, 2, 1,  1, 3, 1, 1,  3, 3, 3, 1,
+        // 0x20-0x2F
+        3, 2, 1, 1,  2, 2, 2, 1,  1, 2, 1, 1,  3, 3, 3, 1,
+        // 0x30-0x3F
+        2, 2, 1, 1,  1, 2, 2, 1,  1, 3, 1, 1,  3, 3, 3, 1,
+        // 0x40-0x4F
+        1, 2, 1, 1,  1, 2, 2, 1,  1, 2, 1, 1,  3, 3, 3, 1,
+        // 0x50-0x5F
+        2, 2, 1, 1,  1, 2, 2, 1,  1, 3, 1, 1,  3, 3, 3, 1,
+        // 0x60-0x6F
+        1, 2, 1, 1,  1, 2, 2, 1,  1, 2, 1, 1,  3, 3, 3, 1,
+        // 0x70-0x7F
+        2, 2, 1, 1,  1, 2, 2, 1,  1, 3, 1, 1,  3, 3, 3, 1,
+        // 0x80-0x8F
+        1, 2, 1, 1,  2, 2, 2, 1,  1, 1, 1, 1,  3, 3, 3, 1,
+        // 0x90-0x9F
+        2, 2, 1, 1,  2, 2, 2, 1,  1, 3, 1, 1,  3, 3, 3, 1,
+        // 0xA0-0xAF
+        2, 2, 2, 1,  2, 2, 2, 1,  1, 2, 1, 1,  3, 3, 3, 1,
+        // 0xB0-0xBF
+        2, 2, 1, 1,  2, 2, 2, 1,  1, 3, 1, 1,  3, 3, 3, 1,
+        // 0xC0-0xCF
+        2, 2, 1, 1,  2, 2, 2, 1,  1, 2, 1, 1,  3, 3, 3, 1,
+        // 0xD0-0xDF
+        2, 2, 1, 1,  1, 2, 2, 1,  1, 3, 1, 1,  3, 3, 3, 1,
+        // 0xE0-0xEF
+        2, 2, 1, 1,  2, 2, 2, 1,  1, 2, 1, 1,  3, 3, 3, 1,
+        // 0xF0-0xFF
+        2, 2, 1, 1,  1, 2, 2, 1,  1, 3, 1, 1,  3, 3, 3, 1,
+    };
+
+    private static int GetInstructionLength(byte opcode) => _instructionLengths[opcode];
 
     private void SetZN(byte value)
     {
