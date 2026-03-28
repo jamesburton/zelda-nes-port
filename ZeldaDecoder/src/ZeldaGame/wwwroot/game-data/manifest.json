@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "romFile": "zelda.nes",
-  "generatedAt": "2026-03-28T15:56:34.9988913Z",
+  "generatedAt": "2026-03-28T16:16:19.2504490Z",
   "files": [
     {
       "path": "audio/sequences.json",
@@ -822,7 +822,7 @@
       "path": "overworld/overworld-map.png",
       "type": "png",
       "domain": "overworld",
-      "size": 37718,
+      "size": 38399,
       "metadata": {
         "screenCount": 128
       }
@@ -831,7 +831,7 @@
       "path": "overworld/screens.json",
       "type": "json",
       "domain": "overworld",
-      "size": 445391,
+      "size": 445157,
       "metadata": {
         "screenCount": 128
       }

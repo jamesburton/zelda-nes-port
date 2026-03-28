@@ -38,14 +38,16 @@ public static class OverworldDecoder
     private const int ColumnsPerScreen = 16;
     private const int RowsPerColumn = 11;
 
-    private const int RoomLayoutOffset = 0x1408;       // Bank 5, CPU $9408
+    private const int RoomLayoutOffset = 0x1408;       // Bank 5, CPU $9408 (121 unique rooms × 16 bytes)
     private const int ColumnDirectoryOffset = 0x1D0F;  // Bank 6, 16 × 2-byte LE pointers
 
-    // LevelBlockOW attribute tables: Bank 6, 6 × 128 bytes
-    // AttrsA bits 0-1 = outer (border) palette selector
-    // AttrsB bits 0-1 = inner (walkable) palette selector
-    private const int LevelBlockAttrsOffset = 0x03F0;  // Bank 6, AttrsA starts here
-    private const int AttrsASize = 128;                 // AttrsB follows at +128
+    // LevelBlockOW attribute tables: Bank 6, 6 × 128 bytes starting at 0x03F0
+    // AttrsA (offset +0×128): bits 0-1 = outer palette selector
+    // AttrsB (offset +1×128): bits 0-1 = inner palette selector
+    // AttrsD (offset +3×128): bits 0-5 = unique room ID (maps 128 screens → 121 unique layouts)
+    private const int LevelBlockAttrsOffset = 0x03F0;
+    private const int AttrsASize = 128;
+    private const int AttrsDOffset = 0x0570;            // Bank 6: 0x03F0 + 3×128
 
     public static OverworldMap DecodeOverworld(RomData rom)
     {
@@ -72,7 +74,10 @@ public static class OverworldDecoder
 
         for (int screenId = 0; screenId < ScreenCount; screenId++)
         {
-            int screenDataOffset = RoomLayoutOffset + screenId * ColumnsPerScreen;
+            // Look up unique room ID via LevelBlockAttrsD indirection
+            // 128 screen IDs map to ~121 unique room layouts
+            int uniqueRoomId = bank6[AttrsDOffset + screenId] & 0x3F;
+            int screenDataOffset = RoomLayoutOffset + uniqueRoomId * ColumnsPerScreen;
 
             // Safety: don't read past bank boundary
             if (screenDataOffset + ColumnsPerScreen > bank5.Length)
