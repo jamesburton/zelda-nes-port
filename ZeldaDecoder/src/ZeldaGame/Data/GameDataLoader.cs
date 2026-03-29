@@ -286,8 +286,9 @@ public sealed class GameDataLoader
                     }
                 }
 
-                // First 256 tiles = pattern table 0 (background), next 256 = pattern table 1 (sprites)
-                int spriteTileOffset = Math.Min(256, flat.Length);
+                // Emulator format: indices 0-255 = PT0 (sprites), indices 256-511 = PT1 (background)
+                // Sprite tile IDs (0-255) map directly to array indices 0-255, so offset is 0.
+                int spriteTileOffset = 0;
                 return new TileLoadResult(allIndices, flat.Length, spriteTileOffset);
             }
         }

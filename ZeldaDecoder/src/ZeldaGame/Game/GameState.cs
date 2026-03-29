@@ -620,11 +620,14 @@ public sealed class GameState
         else
             PlayerRenderer.Render(buffer, Player);
 
-        // 5. Render HUD in top 56 pixels (overwrites any screen content there)
-        int screenRow = SceneManager?.Overworld?.CurrentRow ?? OverworldMap?.CurrentRow ?? 7;
-        int screenCol = SceneManager?.Overworld?.CurrentCol ?? OverworldMap?.CurrentCol ?? 7;
-        int currentDungeon = SceneManager?.ActiveDungeon != null ? SceneManager.ActiveDungeon.DungeonNumber : 0;
-        HudRenderer.Render(buffer, Player, screenRow, screenCol, currentDungeon);
+        // 5. Render HUD in top 56 pixels — skip when nametable provides the HUD
+        if (NametableStartScreen == null)
+        {
+            int screenRow = SceneManager?.Overworld?.CurrentRow ?? OverworldMap?.CurrentRow ?? 7;
+            int screenCol = SceneManager?.Overworld?.CurrentCol ?? OverworldMap?.CurrentCol ?? 7;
+            int currentDungeon = SceneManager?.ActiveDungeon != null ? SceneManager.ActiveDungeon.DungeonNumber : 0;
+            HudRenderer.Render(buffer, Player, screenRow, screenCol, currentDungeon);
+        }
     }
 
     private void RenderScrollTransition(PixelBuffer buffer)
