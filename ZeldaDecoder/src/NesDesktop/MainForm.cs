@@ -24,12 +24,14 @@ public sealed class MainForm : Form
     private readonly Rectangle _fullRect = new(0, 0, NesWidth, NesHeight);
     private readonly byte[] _bgraBuffer = new byte[NesWidth * NesHeight * 4];
 
-    public MainForm()
+    public MainForm() : this(Array.Empty<string>()) { }
+
+    public MainForm(string[] args)
     {
-        string romPath = FindRom();
+        string romPath = FindRom(args);
         _engine = new NesGameEngine(File.ReadAllBytes(romPath));
 
-        Text = "Zelda NES - Desktop";
+        Text = $"NES - {Path.GetFileName(romPath)}";
         ClientSize = new Size(NesWidth * DisplayScale, NesHeight * DisplayScale);
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
@@ -51,8 +53,23 @@ public sealed class MainForm : Form
         _timer.Start();
     }
 
-    private static string FindRom()
+    private static string FindRom(string[] args)
     {
+        // 1. Command-line argument
+        if (args.Length > 0 && File.Exists(args[0]))
+            return args[0];
+
+        // 2. Open file dialog
+        using var ofd = new OpenFileDialog
+        {
+            Title = "Select NES ROM",
+            Filter = "NES ROMs (*.nes)|*.nes|All files (*.*)|*.*",
+            FilterIndex = 1,
+        };
+        if (ofd.ShowDialog() == DialogResult.OK && File.Exists(ofd.FileName))
+            return ofd.FileName;
+
+        // 3. Fall back to zelda.nes search
         string? dir = AppContext.BaseDirectory;
         for (int i = 0; i < 10 && dir != null; i++)
         {
@@ -61,7 +78,7 @@ public sealed class MainForm : Form
             dir = Path.GetDirectoryName(dir);
         }
         throw new FileNotFoundException(
-            "zelda.nes not found. Place it in the repo root or the executable directory.");
+            "No ROM file found. Pass a .nes path as argument or select one in the file dialog.");
     }
 
     private void OnTick(object? sender, EventArgs e)
@@ -97,7 +114,7 @@ public sealed class MainForm : Form
             if (elapsed > 0)
                 _fps = (int)(30 * 1000L / elapsed);
             _lastFpsTick = now;
-            Text = $"Zelda NES - Desktop  |  {_fps} FPS";
+            Text = $"NES Emulator  |  {_fps} FPS";
         }
     }
 

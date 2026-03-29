@@ -19,22 +19,41 @@
                 // Initialize canvas at NES resolution
                 JsInterop.InitCanvas(256, 240);
 
+                // Set up drag-and-drop ROM loading
+                JsInterop.InitRomDropZone();
+                JsInterop.RomLoadedCallback = LoadRom;
+
                 // Start the requestAnimationFrame loop (calls JsInterop.Tick each frame)
                 JsInterop.StartGameLoop();
 
-                // Fetch the ROM file and create the emulator engine
+                // Fetch the default ROM file and create the emulator engine
                 try
                 {
                     var romBytes = await Http.GetByteArrayAsync("zelda.nes");
-                    _engine = new NesEmulator.NesGameEngine(romBytes);
-                    JsInterop.TickCallback = Tick;
-                    Console.WriteLine($"GameCanvas: NES emulator initialized ({romBytes.Length} bytes ROM)");
+                    LoadRom(romBytes);
                 }
                 catch (Exception ex)
                 {
-                    Console.Error.WriteLine($"GameCanvas: Failed to load zelda.nes — {ex.Message}");
+                    Console.Error.WriteLine($"GameCanvas: No default ROM found — drop a .nes file to play. ({ex.Message})");
                 }
             }
+        }
+    }
+
+    /// <summary>
+    /// Load a ROM from raw bytes — used by both default fetch and user upload/drop.
+    /// </summary>
+    private void LoadRom(byte[] romBytes)
+    {
+        try
+        {
+            _engine = new NesEmulator.NesGameEngine(romBytes);
+            JsInterop.TickCallback = Tick;
+            Console.WriteLine($"GameCanvas: NES emulator initialized ({romBytes.Length} bytes ROM)");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"GameCanvas: Failed to load ROM — {ex.Message}");
         }
     }
 
@@ -83,6 +102,6 @@
 
     public void Dispose()
     {
-        // Cleanup if needed
+        JsInterop.RomLoadedCallback = null;
     }
 }

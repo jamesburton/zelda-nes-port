@@ -29,6 +29,17 @@ public sealed class Ppu2C02
     public PpuWriteLog? WriteLog { get; set; }
     public long CpuCycle { get; set; }
 
+    /// <summary>
+    /// When set, PPU reads from pattern table ($0000-$1FFF) go through this delegate
+    /// instead of the internal VRAM array. Used for CHR ROM mappers.
+    /// </summary>
+    public Func<ushort, byte>? ChrRead { get; set; }
+
+    /// <summary>
+    /// When set, PPU writes to pattern table ($0000-$1FFF) go through this delegate.
+    /// </summary>
+    public Action<ushort, byte>? ChrWrite { get; set; }
+
     private bool _sprite0HitThisFrame;
 
     public byte ReadRegister(ushort addr)
@@ -117,6 +128,7 @@ public sealed class Ppu2C02
         addr &= 0x3FFF;
         if (addr >= 0x3F00) return Vram[0x3F00 + (addr & 0x1F)]; // palette mirroring
         if (addr >= 0x3000) addr -= 0x1000; // nametable mirroring
+        if (addr < 0x2000 && ChrRead != null) return ChrRead(addr);
         return Vram[addr];
     }
 
@@ -125,6 +137,7 @@ public sealed class Ppu2C02
         addr &= 0x3FFF;
         if (addr >= 0x3F00) { Vram[0x3F00 + (addr & 0x1F)] = val; return; }
         if (addr >= 0x3000) addr -= 0x1000;
+        if (addr < 0x2000 && ChrWrite != null) { ChrWrite(addr, val); return; }
         Vram[addr] = val;
     }
 

@@ -43,6 +43,7 @@ public static class PpuRenderer
         var vram = ppu.Vram;
         var oam = ppu.Oam;
         byte ctrl = ppu.Ctrl;
+        var chrRead = ppu.ChrRead;
 
         // BG pattern table base: PPUCTRL bit 4
         int bgPatternBase = (ctrl & 0x10) != 0 ? 0x1000 : 0x0000;
@@ -73,14 +74,14 @@ public static class PpuRenderer
         Array.Clear(bgColorIndices, 0, bgColorIndices.Length);
 
         // --- Render background ---
-        RenderBackground(vram, rgbaBuffer, bgColorIndices, rgbPalette, bgPatternBase, nametableBase);
+        RenderBackground(vram, rgbaBuffer, bgColorIndices, rgbPalette, bgPatternBase, nametableBase, chrRead);
 
         // --- Render sprites ---
-        RenderSprites(vram, oam, rgbaBuffer, bgColorIndices, rgbPalette, sprPatternBase, sprites8x16);
+        RenderSprites(vram, oam, rgbaBuffer, bgColorIndices, rgbPalette, sprPatternBase, sprites8x16, chrRead);
     }
 
     private static void RenderBackground(byte[] vram, byte[] rgbaBuffer, byte[] bgColorIndices,
-        byte[] rgbPalette, int bgPatternBase, int nametableBase)
+        byte[] rgbPalette, int bgPatternBase, int nametableBase, Func<ushort, byte>? chrRead)
     {
         for (int tileY = 0; tileY < 30; tileY++)
         {
@@ -109,9 +110,9 @@ public static class PpuRenderer
                     int py = pyBase + row;
                     if (py >= ScreenHeight) break;
 
-                    // Direct array access for pattern table (always < 0x2000)
-                    byte lo = vram[tileAddr + row];
-                    byte hi = vram[tileAddr + row + 8];
+                    // Pattern table read: use mapper CHR if available, else direct VRAM
+                    byte lo = chrRead != null ? chrRead((ushort)(tileAddr + row)) : vram[tileAddr + row];
+                    byte hi = chrRead != null ? chrRead((ushort)(tileAddr + row + 8)) : vram[tileAddr + row + 8];
 
                     int rowOffset = py * ScreenWidth;
 
@@ -138,7 +139,7 @@ public static class PpuRenderer
     }
 
     private static void RenderSprites(byte[] vram, byte[] oam, byte[] rgbaBuffer, byte[] bgColorIndices,
-        byte[] rgbPalette, int sprPatternBase, bool sprites8x16)
+        byte[] rgbPalette, int sprPatternBase, bool sprites8x16, Func<ushort, byte>? chrRead)
     {
         int spriteHeight = sprites8x16 ? 16 : 8;
 
@@ -186,9 +187,9 @@ public static class PpuRenderer
                     patternAddr = sprPatternBase + tileIndex * 16 + tileRow;
                 }
 
-                // Direct array access for pattern table (always < 0x2000)
-                byte lo = vram[patternAddr];
-                byte hi = vram[patternAddr + 8];
+                // Pattern table read: use mapper CHR if available, else direct VRAM
+                byte lo = chrRead != null ? chrRead((ushort)patternAddr) : vram[patternAddr];
+                byte hi = chrRead != null ? chrRead((ushort)(patternAddr + 8)) : vram[patternAddr + 8];
 
                 // Skip entirely transparent rows
                 if ((lo | hi) == 0) continue;

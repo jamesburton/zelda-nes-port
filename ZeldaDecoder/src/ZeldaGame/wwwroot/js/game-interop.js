@@ -345,6 +345,76 @@ export const gameInterop = {
         return btoa(binary);
     },
 
+    // --- ROM file upload ---
+
+    /**
+     * Set up a ROM file input element and return file bytes as base64 when selected.
+     * Creates a hidden file input, triggers it, and resolves with the file contents.
+     * @returns {Promise<string>} Base64-encoded ROM file bytes, or empty string if cancelled
+     */
+    async pickRomFile() {
+        return new Promise((resolve) => {
+            const input = document.createElement("input");
+            input.type = "file";
+            input.accept = ".nes";
+            input.style.display = "none";
+            document.body.appendChild(input);
+
+            input.addEventListener("change", async () => {
+                if (input.files && input.files.length > 0) {
+                    const file = input.files[0];
+                    const buffer = await file.arrayBuffer();
+                    const bytes = new Uint8Array(buffer);
+                    let binary = '';
+                    for (let i = 0; i < bytes.length; i++) {
+                        binary += String.fromCharCode(bytes[i]);
+                    }
+                    resolve(btoa(binary));
+                } else {
+                    resolve('');
+                }
+                document.body.removeChild(input);
+            });
+
+            input.addEventListener("cancel", () => {
+                resolve('');
+                document.body.removeChild(input);
+            });
+
+            input.click();
+        });
+    },
+
+    /**
+     * Set up drag-and-drop ROM loading on the canvas element.
+     * Calls the provided .NET callback with base64-encoded ROM bytes.
+     */
+    initRomDropZone() {
+        const target = document.getElementById("game-canvas") || document.body;
+
+        target.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "copy";
+        });
+
+        target.addEventListener("drop", async (e) => {
+            e.preventDefault();
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].name.endsWith(".nes")) {
+                const buffer = await files[0].arrayBuffer();
+                const bytes = new Uint8Array(buffer);
+                let binary = '';
+                for (let i = 0; i < bytes.length; i++) {
+                    binary += String.fromCharCode(bytes[i]);
+                }
+                const base64 = btoa(binary);
+                if (dotnetExports && dotnetExports.OnRomLoaded) {
+                    dotnetExports.OnRomLoaded(base64);
+                }
+            }
+        });
+    },
+
     // --- localStorage save/load methods ---
 
     /**

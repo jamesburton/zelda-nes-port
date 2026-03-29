@@ -3,10 +3,11 @@ using System.Runtime.CompilerServices;
 
 namespace NesEmulator.Memory.Mapper;
 
-public sealed class Mmc1Mapper
+public sealed class Mmc1Mapper : IMapper
 {
     private readonly byte[][] _prgBanks;
     private readonly int _prgBankCount;
+    private readonly byte[] _chrRam = new byte[0x2000]; // 8KB CHR RAM
 
     // Cached bank pointers — updated only when registers change
     private byte[] _lowBank;   // current $8000-$BFFF bank data
@@ -27,8 +28,12 @@ public sealed class Mmc1Mapper
     public byte ChrBank1 => _chrBank1;
     public byte PrgBank => _prgBank;
     public int PrgBankCount => _prgBankCount;
+    public bool IrqPending => false;
+    public bool UsesChrRom => false; // MMC1 games like Zelda use CHR RAM
 
-    public Mmc1Mapper(byte[] prgRom)
+    public Mmc1Mapper(byte[] prgRom) : this(prgRom, Array.Empty<byte>()) { }
+
+    public Mmc1Mapper(byte[] prgRom, byte[] chrRom)
     {
         _prgBankCount = prgRom.Length / 0x4000;
         _prgBanks = new byte[_prgBankCount][];
@@ -40,8 +45,12 @@ public sealed class Mmc1Mapper
         _control = 0x0C; // PRG mode 3 (fix last bank at $C000)
         _lowBank = _prgBanks[0];
         _highBank = _prgBanks[_prgBankCount - 1];
+        if (chrRom.Length > 0)
+            Array.Copy(chrRom, 0, _chrRam, 0, Math.Min(chrRom.Length, 0x2000));
         UpdateBankPointers();
     }
+
+    public void WritePrg(ushort addr, byte val) => WriteSerial(addr, val);
 
     public void WriteSerial(ushort addr, byte val)
     {
@@ -100,4 +109,8 @@ public sealed class Mmc1Mapper
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public byte ReadPrg(ushort addr) =>
         addr < 0xC000 ? _lowBank[addr & 0x3FFF] : _highBank[addr & 0x3FFF];
+
+    public byte ReadChr(ushort addr) => _chrRam[addr & 0x1FFF];
+
+    public void WriteChr(ushort addr, byte val) => _chrRam[addr & 0x1FFF] = val;
 }

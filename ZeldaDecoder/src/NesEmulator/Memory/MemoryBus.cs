@@ -10,7 +10,7 @@ public sealed class MemoryBus
     private readonly byte[] _ram = new byte[0x800]; // 2KB internal RAM
     private readonly byte[] _sram = new byte[0x2000]; // 8KB SRAM
     public readonly Ppu2C02 Ppu;
-    public readonly Mmc1Mapper Mapper;
+    public readonly IMapper Mapper;
 
     // Controller 1 state: bit 0=A, 1=B, 2=Select, 3=Start, 4=Up, 5=Down, 6=Left, 7=Right
     public byte ControllerState;
@@ -26,7 +26,7 @@ public sealed class MemoryBus
         set => Ppu.CpuCycle = value;
     }
 
-    public MemoryBus(Ppu2C02 ppu, Mmc1Mapper mapper)
+    public MemoryBus(Ppu2C02 ppu, IMapper mapper)
     {
         Ppu = ppu;
         Mapper = mapper;
@@ -81,7 +81,7 @@ public sealed class MemoryBus
     {
         if (Watch != null) Watch.OnAccess(Ppu.CpuCycle, addr, val, true, CurrentPC);
         if (addr < 0x2000) { _ram[addr & 0x7FF] = val; return; }
-        if (addr >= 0x8000) { Mapper.WriteSerial(addr, val); return; }
+        if (addr >= 0x8000) { Mapper.WritePrg(addr, val); return; }
         WriteSlow(addr, val);
     }
 

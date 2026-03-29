@@ -2,6 +2,7 @@
 using System.Text;
 using NesEmulator.Cpu;
 using NesEmulator.Memory;
+using NesEmulator.Memory.Mapper;
 using NesEmulator.Ppu;
 
 namespace NesEmulator;
@@ -266,10 +267,17 @@ public sealed class GameAnalyzer
         report.AppendLine();
         report.AppendLine($"Final mapper state:");
         report.AppendLine();
-        report.AppendLine($"- Control register: ${nes.Mapper.Control:X2} (PRG mode: {(nes.Mapper.Control >> 2) & 3}, CHR mode: {(nes.Mapper.Control >> 4) & 1}, Mirroring: {nes.Mapper.Control & 3})");
-        report.AppendLine($"- PRG bank: {nes.Mapper.PrgBank} (of {nes.Mapper.PrgBankCount} banks)");
-        report.AppendLine($"- CHR bank 0: {nes.Mapper.ChrBank0}");
-        report.AppendLine($"- CHR bank 1: {nes.Mapper.ChrBank1}");
+        if (nes.Mapper is Mmc1Mapper mmc1)
+        {
+            report.AppendLine($"- Control register: ${mmc1.Control:X2} (PRG mode: {(mmc1.Control >> 2) & 3}, CHR mode: {(mmc1.Control >> 4) & 1}, Mirroring: {mmc1.Control & 3})");
+            report.AppendLine($"- PRG bank: {mmc1.PrgBank} (of {mmc1.PrgBankCount} banks)");
+            report.AppendLine($"- CHR bank 0: {mmc1.ChrBank0}");
+            report.AppendLine($"- CHR bank 1: {mmc1.ChrBank1}");
+        }
+        else
+        {
+            report.AppendLine($"- Mapper type: {nes.Mapper.GetType().Name}");
+        }
         report.AppendLine();
 
         // Detect mapper writes from the sampled trace window

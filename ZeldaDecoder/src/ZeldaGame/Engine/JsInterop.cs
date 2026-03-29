@@ -48,6 +48,39 @@ public static partial class JsInterop
             GameLoop.Instance?.Tick(timestamp);
     }
 
+    // --- ROM file upload ---
+
+    /// <summary>
+    /// Shows a file picker dialog for .nes files and returns the contents as base64.
+    /// Returns empty string if cancelled.
+    /// </summary>
+    [JSImport("gameInterop.pickRomFile", "GameInterop")]
+    public static partial Task<string> PickRomFile();
+
+    /// <summary>
+    /// Initializes drag-and-drop ROM loading on the canvas element.
+    /// </summary>
+    [JSImport("gameInterop.initRomDropZone", "GameInterop")]
+    public static partial void InitRomDropZone();
+
+    /// <summary>
+    /// Callback invoked when a ROM is loaded via drag-and-drop.
+    /// </summary>
+    public static Action<byte[]>? RomLoadedCallback { get; set; }
+
+    /// <summary>
+    /// Called by JS when a ROM file is dropped on the canvas.
+    /// </summary>
+    [JSExport]
+    public static void OnRomLoaded(string base64RomData)
+    {
+        if (!string.IsNullOrEmpty(base64RomData) && RomLoadedCallback != null)
+        {
+            var romBytes = Convert.FromBase64String(base64RomData);
+            RomLoadedCallback(romBytes);
+        }
+    }
+
     // --- Audio methods ---
 
     /// <summary>

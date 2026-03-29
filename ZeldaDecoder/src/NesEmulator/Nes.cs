@@ -14,7 +14,7 @@ public sealed class Nes
     public Cpu6502 Cpu { get; }
     public Ppu2C02 Ppu { get; }
     public MemoryBus Bus { get; }
-    public Mmc1Mapper Mapper { get; }
+    public IMapper Mapper { get; }
     public PpuWriteLog PpuLog { get; }
     public ExecutionTrace Trace => Cpu.Trace!;
     public Breakpoints Breakpoints => Cpu.Breakpoints!;
@@ -32,6 +32,7 @@ public sealed class Nes
         int prgBankCount = romData[4];
         int chrBankCount = romData[5];
         bool hasTrainer = (romData[6] & 0x04) != 0;
+        int mapperNumber = (romData[6] >> 4) | (romData[7] & 0xF0);
 
         int headerSize = 16;
         int trainerSize = hasTrainer ? 512 : 0;
@@ -41,15 +42,28 @@ public sealed class Nes
         var prgRom = new byte[prgSize];
         Array.Copy(romData, headerSize + trainerSize, prgRom, 0, prgSize);
 
-        Mapper = new Mmc1Mapper(prgRom);
-        Ppu = new Ppu2C02();
-
-        // Load CHR ROM into PPU pattern tables
+        var chrRom = new byte[chrSize];
         if (chrSize > 0)
         {
             int chrOffset = headerSize + trainerSize + prgSize;
+            Array.Copy(romData, chrOffset, chrRom, 0, chrSize);
+        }
+
+        Mapper = MapperFactory.Create(mapperNumber, prgRom, chrRom);
+        Ppu = new Ppu2C02();
+
+        // For CHR ROM games, route PPU pattern table reads through mapper.
+        // For CHR RAM games (like Zelda), the CPU writes CHR data to PPU VRAM directly.
+        if (Mapper.UsesChrRom)
+        {
+            Ppu.ChrRead = addr => Mapper.ReadChr(addr);
+            Ppu.ChrWrite = (addr, val) => Mapper.WriteChr(addr, val);
+        }
+        else if (chrSize > 0)
+        {
+            // CHR data provided but mapper says CHR RAM — copy into PPU VRAM
             int copyLen = Math.Min(chrSize, 0x2000);
-            Array.Copy(romData, chrOffset, Ppu.Vram, 0, copyLen);
+            Array.Copy(chrRom, 0, Ppu.Vram, 0, copyLen);
         }
 
         Bus = new MemoryBus(Ppu, Mapper);
