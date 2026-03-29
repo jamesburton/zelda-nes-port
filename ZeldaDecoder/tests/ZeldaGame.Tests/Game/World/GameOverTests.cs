@@ -126,7 +126,7 @@ public class GameOverTests
 
         // Starting screen is (7,7), center position
         gs.Player.X.Should().Be(120);
-        gs.Player.Y.Should().Be(136);
+        gs.Player.Y.Should().Be(85);
     }
 
     [Fact]

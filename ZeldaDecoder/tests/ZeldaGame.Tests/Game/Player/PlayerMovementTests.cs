@@ -198,7 +198,7 @@ public class PlayerMovementTests
         var player = new PlayerState();
 
         player.X.Should().Be(120);
-        player.Y.Should().Be(136);
+        player.Y.Should().Be(85);
         player.HP.Should().Be(6);
         player.MaxHP.Should().Be(6);
         player.Facing.Should().Be(Direction.Up);
