@@ -614,25 +614,17 @@ public sealed class GameState
         // 1. Clear buffer
         buffer.Clear(0x00, 0x00, 0x00, 0xFF);
 
-        // 2. Render scene — prefer emulator nametable data (pixel-accurate) over metatile system
+        // 2. Render scene from emulator nametable data (pixel-accurate PPU rendering)
         if (NametableStartScreen != null && TileLookup != null)
             ScreenRenderer.RenderNametableScreen(buffer, NametableStartScreen, TileLookup);
-        else if (SceneManager != null && Metatiles != null && TileLookup != null)
-            SceneManager.RenderCurrentScene(buffer, Metatiles, TileLookup);
-        else if (CurrentScreen != null && Metatiles != null && TileLookup != null)
-            ScreenRenderer.RenderScreen(buffer, CurrentScreen, Metatiles, TileLookup);
 
-        // 3. Render enemies between background and player (use TileLookup when available)
+        // 3. Render enemies between background and player
         if (TileLookup != null)
             EnemyRenderer.RenderWithTileLookup(buffer, EnemyManager.Enemies, TileLookup, SpritePaletteOffset, SpriteTileOffset);
-        else
-            EnemyRenderer.Render(buffer, EnemyManager.Enemies);
 
-        // 4. Render player sprite on top of enemies (use TileLookup when available)
+        // 4. Render player sprite on top of enemies
         if (TileLookup != null)
             PlayerRenderer.RenderWithTileLookup(buffer, Player, TileLookup, SpritePaletteOffset, SpriteTileOffset);
-        else
-            PlayerRenderer.Render(buffer, Player);
 
         // 5. Render HUD in top 56 pixels — skip when nametable provides the HUD
         if (NametableStartScreen == null)
@@ -770,7 +762,7 @@ public sealed class GameState
         {
             // Respawn at starting screen (row 7, col 7 = screen 119)
             Player.X = 120;
-            Player.Y = 85;  // Center of starting screen
+            Player.Y = 88;  // Center of starting screen (grid-aligned to 8px)
             if (SceneManager != null)
             {
                 SceneManager.ExitToOverworld(7, 7);

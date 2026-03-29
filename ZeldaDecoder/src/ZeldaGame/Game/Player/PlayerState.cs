@@ -11,7 +11,7 @@ public sealed class PlayerState
 {
     // --- Position (pixel + subpixel) ---
     public int X { get; set; } = 120;
-    public int Y { get; set; } = 85;  // NES Zelda starts Link near center of starting screen
+    public int Y { get; set; } = 88;  // NES Zelda starts Link near center of starting screen (grid-aligned to 8px)
 
     /// <summary>Subpixel accumulator for X (0-255 range, 256 = 1 full pixel).</summary>
     public int SubX { get; set; }

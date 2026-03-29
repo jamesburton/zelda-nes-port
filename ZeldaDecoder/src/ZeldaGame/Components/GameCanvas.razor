@@ -92,6 +92,25 @@
                 GameState.SetCaveData(loader.CavesData.Caves);
             }
 
+            // Load title screen framebuffer for emulator-accurate title rendering
+            try
+            {
+                var titleBase64 = await Http.GetStringAsync("game-data/title-framebuffer.bin");
+                if (!string.IsNullOrEmpty(titleBase64))
+                {
+                    var titleBytes = Convert.FromBase64String(titleBase64);
+                    if (titleBytes.Length == 256 * 240 * 4)
+                    {
+                        GameState.TitleScreenHandler.FrameBuffer = titleBytes;
+                        Console.WriteLine("GameCanvas: Loaded title screen framebuffer from emulator");
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("GameCanvas: title-framebuffer.bin not found, using programmatic title screen");
+            }
+
             // Load nametable-screens.json for pixel-accurate PPU-based rendering
             try
             {

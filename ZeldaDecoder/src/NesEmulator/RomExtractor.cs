@@ -230,6 +230,59 @@ public sealed class RomExtractor
     }
 
     /// <summary>
+    /// Renders a PPU snapshot to a 256x240 RGBA framebuffer (256*240*4 = 245760 bytes).
+    /// This captures the exact screen as the NES would display it, including all
+    /// nametable tiles with correct palette and attribute data.
+    /// </summary>
+    public static byte[] RenderFrameBuffer(PpuSnapshot snapshot)
+    {
+        var tiles = DecodeTiles(snapshot);
+        int patternBase = (snapshot.Ctrl & 0x10) != 0 ? 256 : 0;
+        var buffer = new byte[256 * 240 * 4];
+
+        for (int tileY = 0; tileY < 30; tileY++)
+        {
+            for (int tileX = 0; tileX < 32; tileX++)
+            {
+                int ntIndex = tileY * 32 + tileX;
+                int tileId = snapshot.Nametable0[ntIndex] + patternBase;
+
+                int attrIndex = (tileY / 4) * 8 + (tileX / 4);
+                byte attr = snapshot.Nametable0[0x3C0 + attrIndex];
+                int shift = ((tileY & 2) != 0 ? 4 : 0) + ((tileX & 2) != 0 ? 2 : 0);
+                int paletteIndex = (attr >> shift) & 0x03;
+
+                var tilePixels = tiles[tileId];
+                for (int row = 0; row < 8; row++)
+                {
+                    for (int col = 0; col < 8; col++)
+                    {
+                        int colorIdx = tilePixels[row * 8 + col];
+                        byte nesColor;
+                        if (colorIdx == 0)
+                            nesColor = snapshot.Palette[0];
+                        else
+                            nesColor = snapshot.Palette[paletteIndex * 4 + colorIdx];
+
+                        nesColor &= 0x3F;
+                        var (r, g, b) = NesSystemPalette.Colors[nesColor];
+
+                        int px = tileX * 8 + col;
+                        int py = tileY * 8 + row;
+                        int offset = (py * 256 + px) * 4;
+                        buffer[offset] = r;
+                        buffer[offset + 1] = g;
+                        buffer[offset + 2] = b;
+                        buffer[offset + 3] = 255;
+                    }
+                }
+            }
+        }
+
+        return buffer;
+    }
+
+    /// <summary>
     /// Renders a nametable as a PNG image for visual verification.
     /// Uses nametable 0 (32x30 tiles = 256x240 pixels).
     /// </summary>

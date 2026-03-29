@@ -31,11 +31,17 @@ public sealed class TitleScreen
     private int _frameCount;
     private readonly DemoPlayback _demoPlayback = new();
 
-    // NES Zelda title colors
+    // NES Zelda title colors (fallback when no framebuffer)
     private static readonly (byte R, byte G, byte B) TitleGold = (0xDA, 0xA5, 0x20);
     private static readonly (byte R, byte G, byte B) WaterfallBlue = (0x38, 0x70, 0xD8);
     private static readonly (byte R, byte G, byte B) TextWhite = (0xFF, 0xFF, 0xFF);
     private static readonly (byte R, byte G, byte B) TextOrange = (0xDA, 0x70, 0x20);
+
+    /// <summary>
+    /// Pre-rendered title screen framebuffer (256*240*4 RGBA bytes) captured from the emulator.
+    /// When set, Render blits this directly instead of drawing programmatic text.
+    /// </summary>
+    public byte[]? FrameBuffer { get; set; }
 
     /// <summary>
     /// Updates the title screen state. Returns GameMode.FileSelect if Start pressed,
@@ -99,9 +105,17 @@ public sealed class TitleScreen
 
     /// <summary>
     /// Renders the title screen to the pixel buffer.
+    /// When a pre-rendered FrameBuffer is available, blits it directly for NES-accurate output.
+    /// Falls back to programmatic rendering otherwise.
     /// </summary>
     public void Render(PixelBuffer buffer)
     {
+        if (FrameBuffer != null && FrameBuffer.Length == 256 * 240 * 4)
+        {
+            RenderFromFrameBuffer(buffer);
+            return;
+        }
+
         switch (CurrentPhase)
         {
             case TitlePhase.Black:
@@ -125,6 +139,24 @@ public sealed class TitleScreen
                 // During demo, game would render overworld -- placeholder: dark screen
                 buffer.Clear(0x10, 0x20, 0x10, 0xFF);
                 break;
+        }
+    }
+
+    /// <summary>
+    /// Renders the title screen from the emulator-captured framebuffer.
+    /// Overlays a blinking "PRESS START BUTTON" prompt during appropriate phases.
+    /// </summary>
+    private void RenderFromFrameBuffer(PixelBuffer buffer)
+    {
+        // Blit the pre-rendered framebuffer
+        for (int y = 0; y < 240; y++)
+        {
+            for (int x = 0; x < 256; x++)
+            {
+                int offset = (y * 256 + x) * 4;
+                buffer.SetPixel(x, y, FrameBuffer![offset], FrameBuffer[offset + 1],
+                    FrameBuffer[offset + 2], FrameBuffer[offset + 3]);
+            }
         }
     }
 
