@@ -13,6 +13,14 @@ public static class PpuRenderer
     private const int ScreenHeight = 240;
     private const int BufferSize = ScreenWidth * ScreenHeight * 4;
 
+    // Pre-allocated buffer for BG color indices (avoids 61KB allocation per frame)
+    [ThreadStatic]
+    private static byte[]? _bgColorIndices;
+    private static byte[] GetBgColorIndices()
+    {
+        return _bgColorIndices ??= new byte[ScreenWidth * ScreenHeight];
+    }
+
     /// <summary>
     /// Renders the current PPU state into a 256x240 RGBA framebuffer.
     /// </summary>
@@ -42,8 +50,8 @@ public static class PpuRenderer
         byte bgNesColor = (byte)(vram[0x3F00] & 0x3F);
 
         // Track which pixels have non-zero BG color index (for sprite priority)
-        // Use a flat array of color indices per pixel for priority decisions
-        var bgColorIndices = new byte[ScreenWidth * ScreenHeight];
+        var bgColorIndices = GetBgColorIndices();
+        Array.Clear(bgColorIndices, 0, bgColorIndices.Length);
 
         // --- Render background ---
         RenderBackground(vram, rgbaBuffer, bgColorIndices, bgPatternBase, nametableBase, bgNesColor);

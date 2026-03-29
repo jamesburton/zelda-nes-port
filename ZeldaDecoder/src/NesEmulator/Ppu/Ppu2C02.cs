@@ -27,13 +27,15 @@ public sealed class Ppu2C02
     public PpuWriteLog? WriteLog { get; set; }
     public long CpuCycle { get; set; }
 
+    private bool _sprite0HitThisFrame;
+
     public byte ReadRegister(ushort addr)
     {
         switch (addr & 7)
         {
             case 2: // PPUSTATUS
                 byte status = (byte)(Status & 0xE0);
-                Status &= 0x7F; // clear vblank flag
+                Status &= 0x3F; // clear both vblank (bit 7) and sprite 0 hit (bit 6)
                 _writeToggle = false;
                 return status;
             case 4: // OAMDATA
@@ -133,6 +135,19 @@ public sealed class Ppu2C02
             Status |= 0x80; // set vblank
             if ((Ctrl & 0x80) != 0) NmiOccurred = true;
             FrameCount++;
+        }
+        // Sprite 0 hit: set when the first opaque pixel of sprite 0 overlaps
+        // an opaque BG pixel. Zelda spins waiting for this flag to split the
+        // HUD from the game area. Simplified: trigger at sprite 0's Y + 1.
+        if (!_sprite0HitThisFrame && Scanline == Oam[0] + 1 && Cycle == 2)
+        {
+            Status |= 0x40; // sprite 0 hit
+            _sprite0HitThisFrame = true;
+        }
+        if (Scanline == 261 && Cycle == 1) // pre-render scanline
+        {
+            _sprite0HitThisFrame = false;
+            Status &= 0x3F; // clear vblank and sprite 0 hit
         }
         if (Scanline >= 262) { Scanline = 0; }
     }

@@ -25,6 +25,15 @@ public sealed class NesGameEngine
     public NesGameEngine(byte[] romFile)
     {
         _nes = new Nes(romFile);
+
+        // Disable all tracing/diagnostics for live gameplay performance.
+        // These are useful for analysis but add massive overhead per instruction.
+        _nes.Cpu.Trace = null;
+        _nes.Cpu.Breakpoints = null;
+        _nes.Cpu.CallGraph = null;
+        _nes.Bus.Watch = null;
+        _nes.Ppu.WriteLog = null;
+
         _nes.Reset();
     }
 
