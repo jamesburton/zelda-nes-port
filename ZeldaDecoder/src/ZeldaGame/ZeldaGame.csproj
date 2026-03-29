@@ -6,6 +6,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!-- AOT compilation: compiles C# to native WASM for ~3x speedup over IL interpretation -->
+    <RunAOTCompilation Condition="'$(Configuration)' == 'Release'">true</RunAOTCompilation>
+
+    <!-- Ensure incremental builds work — don't rebuild unchanged assemblies -->
+    <IncrementalAotCompilation>true</IncrementalAotCompilation>
   </PropertyGroup>
 
   <ItemGroup>
