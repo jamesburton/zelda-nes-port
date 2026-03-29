@@ -21,3 +21,7 @@ Thumbs.db
 
 ## Output
 output/
+
+## ROM files (not distributable)
+zelda.nes
+**/wwwroot/zelda.nes

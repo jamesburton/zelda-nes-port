@@ -1,18 +1,12 @@
-@using System.Net.Http.Json
-@using ZeldaGame.Audio
-@using ZeldaGame.Data
 @using ZeldaGame.Engine
-@using ZeldaGame.Game
-@using ZeldaGame.Game.Save
-@using ZeldaGame.Game.World
-@inject GameState GameState
 @inject HttpClient Http
 @implements IDisposable
 
-@* Minimal Blazor component -- the actual game renders to #game-canvas via JS interop *@
+@* Minimal Blazor component -- the NES emulator renders to #game-canvas via JS interop *@
 
 @code {
     private bool _started;
+    private NesEmulator.NesGameEngine? _engine;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -22,135 +16,69 @@
 
             if (OperatingSystem.IsBrowser())
             {
-                // Initialize audio: create Web Audio context and wire JS bridge
-                JsInterop.InitAudio();
-                AudioManager.Instance = new AudioManager(
-                    (ch, freq, vol, duty) => JsInterop.SetChannel(ch, freq, vol, duty));
+                // Initialize canvas at NES resolution
+                JsInterop.InitCanvas(256, 240);
 
-                // Initialize save manager with localStorage bridge
-                SaveManager.Instance = new SaveManager(
-                    slot => JsInterop.LoadSave(slot),
-                    (slot, json) => JsInterop.WriteSave(slot, json),
-                    slot => JsInterop.DeleteSave(slot));
+                // Start the requestAnimationFrame loop (calls JsInterop.Tick each frame)
+                JsInterop.StartGameLoop();
 
-                // Start game loop (title screen runs while data loads)
-                GameLoop.Instance?.Start();
-
-                // Load game data in background while title screen plays
-                await LoadGameDataAsync();
+                // Fetch the ROM file and create the emulator engine
+                try
+                {
+                    var romBytes = await Http.GetByteArrayAsync("zelda.nes");
+                    _engine = new NesEmulator.NesGameEngine(romBytes);
+                    JsInterop.TickCallback = Tick;
+                    Console.WriteLine($"GameCanvas: NES emulator initialized ({romBytes.Length} bytes ROM)");
+                }
+                catch (Exception ex)
+                {
+                    Console.Error.WriteLine($"GameCanvas: Failed to load zelda.nes — {ex.Message}");
+                }
             }
         }
     }
 
-    private async Task LoadGameDataAsync()
+    /// <summary>
+    /// Called each frame by requestAnimationFrame via JsInterop.Tick -> GameLoop.Tick.
+    /// We bypass GameLoop entirely and drive the emulator directly.
+    /// </summary>
+    public void Tick()
     {
-        try
+        if (_engine == null) return;
+
+        // Map current keyboard input to NES controller byte
+        _engine.ControllerState = BuildControllerState();
+
+        // Run one NES frame and get the rendered framebuffer
+        var frameBuffer = _engine.RunFrame();
+
+        // Push framebuffer to canvas
+        if (OperatingSystem.IsBrowser())
         {
-        var loader = new GameDataLoader(Http);
-        var success = await loader.LoadAllAsync();
-
-        if (success)
-        {
-            // Wire loaded data into GameState
-            if (loader.Screens != null)
-            {
-                var overworldMap = new OverworldMap();
-                overworldMap.Initialize(loader.Screens);
-                GameState.OverworldMap = overworldMap;
-                GameState.CurrentScreen = overworldMap.GetCurrentScreen();
-            }
-
-            GameState.Metatiles = loader.Metatiles;
-
-            // Build tile lookup from JSON tile data (no PNG extraction needed)
-            if (loader.RawTileIndices != null && loader.RawTileIndices.Length > 0)
-            {
-                loader.BuildTileLookup(loader.RawTileIndices, loader.RawTileCount);
-            }
-
-            GameState.TileLookup = loader.TileLookup;
-            GameState.SpritePaletteOffset = loader.SpritePaletteOffset;
-            GameState.SpriteTileOffset = loader.SpriteTileOffset;
-
-            if (GameState.CurrentScreen != null && GameState.Metatiles != null)
-            {
-                GameState.CollisionMap = CollisionMapBuilder.BuildFromScreen(
-                    GameState.CurrentScreen, GameState.Metatiles);
-            }
-
-            // Initialize SceneManager if we have enough data
-            if (GameState.OverworldMap != null)
-            {
-                var sceneManager = new SceneManager();
-                sceneManager.Overworld = GameState.OverworldMap;
-                GameState.SceneManager = sceneManager;
-            }
-
-            // Wire cave data for data-driven cave/dungeon entry
-            if (loader.CavesData?.Caves != null)
-            {
-                GameState.SetCaveData(loader.CavesData.Caves);
-            }
-
-            // Load title screen framebuffer for emulator-accurate title rendering
-            try
-            {
-                var titleBase64 = await Http.GetStringAsync("game-data/title-framebuffer.bin");
-                if (!string.IsNullOrEmpty(titleBase64))
-                {
-                    var titleBytes = Convert.FromBase64String(titleBase64);
-                    if (titleBytes.Length == 256 * 240 * 4)
-                    {
-                        GameState.TitleScreenHandler.FrameBuffer = titleBytes;
-                        Console.WriteLine("GameCanvas: Loaded title screen framebuffer from emulator");
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                Console.WriteLine("GameCanvas: title-framebuffer.bin not found, using programmatic title screen");
-            }
-
-            // Load nametable-screens.json for pixel-accurate PPU-based rendering
-            try
-            {
-                var nametableFile = await Http.GetFromJsonAsync<NametableScreensFile>(
-                    "game-data/overworld/nametable-screens.json");
-                if (nametableFile?.Screens != null && nametableFile.Screens.Length > 0)
-                {
-                    // Build lookup dictionary keyed by screen ID
-                    var dict = new Dictionary<int, NametableScreen>();
-                    foreach (var screen in nametableFile.Screens)
-                    {
-                        if (screen.ScreenId >= 0)
-                            dict[screen.ScreenId] = screen;
-                    }
-                    GameState.NametableScreens = dict;
-
-                    // Set the starting screen (screen 119 = row 7, col 7)
-                    int startScreenId = (GameState.OverworldMap?.CurrentRow ?? 7) * 16
-                                      + (GameState.OverworldMap?.CurrentCol ?? 7);
-                    if (dict.TryGetValue(startScreenId, out var startScreen))
-                        GameState.NametableStartScreen = startScreen;
-                    else if (nametableFile.Screens.Length > 0)
-                        GameState.NametableStartScreen = nametableFile.Screens[0];
-
-                    Console.WriteLine($"GameCanvas: Loaded {dict.Count} nametable screen(s), start={GameState.NametableStartScreen?.ScreenId}");
-                }
-            }
-            catch (Exception)
-            {
-                // nametable-screens.json is optional; fall back to metatile rendering
-                Console.WriteLine("GameCanvas: nametable-screens.json not found, using metatile rendering");
-            }
-
-            GameState.DataLoaded = true;
+            JsInterop.RenderFrame(new ArraySegment<byte>(frameBuffer));
         }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"LoadGameDataAsync EXCEPTION: {ex}");
-        }
+
+        // Track input edge detection
+        InputManager.Instance.EndFrame();
+    }
+
+    /// <summary>
+    /// Maps InputManager keyboard state to NES controller byte.
+    /// Bit layout: 0=A, 1=B, 2=Select, 3=Start, 4=Up, 5=Down, 6=Left, 7=Right.
+    /// </summary>
+    private static byte BuildControllerState()
+    {
+        var input = InputManager.Instance.GetState();
+        byte state = 0;
+        if (input.IsPressed(NesButton.A))      state |= 0x01;
+        if (input.IsPressed(NesButton.B))      state |= 0x02;
+        if (input.IsPressed(NesButton.Select)) state |= 0x04;
+        if (input.IsPressed(NesButton.Start))  state |= 0x08;
+        if (input.IsPressed(NesButton.Up))     state |= 0x10;
+        if (input.IsPressed(NesButton.Down))   state |= 0x20;
+        if (input.IsPressed(NesButton.Left))   state |= 0x40;
+        if (input.IsPressed(NesButton.Right))  state |= 0x80;
+        return state;
     }
 
     public void Dispose()

@@ -31,12 +31,21 @@ public static partial class JsInterop
     public static partial void StartGameLoop();
 
     /// <summary>
+    /// Optional callback for the NES emulator game loop.
+    /// When set, Tick() calls this instead of the legacy GameLoop.
+    /// </summary>
+    public static Action? TickCallback { get; set; }
+
+    /// <summary>
     /// Called by JS on each requestAnimationFrame tick.
     /// </summary>
     [JSExport]
     public static void Tick(double timestamp)
     {
-        GameLoop.Instance?.Tick(timestamp);
+        if (TickCallback != null)
+            TickCallback();
+        else
+            GameLoop.Instance?.Tick(timestamp);
     }
 
     // --- Audio methods ---
