@@ -121,6 +121,13 @@ public sealed class GameState
     /// </summary>
     public NametableScreen? NametableStartScreen { get; set; }
 
+    /// <summary>
+    /// All available nametable screens keyed by screen ID.
+    /// Used to look up nametable data on screen transitions; screens not in this
+    /// dictionary fall back to metatile rendering.
+    /// </summary>
+    public Dictionary<int, NametableScreen>? NametableScreens { get; set; }
+
     /// <summary>True when game data has finished loading (can transition from title to gameplay).</summary>
     public bool DataLoaded { get; set; }
 
@@ -469,8 +476,15 @@ public sealed class GameState
             // Reposition player to opposite edge
             RepositionPlayerAfterScroll(ActiveScrollTransition.Direction);
 
+            // Update nametable data for the new screen (or clear to fall back to metatile rendering)
+            int newScreenId = CalculateCurrentScreenId();
+            if (NametableScreens != null && NametableScreens.TryGetValue(newScreenId, out var nametable))
+                NametableStartScreen = nametable;
+            else
+                NametableStartScreen = null; // Fall back to metatile rendering
+
             // Spawn enemies for the new screen/room
-            EnemyManager.LoadForScreen(CalculateCurrentScreenId());
+            EnemyManager.LoadForScreen(newScreenId);
 
             // Clean up transition
             OldScreen = null;
@@ -627,6 +641,18 @@ public sealed class GameState
             int screenCol = SceneManager?.Overworld?.CurrentCol ?? OverworldMap?.CurrentCol ?? 7;
             int currentDungeon = SceneManager?.ActiveDungeon != null ? SceneManager.ActiveDungeon.DungeonNumber : 0;
             HudRenderer.Render(buffer, Player, screenRow, screenCol, currentDungeon);
+        }
+        else
+        {
+            // Nametable HUD is static — overlay the minimap position dot dynamically.
+            // Minimap: 16x8 grid at pixel (16,8), each cell 4x4 pixels.
+            int mapRow = SceneManager?.Overworld?.CurrentRow ?? OverworldMap?.CurrentRow ?? 7;
+            int mapCol = SceneManager?.Overworld?.CurrentCol ?? OverworldMap?.CurrentCol ?? 7;
+            int dotX = HudRenderer.MinimapStartX + mapCol * 4;
+            int dotY = HudRenderer.MinimapStartY + mapRow * 4;
+            for (int py = dotY; py < dotY + 4 && py < HudRenderer.HudHeight; py++)
+                for (int px = dotX; px < dotX + 4 && px < PixelBuffer.Width; px++)
+                    buffer.SetPixel(px, py, 0x43, 0xF6, 0x11, 0xFF); // Bright green
         }
     }
 

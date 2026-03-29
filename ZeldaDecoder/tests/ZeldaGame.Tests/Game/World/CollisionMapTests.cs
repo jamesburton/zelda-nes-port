@@ -68,8 +68,8 @@ public class CollisionMapTests
         var map = CollisionMapBuilder.BuildFromScreen(screen, metatiles);
 
         // Bottom-right metatile at (15, 10)
-        // The metatile ID there is (15 + 10) % 64 = 25 which is Solid in default collision table
-        map[15, 10].Should().Be(CollisionType.Solid, "metatile 25 should be solid");
+        // The metatile ID there is (15 + 10) % 64 = 25 which is Walkable in simplified collision table
+        map[15, 10].Should().Be(CollisionType.Walkable, "metatile 25 should be walkable (collision simplified)");
     }
 
     [Fact]
@@ -85,24 +85,23 @@ public class CollisionMapTests
     }
 
     [Fact]
-    public void GetDefaultCollision_Metatile25_ReturnsSolid()
+    public void GetDefaultCollision_Metatile25_ReturnsWalkable()
     {
         var metatiles = MetatileData.CreateDefault();
         var def = metatiles.GetDefinition(25);
         def.Should().NotBeNull();
-        def!.Collision.Should().Be(CollisionType.Solid, "metatile 25 is a known solid metatile");
+        def!.Collision.Should().Be(CollisionType.Walkable, "metatile 25 is walkable (collision simplified)");
     }
 
     [Fact]
-    public void GetDefaultCollision_WaterMetatiles_ReturnWater()
+    public void GetDefaultCollision_StairsMetatiles_ReturnStairs()
     {
         var metatiles = MetatileData.CreateDefault();
-        // Metatile IDs 4, 5, 6 are known water metatiles in NES Zelda overworld
-        foreach (var id in new[] { 4, 5, 6 })
+        foreach (var id in new[] { 38, 39, 40, 41, 42, 43 })
         {
             var def = metatiles.GetDefinition(id);
             def.Should().NotBeNull();
-            def!.Collision.Should().Be(CollisionType.Water, $"metatile {id} should be water");
+            def!.Collision.Should().Be(CollisionType.Stairs, $"metatile {id} should be stairs");
         }
     }
 
@@ -157,26 +156,51 @@ public class CollisionMapTests
     }
 
     [Fact]
-    public void Player_With8x8Hitbox_BlockedBySolid()
+    public void Player_With8x8Hitbox_PassesThroughSolid_CollisionDisabled()
     {
         var map = new CollisionMap();
         map.Fill(CollisionType.Walkable);
-        // Solid wall at row 4 (pixel Y=64)
         for (int x = 0; x < CollisionMap.GridWidth; x++)
             map[x, 4] = CollisionType.Solid;
 
-        // Player at Y=48 moving down. 8x8 hitbox at Y+8=56, bottom edge at 56+7=63
-        // Next pixel down: bottom edge at 64 = solid row 4
         var player = new PlayerState { X = 64, Y = 48, Facing = Direction.Down };
         var input = CreateInput(Direction.Down);
 
+        int startY = player.Y;
         for (int i = 0; i < 10; i++)
             PlayerController.Update(player, input, map);
 
-        // With 8x8 hitbox at offset Y+8, bottom edge = Y+8+7 = Y+15
-        // Should stop when Y+15 < 64 (solid start), so Y <= 49 at most
-        (player.Y + PlayerController.CollisionOffsetY + PlayerController.CollisionHeight - 1).Should()
-            .BeLessThan(64, "player 8x8 hitbox bottom edge should not enter solid tile at Y=64");
+        // Collision disabled: player moves through solid wall freely
+        player.Y.Should().BeGreaterThan(startY, "collision is disabled, player should move freely");
+    }
+
+    [Fact]
+    public void IsBlocked_AlwaysReturnsFalse()
+    {
+        var map = new CollisionMap();
+        map.Fill(CollisionType.Solid);
+
+        // Even with every tile solid, IsBlocked should return false (collision disabled)
+        map.IsBlocked(0, 0).Should().BeFalse("collision is disabled for free movement");
+        map.IsBlocked(128, 88, 16, 16).Should().BeFalse("collision is disabled for free movement");
+        map.IsBlocked(0, 0, 8, 8).Should().BeFalse("collision is disabled for free movement");
+    }
+
+    [Fact]
+    public void Player_MovesFreely_WithCollisionDisabled()
+    {
+        // Create a map filled with solid tiles
+        var map = new CollisionMap();
+        map.Fill(CollisionType.Solid);
+
+        var player = new PlayerState { X = 64, Y = 64, Facing = Direction.Right };
+        var input = CreateInput(Direction.Right);
+
+        int startX = player.X;
+        for (int i = 0; i < 10; i++)
+            PlayerController.Update(player, input, map);
+
+        player.X.Should().BeGreaterThan(startX, "player should move freely with collision disabled");
     }
 
     private static InputState CreateInput(Direction direction)

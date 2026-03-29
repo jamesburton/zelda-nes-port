@@ -65,11 +65,9 @@ public sealed class CollisionMap
     /// </summary>
     public bool IsBlocked(int x, int y, int width = 16, int height = 16)
     {
-        // Check all 4 corners
-        return IsSolid(x, y)                          // Top-left
-            || IsSolid(x + width - 1, y)              // Top-right
-            || IsSolid(x, y + height - 1)             // Bottom-left
-            || IsSolid(x + width - 1, y + height - 1); // Bottom-right
+        // Collision disabled: metatile collision data is unreliable with nametable rendering.
+        // Allow free movement until proper collision data is extracted from the emulator.
+        return false;
     }
 
     /// <summary>

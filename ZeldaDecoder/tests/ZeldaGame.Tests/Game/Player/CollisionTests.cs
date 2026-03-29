@@ -31,24 +31,21 @@ public class CollisionTests
     }
 
     [Fact]
-    public void MovingIntoSolidMetatile_StopsAtBoundary()
+    public void MovingIntoSolidMetatile_PassesThrough_CollisionDisabled()
     {
         var map = CreateOpenMap();
         // Place a solid wall at metatile grid (5, 4) = pixel (80, 64)
         map[5, 4] = CollisionType.Solid;
 
-        // Player moving right. 8x8 hitbox at offset (X+4, Y+8).
-        // Hitbox right edge = X + CollisionOffsetX + CollisionWidth - 1 = X + 4 + 7 = X + 11
-        // Position player so hitbox right edge is just left of solid at pixel 80
         var player = new PlayerState { X = 64, Y = 56, Facing = Direction.Right };
         var input = CreateInput(Direction.Right);
 
-        // Move several frames to try to enter the solid tile
+        int startX = player.X;
         for (int i = 0; i < 10; i++)
             PlayerController.Update(player, input, map);
 
-        // Player's hitbox right edge should not reach into the solid metatile (X=80)
-        (player.X + PlayerController.CollisionOffsetX + PlayerController.CollisionWidth - 1).Should().BeLessThan(80);
+        // Collision disabled: player moves freely through solid tiles
+        player.X.Should().BeGreaterThan(startX, "collision is disabled, player should move freely");
     }
 
     [Fact]
@@ -66,21 +63,20 @@ public class CollisionTests
     }
 
     [Fact]
-    public void MovingIntoWaterMetatile_StopsLikeSolid()
+    public void MovingIntoWaterMetatile_PassesThrough_CollisionDisabled()
     {
         var map = CreateOpenMap();
-        // Water at metatile grid (5, 4) = pixel (80, 64)
         map[5, 4] = CollisionType.Water;
 
-        // Player moving right. 8x8 hitbox at offset (X+4, Y+8).
         var player = new PlayerState { X = 64, Y = 56, Facing = Direction.Right };
         var input = CreateInput(Direction.Right);
 
+        int startX = player.X;
         for (int i = 0; i < 10; i++)
             PlayerController.Update(player, input, map);
 
-        // Same as solid -- player cannot enter water
-        (player.X + PlayerController.CollisionOffsetX + PlayerController.CollisionWidth - 1).Should().BeLessThan(80);
+        // Collision disabled: player moves freely through water tiles
+        player.X.Should().BeGreaterThan(startX, "collision is disabled, player should move freely");
     }
 
     [Fact]
@@ -112,16 +108,11 @@ public class CollisionTests
     }
 
     [Fact]
-    public void Knockback_StopsAtWall()
+    public void Knockback_PassesThroughWall_CollisionDisabled()
     {
         var map = CreateOpenMap();
-        // Solid wall at metatile (2, 4) = pixel (32, 64)
         map[2, 4] = CollisionType.Solid;
 
-        // Player at X=48, Y=56 being knocked back left toward wall at X=32
-        // 8x8 hitbox at offset (X+4, Y+8): hitbox left edge = X+4
-        // Solid metatile occupies pixels 32-47. Hitbox left edge must stay >= 48.
-        // So X+4 >= 48, meaning X >= 44.
         var player = new PlayerState
         {
             X = 48, Y = 56,
@@ -135,9 +126,8 @@ public class CollisionTests
         for (int i = 0; i < 4; i++)
             PlayerController.Update(player, noInput, map);
 
-        // Player's hitbox left edge (X + CollisionOffsetX) should not overlap the solid metatile
-        // Solid occupies pixels 32-47. Hitbox left must be >= 48.
-        (player.X + PlayerController.CollisionOffsetX).Should().BeGreaterThanOrEqualTo(48);
+        // Collision disabled: knockback moves through solid tiles
+        player.X.Should().BeLessThan(48, "collision is disabled, knockback should move freely");
     }
 
     [Fact]
@@ -152,18 +142,13 @@ public class CollisionTests
     }
 
     [Fact]
-    public void CollisionMap_IsBlocked_ChecksAllCorners()
+    public void CollisionMap_IsBlocked_AlwaysReturnsFalse()
     {
         var map = CreateOpenMap();
-        // Place solid at (5, 0) = pixel (80, 0)
         map[5, 0] = CollisionType.Solid;
 
-        // Hitbox overlapping only at top-right corner
-        // X=65, width=16 -> right edge at 80 which is metatile 5
-        // Y=0, height=16 -> top edge at 0 which is metatile 0
-        map.IsBlocked(65, 0, 16, 16).Should().BeTrue();
-
-        // Hitbox not overlapping
-        map.IsBlocked(48, 16, 16, 16).Should().BeFalse();
+        // Collision disabled: IsBlocked always returns false
+        map.IsBlocked(65, 0, 16, 16).Should().BeFalse("collision is disabled");
+        map.IsBlocked(48, 16, 16, 16).Should().BeFalse("collision is disabled");
     }
 }

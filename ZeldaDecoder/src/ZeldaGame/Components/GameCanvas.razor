@@ -99,8 +99,24 @@
                     "game-data/overworld/nametable-screens.json");
                 if (nametableFile?.Screens != null && nametableFile.Screens.Length > 0)
                 {
-                    GameState.NametableStartScreen = nametableFile.Screens[0];
-                    Console.WriteLine($"GameCanvas: Loaded nametable screen (id={GameState.NametableStartScreen.ScreenId}, tiles={GameState.NametableStartScreen.TileIds.Length})");
+                    // Build lookup dictionary keyed by screen ID
+                    var dict = new Dictionary<int, NametableScreen>();
+                    foreach (var screen in nametableFile.Screens)
+                    {
+                        if (screen.ScreenId >= 0)
+                            dict[screen.ScreenId] = screen;
+                    }
+                    GameState.NametableScreens = dict;
+
+                    // Set the starting screen (screen 119 = row 7, col 7)
+                    int startScreenId = (GameState.OverworldMap?.CurrentRow ?? 7) * 16
+                                      + (GameState.OverworldMap?.CurrentCol ?? 7);
+                    if (dict.TryGetValue(startScreenId, out var startScreen))
+                        GameState.NametableStartScreen = startScreen;
+                    else if (nametableFile.Screens.Length > 0)
+                        GameState.NametableStartScreen = nametableFile.Screens[0];
+
+                    Console.WriteLine($"GameCanvas: Loaded {dict.Count} nametable screen(s), start={GameState.NametableStartScreen?.ScreenId}");
                 }
             }
             catch (Exception)
