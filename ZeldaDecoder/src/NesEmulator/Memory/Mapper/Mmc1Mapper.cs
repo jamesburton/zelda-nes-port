@@ -1,10 +1,16 @@
 // ZeldaDecoder/src/NesEmulator/Memory/Mapper/Mmc1Mapper.cs
+using System.Runtime.CompilerServices;
+
 namespace NesEmulator.Memory.Mapper;
 
 public sealed class Mmc1Mapper
 {
     private readonly byte[][] _prgBanks;
     private readonly int _prgBankCount;
+
+    // Cached bank pointers — updated only when registers change
+    private byte[] _lowBank;   // current $8000-$BFFF bank data
+    private byte[] _highBank;  // current $C000-$FFFF bank data
 
     // MMC1 registers
     private byte _shiftRegister = 0x10;
@@ -32,6 +38,9 @@ public sealed class Mmc1Mapper
             Array.Copy(prgRom, i * 0x4000, _prgBanks[i], 0, 0x4000);
         }
         _control = 0x0C; // PRG mode 3 (fix last bank at $C000)
+        _lowBank = _prgBanks[0];
+        _highBank = _prgBanks[_prgBankCount - 1];
+        UpdateBankPointers();
     }
 
     public void WriteSerial(ushort addr, byte val)
@@ -41,6 +50,7 @@ public sealed class Mmc1Mapper
             _shiftRegister = 0x10;
             _writeCount = 0;
             _control |= 0x0C;
+            UpdateBankPointers();
             return;
         }
 
@@ -59,34 +69,35 @@ public sealed class Mmc1Mapper
             }
             _shiftRegister = 0x10;
             _writeCount = 0;
+            UpdateBankPointers();
         }
     }
 
-    public byte ReadPrg(ushort addr)
+    private void UpdateBankPointers()
     {
         int prgMode = (_control >> 2) & 3;
-        int bank;
-        if (addr < 0xC000)
+        int lowIdx, highIdx;
+        switch (prgMode)
         {
-            bank = prgMode switch
-            {
-                0 or 1 => _prgBank & 0xFE,          // 32KB mode: even bank at $8000
-                2 => 0,                               // Fix first bank at $8000
-                3 => _prgBank % _prgBankCount,        // Switchable at $8000
-                _ => 0
-            };
+            case 0:
+            case 1:
+                lowIdx = (_prgBank & 0xFE) % _prgBankCount;
+                highIdx = ((_prgBank & 0xFE) | 1) % _prgBankCount;
+                break;
+            case 2:
+                lowIdx = 0;
+                highIdx = _prgBank % _prgBankCount;
+                break;
+            default: // case 3
+                lowIdx = _prgBank % _prgBankCount;
+                highIdx = _prgBankCount - 1;
+                break;
         }
-        else
-        {
-            bank = prgMode switch
-            {
-                0 or 1 => (_prgBank & 0xFE) | 1,     // 32KB mode: odd bank at $C000
-                2 => _prgBank % _prgBankCount,        // Switchable at $C000
-                3 => _prgBankCount - 1,               // Fix last bank at $C000
-                _ => _prgBankCount - 1
-            };
-        }
-        bank %= _prgBankCount;
-        return _prgBanks[bank][addr & 0x3FFF];
+        _lowBank = _prgBanks[lowIdx];
+        _highBank = _prgBanks[highIdx];
     }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public byte ReadPrg(ushort addr) =>
+        addr < 0xC000 ? _lowBank[addr & 0x3FFF] : _highBank[addr & 0x3FFF];
 }

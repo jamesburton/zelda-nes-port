@@ -1,4 +1,6 @@
 // ZeldaDecoder/src/NesEmulator/Ppu/PpuRenderer.cs
+using System.Runtime.CompilerServices;
+
 namespace NesEmulator.Ppu;
 
 /// <summary>
@@ -21,6 +23,14 @@ public static class PpuRenderer
         return _bgColorIndices ??= new byte[ScreenWidth * ScreenHeight];
     }
 
+    // Pre-allocated RGB palette cache (32 entries × 3 bytes = 96 bytes, avoids per-pixel lookup)
+    [ThreadStatic]
+    private static byte[]? _rgbPaletteCache;
+    private static byte[] GetRgbPaletteCache()
+    {
+        return _rgbPaletteCache ??= new byte[32 * 3];
+    }
+
     /// <summary>
     /// Renders the current PPU state into a 256x240 RGBA framebuffer.
     /// </summary>
@@ -29,7 +39,7 @@ public static class PpuRenderer
         if (rgbaBuffer.Length < BufferSize)
             throw new ArgumentException($"Buffer must be at least {BufferSize} bytes.");
 
-        // Cache VRAM and OAM references
+        // Cache VRAM and OAM references locally
         var vram = ppu.Vram;
         var oam = ppu.Oam;
         byte ctrl = ppu.Ctrl;
@@ -46,69 +56,80 @@ public static class PpuRenderer
         // Nametable base from PPUCTRL bits 0-1
         int nametableBase = 0x2000 + ((ctrl & 0x03) * 0x400);
 
-        // Background color (palette index 0)
-        byte bgNesColor = (byte)(vram[0x3F00] & 0x3F);
+        // Pre-compute RGB palette from current NES palette RAM (32 entries → 96 bytes RGB)
+        var rgbPalette = GetRgbPaletteCache();
+        var sysPalette = NesSystemPalette.Colors;
+        for (int i = 0; i < 32; i++)
+        {
+            var (r, g, b) = sysPalette[vram[0x3F00 + i] & 0x3F];
+            int off = i * 3;
+            rgbPalette[off] = r;
+            rgbPalette[off + 1] = g;
+            rgbPalette[off + 2] = b;
+        }
 
         // Track which pixels have non-zero BG color index (for sprite priority)
         var bgColorIndices = GetBgColorIndices();
         Array.Clear(bgColorIndices, 0, bgColorIndices.Length);
 
         // --- Render background ---
-        RenderBackground(vram, rgbaBuffer, bgColorIndices, bgPatternBase, nametableBase, bgNesColor);
+        RenderBackground(vram, rgbaBuffer, bgColorIndices, rgbPalette, bgPatternBase, nametableBase);
 
         // --- Render sprites ---
-        RenderSprites(vram, oam, rgbaBuffer, bgColorIndices, sprPatternBase, sprites8x16);
+        RenderSprites(vram, oam, rgbaBuffer, bgColorIndices, rgbPalette, sprPatternBase, sprites8x16);
     }
 
     private static void RenderBackground(byte[] vram, byte[] rgbaBuffer, byte[] bgColorIndices,
-        int bgPatternBase, int nametableBase, byte bgNesColor)
+        byte[] rgbPalette, int bgPatternBase, int nametableBase)
     {
         for (int tileY = 0; tileY < 30; tileY++)
         {
+            int tileYx32 = tileY * 32;
+            int pyBase = tileY * 8;
+            int attrRowBase = nametableBase + 0x3C0 + (tileY / 4) * 8;
+            int yShift = (tileY & 2) != 0 ? 4 : 0;
+
             for (int tileX = 0; tileX < 32; tileX++)
             {
-                int ntIndex = tileY * 32 + tileX;
-                int ntAddr = nametableBase + ntIndex;
-                byte tileId = ReadVram(vram, (ushort)ntAddr);
+                // Direct VRAM array access — nametable addresses are always < 0x3000
+                int ntAddr = nametableBase + tileYx32 + tileX;
+                byte tileId = vram[ntAddr];
 
-                // Attribute table: 64 bytes starting at nametableBase + 0x3C0
-                int attrAddr = nametableBase + 0x3C0 + (tileY / 4) * 8 + (tileX / 4);
-                byte attr = ReadVram(vram, (ushort)attrAddr);
-                int shift = ((tileY & 2) != 0 ? 4 : 0) + ((tileX & 2) != 0 ? 2 : 0);
+                // Attribute table lookup — also direct array access
+                byte attr = vram[attrRowBase + (tileX / 4)];
+                int shift = yShift + ((tileX & 2) != 0 ? 2 : 0);
                 int paletteIndex = (attr >> shift) & 0x03;
+                int palBase = paletteIndex * 4;
 
                 int tileAddr = bgPatternBase + tileId * 16;
+                int pxBase = tileX * 8;
 
                 for (int row = 0; row < 8; row++)
                 {
-                    byte lo = ReadVram(vram, (ushort)(tileAddr + row));
-                    byte hi = ReadVram(vram, (ushort)(tileAddr + row + 8));
-
-                    int py = tileY * 8 + row;
+                    int py = pyBase + row;
                     if (py >= ScreenHeight) break;
+
+                    // Direct array access for pattern table (always < 0x2000)
+                    byte lo = vram[tileAddr + row];
+                    byte hi = vram[tileAddr + row + 8];
+
+                    int rowOffset = py * ScreenWidth;
 
                     for (int col = 0; col < 8; col++)
                     {
-                        int px = tileX * 8 + col;
-                        if (px >= ScreenWidth) break;
-
                         int bit = 7 - col;
                         int colorIdx = ((lo >> bit) & 1) | (((hi >> bit) & 1) << 1);
 
-                        int pixelOffset = py * ScreenWidth + px;
+                        int pixelOffset = rowOffset + pxBase + col;
                         bgColorIndices[pixelOffset] = (byte)colorIdx;
 
-                        byte nesColor;
-                        if (colorIdx == 0)
-                            nesColor = (byte)(vram[0x3F00] & 0x3F);
-                        else
-                            nesColor = (byte)(vram[0x3F00 + paletteIndex * 4 + colorIdx] & 0x3F);
+                        // Use pre-computed RGB palette: index 0 = BG color, else palette*4+colorIdx
+                        int rgbIdx = (colorIdx == 0 ? 0 : palBase + colorIdx) * 3;
 
-                        var (r, g, b) = NesSystemPalette.Colors[nesColor];
                         int bufOffset = pixelOffset * 4;
-                        rgbaBuffer[bufOffset] = r;
-                        rgbaBuffer[bufOffset + 1] = g;
-                        rgbaBuffer[bufOffset + 2] = b;
+                        rgbaBuffer[bufOffset] = rgbPalette[rgbIdx];
+                        rgbaBuffer[bufOffset + 1] = rgbPalette[rgbIdx + 1];
+                        rgbaBuffer[bufOffset + 2] = rgbPalette[rgbIdx + 2];
                         rgbaBuffer[bufOffset + 3] = 255;
                     }
                 }
@@ -117,7 +138,7 @@ public static class PpuRenderer
     }
 
     private static void RenderSprites(byte[] vram, byte[] oam, byte[] rgbaBuffer, byte[] bgColorIndices,
-        int sprPatternBase, bool sprites8x16)
+        byte[] rgbPalette, int sprPatternBase, bool sprites8x16)
     {
         int spriteHeight = sprites8x16 ? 16 : 8;
 
@@ -127,18 +148,19 @@ public static class PpuRenderer
         {
             int oamBase = i * 4;
             int spriteY = oam[oamBase] + 1; // OAM Y is 1 less than actual screen Y
-            byte tileIndex = oam[oamBase + 1];
-            byte attributes = oam[oamBase + 2];
             int spriteX = oam[oamBase + 3];
 
             // Skip sprites that are off-screen
             if (spriteY >= ScreenHeight || spriteY <= 0) continue;
             if (spriteX >= ScreenWidth) continue;
 
+            byte tileIndex = oam[oamBase + 1];
+            byte attributes = oam[oamBase + 2];
+
             bool flipH = (attributes & 0x40) != 0;
             bool flipV = (attributes & 0x80) != 0;
             bool behindBg = (attributes & 0x20) != 0;
-            int spritePalette = (attributes & 0x03) + 4; // Sprite palettes are 4-7
+            int spritePalBase = ((attributes & 0x03) + 4) * 4; // Sprite palettes are 4-7
 
             for (int row = 0; row < spriteHeight; row++)
             {
@@ -150,12 +172,11 @@ public static class PpuRenderer
                 int patternAddr;
                 if (sprites8x16)
                 {
-                    // 8x16: bit 0 of tile index selects pattern table
                     int patBase = (tileIndex & 0x01) != 0 ? 0x1000 : 0x0000;
-                    int tileNum = tileIndex & 0xFE; // Top tile
+                    int tileNum = tileIndex & 0xFE;
                     if (tileRow >= 8)
                     {
-                        tileNum |= 0x01; // Bottom tile
+                        tileNum |= 0x01;
                         tileRow -= 8;
                     }
                     patternAddr = patBase + tileNum * 16 + tileRow;
@@ -165,46 +186,38 @@ public static class PpuRenderer
                     patternAddr = sprPatternBase + tileIndex * 16 + tileRow;
                 }
 
-                byte lo = ReadVram(vram, (ushort)patternAddr);
-                byte hi = ReadVram(vram, (ushort)(patternAddr + 8));
+                // Direct array access for pattern table (always < 0x2000)
+                byte lo = vram[patternAddr];
+                byte hi = vram[patternAddr + 8];
+
+                // Skip entirely transparent rows
+                if ((lo | hi) == 0) continue;
+
+                int rowOffset = screenY * ScreenWidth;
 
                 for (int col = 0; col < 8; col++)
                 {
                     int screenX = spriteX + col;
-                    if (screenX < 0 || screenX >= ScreenWidth) continue;
+                    if (screenX >= ScreenWidth) break; // spriteX >= 0 always for NES
 
                     int bit = flipH ? col : (7 - col);
                     int colorIdx = ((lo >> bit) & 1) | (((hi >> bit) & 1) << 1);
 
-                    // Color index 0 = transparent
                     if (colorIdx == 0) continue;
 
-                    // Behind-background priority: don't draw over non-zero BG pixels
-                    int pixelOffset = screenY * ScreenWidth + screenX;
+                    int pixelOffset = rowOffset + screenX;
                     if (behindBg && bgColorIndices[pixelOffset] != 0) continue;
 
-                    // Look up sprite palette color
-                    byte nesColor = (byte)(vram[0x3F00 + spritePalette * 4 + colorIdx] & 0x3F);
-                    var (r, g, b) = NesSystemPalette.Colors[nesColor];
+                    // Use pre-computed RGB palette
+                    int rgbIdx = (spritePalBase + colorIdx) * 3;
 
                     int bufOffset = pixelOffset * 4;
-                    rgbaBuffer[bufOffset] = r;
-                    rgbaBuffer[bufOffset + 1] = g;
-                    rgbaBuffer[bufOffset + 2] = b;
+                    rgbaBuffer[bufOffset] = rgbPalette[rgbIdx];
+                    rgbaBuffer[bufOffset + 1] = rgbPalette[rgbIdx + 1];
+                    rgbaBuffer[bufOffset + 2] = rgbPalette[rgbIdx + 2];
                     rgbaBuffer[bufOffset + 3] = 255;
                 }
             }
         }
-    }
-
-    /// <summary>
-    /// Read PPU VRAM with mirroring applied (same logic as Ppu2C02).
-    /// </summary>
-    private static byte ReadVram(byte[] vram, ushort addr)
-    {
-        addr &= 0x3FFF;
-        if (addr >= 0x3F00) return vram[0x3F00 + (addr & 0x1F)];
-        if (addr >= 0x3000) addr -= 0x1000;
-        return vram[addr];
     }
 }

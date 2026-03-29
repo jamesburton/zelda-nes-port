@@ -1,4 +1,5 @@
 // ZeldaDecoder/src/NesEmulator/Memory/MemoryBus.cs
+using System.Runtime.CompilerServices;
 using NesEmulator.Memory.Mapper;
 using NesEmulator.Ppu;
 
@@ -31,39 +32,61 @@ public sealed class MemoryBus
         Mapper = mapper;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public byte Read(ushort addr)
     {
+        // Ordered by frequency: PRG ROM reads (instruction fetch) are most common
+        if (addr >= 0x8000)
+        {
+            byte value = Mapper.ReadPrg(addr);
+            if (Watch != null) Watch.OnAccess(Ppu.CpuCycle, addr, value, false, CurrentPC);
+            return value;
+        }
+        if (addr < 0x2000)
+        {
+            byte value = _ram[addr & 0x7FF];
+            if (Watch != null) Watch.OnAccess(Ppu.CpuCycle, addr, value, false, CurrentPC);
+            return value;
+        }
+        return ReadSlow(addr);
+    }
+
+    private byte ReadSlow(ushort addr)
+    {
         byte value;
-        if (addr < 0x2000) value = _ram[addr & 0x7FF];
-        else if (addr < 0x4000) value = Ppu.ReadRegister(addr);
+        if (addr < 0x4000) value = Ppu.ReadRegister(addr);
         else if (addr == 0x4016)
         {
             if (_controllerStrobe)
             {
-                // While strobe is high, always return bit 0 of current state
                 value = (byte)(ControllerState & 1);
             }
             else
             {
                 byte bit = (byte)(_controllerShift & 1);
                 _controllerShift >>= 1;
-                // After all 8 bits are shifted out, reads return 1
                 value = bit;
             }
         }
-        else if (addr < 0x4020) value = 0; // APU/IO - return 0 for now
-        else if (addr >= 0x6000 && addr < 0x8000) value = _sram[addr - 0x6000];
-        else if (addr >= 0x8000) value = Mapper.ReadPrg(addr);
+        else if (addr < 0x4020) value = 0;
+        else if (addr >= 0x6000) value = _sram[addr - 0x6000]; // addr < 0x8000 guaranteed (handled above)
         else value = 0;
 
-        Watch?.OnAccess(Ppu.CpuCycle, addr, value, false, CurrentPC);
+        if (Watch != null) Watch.OnAccess(Ppu.CpuCycle, addr, value, false, CurrentPC);
         return value;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(ushort addr, byte val)
     {
-        Watch?.OnAccess(Ppu.CpuCycle, addr, val, true, CurrentPC);
+        if (Watch != null) Watch.OnAccess(Ppu.CpuCycle, addr, val, true, CurrentPC);
         if (addr < 0x2000) { _ram[addr & 0x7FF] = val; return; }
+        if (addr >= 0x8000) { Mapper.WriteSerial(addr, val); return; }
+        WriteSlow(addr, val);
+    }
+
+    private void WriteSlow(ushort addr, byte val)
+    {
         if (addr < 0x4000) { Ppu.WriteRegister(addr, val); return; }
         if (addr == 0x4014) // OAM DMA
         {
@@ -78,14 +101,12 @@ public sealed class MemoryBus
             bool newStrobe = (val & 1) != 0;
             if (_controllerStrobe && !newStrobe)
             {
-                // Falling edge: latch controller state into shift register
                 _controllerShift = ControllerState;
             }
             _controllerStrobe = newStrobe;
             return;
         }
-        if (addr < 0x4020) return; // APU/IO - ignore for now
-        if (addr >= 0x6000 && addr < 0x8000) { _sram[addr - 0x6000] = val; return; }
-        if (addr >= 0x8000) { Mapper.WriteSerial(addr, val); return; }
+        if (addr < 0x4020) return;
+        if (addr >= 0x6000) { _sram[addr - 0x6000] = val; return; } // addr < 0x8000 guaranteed
     }
 }

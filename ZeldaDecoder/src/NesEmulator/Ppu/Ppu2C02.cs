@@ -1,4 +1,6 @@
 // ZeldaDecoder/src/NesEmulator/Ppu/Ppu2C02.cs
+using System.Runtime.CompilerServices;
+
 namespace NesEmulator.Ppu;
 
 public sealed class Ppu2C02
@@ -126,29 +128,39 @@ public sealed class Ppu2C02
         Vram[addr] = val;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Tick()
     {
-        Cycle++;
-        if (Cycle >= 341) { Cycle = 0; Scanline++; }
-        if (Scanline == 241 && Cycle == 1)
+        if (++Cycle >= 341)
         {
-            Status |= 0x80; // set vblank
-            if ((Ctrl & 0x80) != 0) NmiOccurred = true;
-            FrameCount++;
+            Cycle = 0;
+            if (++Scanline >= 262)
+                Scanline = 0;
+
+            // Only check scanline events at cycle 0 (will be cycle 1 next tick),
+            // but we just wrapped — handle events for the NEW scanline at cycle 0.
+            // Events fire at cycle 1/2, so defer to the cycle check below.
         }
-        // Sprite 0 hit: set when the first opaque pixel of sprite 0 overlaps
-        // an opaque BG pixel. Zelda spins waiting for this flag to split the
-        // HUD from the game area. Simplified: trigger at sprite 0's Y + 1.
-        if (!_sprite0HitThisFrame && Scanline == Oam[0] + 1 && Cycle == 2)
+
+        // Fast path: most ticks have no events (cycle != 1 and cycle != 2)
+        if (Cycle == 1)
+        {
+            if (Scanline == 241)
+            {
+                Status |= 0x80; // set vblank
+                if ((Ctrl & 0x80) != 0) NmiOccurred = true;
+                FrameCount++;
+            }
+            else if (Scanline == 261) // pre-render scanline
+            {
+                _sprite0HitThisFrame = false;
+                Status &= 0x3F; // clear vblank and sprite 0 hit
+            }
+        }
+        else if (Cycle == 2 && !_sprite0HitThisFrame && Scanline == Oam[0] + 1)
         {
             Status |= 0x40; // sprite 0 hit
             _sprite0HitThisFrame = true;
         }
-        if (Scanline == 261 && Cycle == 1) // pre-render scanline
-        {
-            _sprite0HitThisFrame = false;
-            Status &= 0x3F; // clear vblank and sprite 0 hit
-        }
-        if (Scanline >= 262) { Scanline = 0; }
     }
 }

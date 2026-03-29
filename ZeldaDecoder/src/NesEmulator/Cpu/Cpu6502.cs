@@ -1,4 +1,7 @@
 // ZeldaDecoder/src/NesEmulator/Cpu/Cpu6502.cs
+using System.Runtime.CompilerServices;
+using NesEmulator.Memory;
+
 namespace NesEmulator.Cpu;
 
 public sealed class Cpu6502
@@ -11,9 +14,10 @@ public sealed class Cpu6502
     public ushort PC;   // Program counter
     public StatusFlags P; // Status register
 
-    // Memory interface
-    private readonly Func<ushort, byte> _read;
-    private readonly Action<ushort, byte> _write;
+    // Memory interface — direct MemoryBus reference avoids delegate invocation overhead
+    private readonly MemoryBus? _bus;
+    private readonly Func<ushort, byte>? _readFn;
+    private readonly Action<ushort, byte>? _writeFn;
 
     public long CycleCount { get; private set; }
 
@@ -22,16 +26,28 @@ public sealed class Cpu6502
     public CallGraph? CallGraph { get; set; }
     public bool BreakpointHit { get; private set; }
 
-    public Cpu6502(Func<ushort, byte> read, Action<ushort, byte> write)
+    /// <summary>Direct MemoryBus constructor — no delegate overhead on the hot path.</summary>
+    public Cpu6502(MemoryBus bus)
     {
-        _read = read;
-        _write = write;
+        _bus = bus;
         SP = 0xFD;
         P = StatusFlags.Unused | StatusFlags.Interrupt;
     }
 
-    public byte Read(ushort addr) => _read(addr);
-    public void Write(ushort addr, byte val) => _write(addr, val);
+    /// <summary>Delegate-based constructor for tests and backward compatibility.</summary>
+    public Cpu6502(Func<ushort, byte> read, Action<ushort, byte> write)
+    {
+        _readFn = read;
+        _writeFn = write;
+        SP = 0xFD;
+        P = StatusFlags.Unused | StatusFlags.Interrupt;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public byte Read(ushort addr) => _bus != null ? _bus.Read(addr) : _readFn!(addr);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void Write(ushort addr, byte val) { if (_bus != null) _bus.Write(addr, val); else _writeFn!(addr, val); }
 
     public void Reset()
     {
@@ -106,6 +122,7 @@ public sealed class Cpu6502
 
     private static int GetInstructionLength(byte opcode) => _instructionLengths[opcode];
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void SetZN(byte value)
     {
         P = (P & ~(StatusFlags.Zero | StatusFlags.Negative));
@@ -425,6 +442,6 @@ public sealed class Cpu6502
         if (condition) PC = (ushort)(PC + offset);
     }
 
-    public void Push(byte val) => _write((ushort)(0x0100 + SP--), val);
-    public byte Pull() => _read((ushort)(0x0100 + ++SP));
+    public void Push(byte val) => Write((ushort)(0x0100 + SP--), val);
+    public byte Pull() => Read((ushort)(0x0100 + ++SP));
 }

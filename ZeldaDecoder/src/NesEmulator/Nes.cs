@@ -53,7 +53,7 @@ public sealed class Nes
         }
 
         Bus = new MemoryBus(Ppu, Mapper);
-        Cpu = new Cpu6502(Bus.Read, Bus.Write);
+        Cpu = new Cpu6502(Bus);
         Cpu.Trace = new ExecutionTrace();
         Cpu.Breakpoints = new Breakpoints();
         Cpu.CallGraph = new CallGraph();
@@ -71,26 +71,48 @@ public sealed class Nes
 
     public void RunFrames(int count)
     {
+        bool hasDebug = Cpu.Breakpoints != null || Bus.Watch != null;
         for (int f = 0; f < count; f++)
         {
             int startFrame = Ppu.FrameCount;
-            while (Ppu.FrameCount == startFrame)
+            if (hasDebug)
             {
-                Bus.CurrentPC = Cpu.PC;
-                Ppu.CpuCycle = Cpu.CycleCount;
-                Cpu.Step();
-
-                if (Cpu.BreakpointHit) return;
-
-                // 3 PPU ticks per CPU cycle
-                Ppu.Tick();
-                Ppu.Tick();
-                Ppu.Tick();
-
-                if (Ppu.NmiOccurred)
+                // Debug path: update CurrentPC/CpuCycle for watch/breakpoints
+                while (Ppu.FrameCount == startFrame)
                 {
-                    Ppu.NmiOccurred = false;
-                    Nmi();
+                    Bus.CurrentPC = Cpu.PC;
+                    Ppu.CpuCycle = Cpu.CycleCount;
+                    Cpu.Step();
+
+                    if (Cpu.BreakpointHit) return;
+
+                    Ppu.Tick();
+                    Ppu.Tick();
+                    Ppu.Tick();
+
+                    if (Ppu.NmiOccurred)
+                    {
+                        Ppu.NmiOccurred = false;
+                        Nmi();
+                    }
+                }
+            }
+            else
+            {
+                // Fast path: skip per-step debug overhead
+                while (Ppu.FrameCount == startFrame)
+                {
+                    Cpu.Step();
+
+                    Ppu.Tick();
+                    Ppu.Tick();
+                    Ppu.Tick();
+
+                    if (Ppu.NmiOccurred)
+                    {
+                        Ppu.NmiOccurred = false;
+                        Nmi();
+                    }
                 }
             }
         }
