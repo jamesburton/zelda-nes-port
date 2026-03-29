@@ -163,6 +163,9 @@ export const gameInterop = {
         const exports = await runtime.getAssemblyExports("ZeldaGame.dll");
         dotnetExports = exports.ZeldaGame.Engine.JsInterop;
 
+        // Expose ROM loader globally so index.html buttons/drag-drop can call it
+        window._dotnetRomLoader = (base64) => dotnetExports.OnRomLoaded(base64);
+
         // Input listeners
         document.addEventListener("keydown", (e) => {
             e.preventDefault();

@@ -3,16 +3,56 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Legend of Zelda</title>
+    <title>NES Emulator</title>
     <base href="/" />
     <link rel="preload" id="webassembly" />
     <link rel="stylesheet" href="css/app.css" />
     <link rel="icon" type="image/png" href="favicon.png" />
     <script type="importmap"></script>
+    <style>
+        body { background: #000; margin: 0; }
+        #rom-controls {
+            text-align: center;
+            padding: 8px;
+            background: #111;
+        }
+        #rom-controls button {
+            background: #333;
+            color: #fff;
+            border: 1px solid #666;
+            padding: 6px 16px;
+            cursor: pointer;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        #rom-controls button:hover { background: #555; }
+        #rom-controls .info { color: #888; font-size: 12px; margin-left: 12px; }
+        #game-container { position: relative; }
+        #drop-overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,100,0,0.7);
+            color: #fff;
+            font-family: monospace;
+            font-size: 24px;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            pointer-events: none;
+        }
+        #game-container.drag-over #drop-overlay { display: flex; }
+    </style>
 </head>
 <body>
+    <div id="rom-controls">
+        <button id="load-rom-btn">Load ROM</button>
+        <span class="info">or drag &amp; drop a .nes file onto the game</span>
+    </div>
+
     <div id="game-container">
         <canvas id="game-canvas" width="256" height="240"></canvas>
+        <div id="drop-overlay">Drop .nes ROM here</div>
     </div>
 
     <div id="app">Loading...</div>
@@ -23,5 +63,44 @@
         <span class="dismiss">X</span>
     </div>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+    <script>
+        // Helper: read a File as base64 and pass to the .NET emulator
+        async function loadNesFile(file) {
+            if (!file || !file.name.toLowerCase().endsWith(".nes")) return;
+            const buffer = await file.arrayBuffer();
+            const bytes = new Uint8Array(buffer);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            const base64 = btoa(binary);
+            // Call the .NET JSExport method via the dotnetExports path
+            // This is set up by game-interop.js after startGameLoop
+            if (window._dotnetRomLoader) {
+                window._dotnetRomLoader(base64);
+            } else {
+                console.warn("Emulator not ready yet — try again in a moment");
+            }
+        }
+
+        // Load ROM button
+        document.getElementById("load-rom-btn").addEventListener("click", () => {
+            const input = document.createElement("input");
+            input.type = "file";
+            input.accept = ".nes";
+            input.addEventListener("change", () => {
+                if (input.files && input.files.length > 0) loadNesFile(input.files[0]);
+            });
+            input.click();
+        });
+
+        // Drag and drop on game container
+        const container = document.getElementById("game-container");
+        container.addEventListener("dragover", (e) => { e.preventDefault(); container.classList.add("drag-over"); });
+        container.addEventListener("dragleave", () => container.classList.remove("drag-over"));
+        container.addEventListener("drop", (e) => {
+            e.preventDefault();
+            container.classList.remove("drag-over");
+            if (e.dataTransfer.files.length > 0) loadNesFile(e.dataTransfer.files[0]);
+        });
+    </script>
 </body>
 </html>
