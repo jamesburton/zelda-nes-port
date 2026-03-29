@@ -600,9 +600,8 @@ public sealed class GameState
         // 1. Clear buffer
         buffer.Clear(0x00, 0x00, 0x00, 0xFF);
 
-        // 2. Render scene (overworld, dungeon, or cave) tiles below HUD
-        // Prefer nametable-based rendering (pixel-accurate PPU data from emulator) when available
-        if (NametableStartScreen != null && TileLookup != null && SceneManager == null)
+        // 2. Render scene — prefer emulator nametable data (pixel-accurate) over metatile system
+        if (NametableStartScreen != null && TileLookup != null)
             ScreenRenderer.RenderNametableScreen(buffer, NametableStartScreen, TileLookup);
         else if (SceneManager != null && Metatiles != null && TileLookup != null)
             SceneManager.RenderCurrentScene(buffer, Metatiles, TileLookup);
