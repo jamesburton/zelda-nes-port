@@ -12,6 +12,10 @@ public static class MapperFactory
             3 => new CnRomMapper(prgRom, chrRom),
             4 => new Mmc3Mapper(prgRom, chrRom),
             7 => new AxRomMapper(prgRom, chrRom),
+            11 => new ColorDreamsMapper(prgRom, chrRom),
+            34 => new BnRomMapper(prgRom, chrRom),
+            66 => new GxRomMapper(prgRom, chrRom),
+            71 => new CamericaMapper(prgRom, chrRom),
             _ => throw new NotSupportedException($"Mapper {mapperNumber} is not supported.")
         };
     }
